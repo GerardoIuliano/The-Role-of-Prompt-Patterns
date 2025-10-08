@@ -260,4 +260,4 @@ if __name__ == "__main__":
         json.dump(metrics, f, indent=4, ensure_ascii=False)
     print(metrics)
 
-# python3 main_metrics.py --filename 1_VARIANT_1_output
+# python3 main_metrics2.py --filename 1_VARIANT_1_output

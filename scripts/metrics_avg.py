@@ -259,7 +259,7 @@ def csv_aggregate():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Extract metrics.")
-    parser.add_argument('--filename', type=str, help='Filename to process', required=True)
+    parser.add_argument('--folderpath', type=str, help='Folder to process', required=True)
     args = parser.parse_args()
     # avg_metrics(args.filename)
     avg_metrics_rp(args.filename)

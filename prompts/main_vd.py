@@ -22,7 +22,7 @@ def esegui_prompt(model, formatted_prompt, temperature):
         response = client.chat.completions.create(
             model = model,  # Specifica il modello che vuoi usare
             messages = msg,
-            # temperature = temperature  # Controlla la creatività della risposta
+            temperature = temperature  # Controlla la creatività della risposta
         )
 
         print("\nRisultato del prompt:")
@@ -116,7 +116,7 @@ if __name__ == "__main__":
     parser.add_argument('--model', type=str, help='Model to use for the classification.', default='gpt-4.1')
     parser.add_argument('--iteration', type=int, help='Number of the iteration of the experiment, e.g., 1, 2, ..., 5')
     parser.add_argument('--prompt', type=str, help='Prompt to use for the experiment, e.g., VARIANT_1, VARIANT_2, VARIANT_3')
-    parser.add_argument('--temperature', type=str, help='temperature', default="default")
+    parser.add_argument('--temperature', type=str, help='temperature', default="0.7")
 
     
     args = parser.parse_args()

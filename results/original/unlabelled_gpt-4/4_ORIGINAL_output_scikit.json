@@ -1,0 +1,62 @@
+{
+    "access_control": {
+        "precision": 0.18085106382978725,
+        "recall": 0.30357142857142855,
+        "f1-score": 0.22666666666666666
+    },
+    "arithmetic": {
+        "precision": 0.2692307692307692,
+        "recall": 0.7,
+        "f1-score": 0.3888888888888889
+    },
+    "bad_randomness": {
+        "precision": 0.4444444444444444,
+        "recall": 0.21621621621621623,
+        "f1-score": 0.2909090909090909
+    },
+    "denial_of_service": {
+        "precision": 0.06593406593406594,
+        "recall": 0.42857142857142855,
+        "f1-score": 0.11428571428571428
+    },
+    "front_running": {
+        "precision": 0.125,
+        "recall": 0.18181818181818182,
+        "f1-score": 0.14814814814814814
+    },
+    "reentrancy": {
+        "precision": 0.4,
+        "recall": 0.25210084033613445,
+        "f1-score": 0.30927835051546393
+    },
+    "short_addresses": {
+        "precision": 0.08333333333333333,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.13333333333333333
+    },
+    "time_manipulation": {
+        "precision": 0.12195121951219512,
+        "recall": 0.22727272727272727,
+        "f1-score": 0.15873015873015872
+    },
+    "unchecked_low_level_calls": {
+        "precision": 0.49,
+        "recall": 0.22580645161290322,
+        "f1-score": 0.30914826498422715
+    },
+    "macro": {
+        "precision_macro": 0.24230498847606613,
+        "recall_macro": 0.31874340085915037,
+        "f1_macro": 0.23104317960685464
+    },
+    "micro": {
+        "precision_micro": 0.26452905811623245,
+        "recall_micro": 0.26452905811623245,
+        "f1_micro": 0.26452905811623245
+    },
+    "weighted": {
+        "precision_weighted": 0.3830014492101666,
+        "recall_weighted": 0.26452905811623245,
+        "f1_weighted": 0.2850615988163489
+    }
+}

@@ -1,0 +1,109 @@
+{
+    "per_class": [
+        {
+            "class": "access_control",
+            "tp": 14,
+            "fp": 41,
+            "tn": 54,
+            "fn": 2,
+            "precision": 0.25,
+            "recall": 0.88,
+            "specificity": 0.57,
+            "f1_score": 0.39
+        },
+        {
+            "class": "arithmetic",
+            "tp": 13,
+            "fp": 34,
+            "tn": 64,
+            "fn": 0,
+            "precision": 0.28,
+            "recall": 1.0,
+            "specificity": 0.65,
+            "f1_score": 0.43
+        },
+        {
+            "class": "front_running",
+            "tp": 3,
+            "fp": 5,
+            "tn": 102,
+            "fn": 1,
+            "precision": 0.38,
+            "recall": 0.75,
+            "specificity": 0.95,
+            "f1_score": 0.5
+        },
+        {
+            "class": "reentrancy",
+            "tp": 16,
+            "fp": 19,
+            "tn": 76,
+            "fn": 0,
+            "precision": 0.46,
+            "recall": 1.0,
+            "specificity": 0.8,
+            "f1_score": 0.63
+        },
+        {
+            "class": "time_manipulation",
+            "tp": 5,
+            "fp": 12,
+            "tn": 94,
+            "fn": 0,
+            "precision": 0.29,
+            "recall": 1.0,
+            "specificity": 0.89,
+            "f1_score": 0.45
+        },
+        {
+            "class": "unchecked_low_level_calls",
+            "tp": 42,
+            "fp": 10,
+            "tn": 59,
+            "fn": 0,
+            "precision": 0.81,
+            "recall": 1.0,
+            "specificity": 0.86,
+            "f1_score": 0.89
+        },
+        {
+            "class": "denial_of_service",
+            "tp": 6,
+            "fp": 49,
+            "tn": 56,
+            "fn": 0,
+            "precision": 0.11,
+            "recall": 1.0,
+            "specificity": 0.53,
+            "f1_score": 0.2
+        },
+        {
+            "class": "bad_randomness",
+            "tp": 8,
+            "fp": 6,
+            "tn": 97,
+            "fn": 0,
+            "precision": 0.57,
+            "recall": 1.0,
+            "specificity": 0.94,
+            "f1_score": 0.73
+        },
+        {
+            "class": "short_addresses",
+            "tp": 1,
+            "fp": 23,
+            "tn": 87,
+            "fn": 0,
+            "precision": 0.04,
+            "recall": 1.0,
+            "specificity": 0.79,
+            "f1_score": 0.08
+        }
+    ],
+    "macro_avg": {
+        "precision": 0.35,
+        "recall": 0.96,
+        "specificity": 0.78,
+        "f1_score": 0.48
+    }
+}

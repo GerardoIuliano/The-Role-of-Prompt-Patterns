@@ -8,11 +8,8 @@ def esegui_prompt(model, formatted_prompt):
     try:
         
         client = OpenAI(
-            api_key=OPEN_AI_KEY,
-            organization="org-o7zOuoixFz94QuEm3bqKytHM",
-            project="proj_CHdbaL1Dgy1GGODBmtcyXKRr")
-        # setup utilizzato da me
-        #msg = [{"role": "user", "content": formatted_prompt}]
+            base_url="http://127.0.0.1:1234/v1",            
+            api_key="lm-studio")
 
         # setup utilizzato nel RP
         msg = [{"role": "system", "content": "You are a semantic analyzer of text."}]
@@ -20,9 +17,8 @@ def esegui_prompt(model, formatted_prompt):
 
         print("\nEseguendo il prompt con il modello:", msg)
         response = client.chat.completions.create(
-            model = model,  # Specifica il modello che vuoi usare
-            messages = msg,
-            temperature = 0.7  # Controlla la creatività della risposta
+            model="qwen/qwen3.5-9b",
+            messages=msg,
         )
 
         print("\nRisultato del prompt:")
@@ -64,7 +60,7 @@ def main(filename, model):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Threats in the dataset.")
     parser.add_argument('--filename', type=str, help='Filename to process', required=True)
-    parser.add_argument('--model', type=str, help='Model to use for the classification.', default='gpt-4.1')
+    parser.add_argument('--model', type=str, help='Model to use for the classification.', default='qwen/qwen3.5-9b')
 
     args = parser.parse_args()
     main(args.filename, args.model)

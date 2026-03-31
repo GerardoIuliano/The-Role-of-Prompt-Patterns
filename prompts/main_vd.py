@@ -8,11 +8,8 @@ def esegui_prompt(model, formatted_prompt, temperature):
     try:
         
         client = OpenAI(
-            api_key=OPEN_AI_KEY,
-            organization="org-o7zOuoixFz94QuEm3bqKytHM",
-            project="proj_CHdbaL1Dgy1GGODBmtcyXKRr")
-        # setup utilizzato da me
-        #msg = [{"role": "user", "content": formatted_prompt}]
+            base_url="http://127.0.0.1:1234/v1",            
+            api_key="lm-studio")
 
         # setup utilizzato nel RP
         msg = [{"role": "system", "content": "You are a vulnerability detector for a smart contract."}]
@@ -20,9 +17,8 @@ def esegui_prompt(model, formatted_prompt, temperature):
 
         print("\nEseguendo il prompt con il modello:", msg)
         response = client.chat.completions.create(
-            model = model,  # Specifica il modello che vuoi usare
-            messages = msg,
-            temperature = temperature  # Controlla la creatività della risposta
+            model="qwen/qwen3.5-9b",
+            messages=msg,
         )
 
         print("\nRisultato del prompt:")
@@ -111,9 +107,9 @@ def main(iteration, prompt, dataset, output, model, temperature):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Threats in the dataset.")
-    parser.add_argument('--dataset', type=str, help='Input dataset', default="/Users/gerardo/Desktop/AblationStudy/smartbugs-curated/dataset_cleaned/")
+    parser.add_argument('--dataset', type=str, help='Input dataset', default="/Users/gerardo/Desktop/The-Role-of-Prompt-Patterns/smartbugs-curated/dataset_cleaned/")
     parser.add_argument('--output', type=str, help='Output file name for the experiment', default="output")
-    parser.add_argument('--model', type=str, help='Model to use for the classification.', default='gpt-4.1')
+    parser.add_argument('--model', type=str, help='Model to use for the classification.', default='qwen/qwen3.5-9b')
     parser.add_argument('--iteration', type=int, help='Number of the iteration of the experiment, e.g., 1, 2, ..., 5')
     parser.add_argument('--prompt', type=str, help='Prompt to use for the experiment, e.g., VARIANT_1, VARIANT_2, VARIANT_3')
     parser.add_argument('--temperature', type=str, help='temperature', default="0.7")

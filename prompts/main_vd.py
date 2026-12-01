@@ -1,35 +1,29 @@
-from openai import OpenAI
-from keys import OPEN_AI_KEY
-from prompts import PROMPT_VD_VARIANT_1, PROMPT_VD_VARIANT_2, PROMPT_VD_VARIANT_3, ORIGINAL_PROMPT_VD, PROMPT_VD_FEW_SHOTS, PROMPT_VD_FEW_SHOTS_1, PROMPT_VD_FEW_SHOTS_2, PROMPT_VD_FEW_SHOTS_3, ORIGINAL_PROMPT_VD_RP
-import os, argparse, json
-# Imposta la tua chiave API di OpenAI
+import argparse
+import json
+from pathlib import Path
 
-def esegui_prompt(model, formatted_prompt, temperature):
-    try:
-        
-        client = OpenAI(
-            base_url="http://127.0.0.1:1234/v1",            
-            api_key="lm-studio")
+from inference import (
+    completed_requests, is_legacy_error, open_client, positive_int, request_completion, save_results,
+)
+from prompts import (
+    ORIGINAL_PROMPT_VD, ORIGINAL_PROMPT_VD_RP, PROMPT_VD_FEW_SHOTS, PROMPT_VD_FEW_SHOTS_1,
+    PROMPT_VD_FEW_SHOTS_2, PROMPT_VD_FEW_SHOTS_3, PROMPT_VD_VARIANT_1, PROMPT_VD_VARIANT_2,
+    PROMPT_VD_VARIANT_3,
+)
 
-        # setup utilizzato nel RP
-        msg = [{"role": "system", "content": "You are a vulnerability detector for a smart contract."}]
-        msg.append({"role": "user", "content": formatted_prompt})
 
-        print("\nEseguendo il prompt con il modello:", msg)
-        response = client.chat.completions.create(
-            model="qwen/qwen3.5-9b",
-            messages=msg,
-        )
+def pending_contracts(dataset, completed):
+    for category in (
+        "access_control", "arithmetic", "bad_randomness", "denial_of_service",
+        "front_running", "reentrancy", "short_addresses", "time_manipulation",
+        "unchecked_low_level_calls",
+    ):
+        for path in (Path(dataset) / category).iterdir():
+            if path.suffix == ".sol" and (category, path.name) not in completed:
+                yield category, path
 
-        print("\nRisultato del prompt:")
-        print(response.choices[0].message.content.strip())
-        return response.choices[0].message.content.strip()
 
-    except Exception as e:
-        print(f"Errore durante l'esecuzione del prompt: {e}")
-        return f"Errore durante l'esecuzione del prompt: {e}"
-
-def main(iteration, prompt, dataset, output, model, temperature):
+def main(iteration, prompt, dataset, output, model, temperature, concurrency=1, output_dir="../results"):
     PROMPTS = {
         "RP": ORIGINAL_PROMPT_VD_RP,
         "ORIGINAL": ORIGINAL_PROMPT_VD,
@@ -41,81 +35,79 @@ def main(iteration, prompt, dataset, output, model, temperature):
         "FEWSHOTS_3": PROMPT_VD_FEW_SHOTS_3,
         "FEWSHOTS": PROMPT_VD_FEW_SHOTS
     }
-    output_file = f"../results/{iteration}_{prompt}_{output}.json"
+    output_file = Path(output_dir).expanduser() / f"{iteration}_{prompt}_{output}.json"
 
-    # Crea il file JSON se non esiste
-    if not os.path.exists(output_file):
-        with open(output_file, "w") as f:
-            json.dump([], f)
+    if output_file.exists():
+        try:
+            with output_file.open(encoding="utf-8") as file:
+                results = json.load(file)
+        except json.JSONDecodeError:
+            print("Warning: Failed to decode existing JSON file. Starting fresh.")
+            results = []
     else:
-        print(f"Output file {output_file} already exists. Appending results.")
-
-    # Carica i risultati esistenti
-    try:
-        with open(output_file, "r") as f:
-            results = json.load(f)
-            processed_files = {item["file_name"] for item in results}
-    except json.JSONDecodeError:
-        print(f"Warning: Failed to decode existing JSON file. Starting fresh.")
         results = []
+        output_file.parent.mkdir(parents=True, exist_ok=True)
+        save_results(output_file, results)
 
-    for category in [
-        "access_control", "arithmetic", "bad_randomness", "denial_of_service",
-        "front_running", "reentrancy", "short_addresses", "time_manipulation",
-        "unchecked_low_level_calls"
-    ]:
-        print(f"Processing category: {category}")
-        category_path = os.path.join(dataset, category)
+    positions = {
+        (item["category"], item["file_name"]): index
+        for index, item in enumerate(results)
+    }
+    completed = {
+        key for key, index in positions.items()
+        if not is_legacy_error(results[index]["result"])
+    }
+    template = PROMPTS[prompt]
 
-        for file_name in os.listdir(category_path):
-            if file_name.endswith(".sol"):
-                file_path = os.path.join(category_path, file_name)
-                with open(file_path, "r") as file:
-                    code = file.read()
-                tmp_prompt = PROMPTS[prompt]
-                formatted_prompt = f"{tmp_prompt}".replace("{input}", code)
-                #formatted_prompt = tmp_prompt.format(input=code)
-                print(formatted_prompt)
+    with open_client() as client:
+        def detect(contract):
+            _, path = contract
+            formatted_prompt = template.replace("{input}", path.read_text(encoding="utf-8"))
+            return request_completion(
+                client, "You are a vulnerability detector for a smart contract.", formatted_prompt
+            )
 
-                try:
-                    if file_name in processed_files:
-                        print(f"Skipping already processed file: {file_name}")
-                        continue
-                    else:
-                        result = esegui_prompt(model=model, formatted_prompt=formatted_prompt, temperature=temperature)
-                except Exception as e:
-                    print(f"Error while processing {file_name}: {e}")
-                    continue
+        pending = pending_contracts(dataset, completed)
+        for (category, path), future in completed_requests(pending, detect, concurrency):
+            try:
+                result = future.result()
+            except Exception as error:
+                print(f"Error while processing {category}/{path.name}: {error}")
+                continue
 
-                item = {
-                    "iteration": iteration,
-                    "model": model,
-                    "dataset": dataset,
-                    "prompt": prompt,
-                    "file_name": file_name,
-                    "category": category,
-                    "result": result,
-                    "findings": []
-                }
-
+            item = {
+                "iteration": iteration,
+                "model": model,
+                "dataset": dataset,
+                "prompt": prompt,
+                "file_name": path.name,
+                "category": category,
+                "result": result,
+                "findings": [],
+            }
+            key = (category, path.name)
+            if key in positions:
+                results[positions[key]] = item
+            else:
                 results.append(item)
-
-                # Scrive su file dopo ogni iterazione
-                with open(output_file, "w") as f:
-                    json.dump(results, f, indent=2)
+            save_results(output_file, results)
+            print(f"Processed {category}/{path.name}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Threats in the dataset.")
     parser.add_argument('--dataset', type=str, help='Input dataset', default="/Users/gerardo/Desktop/The-Role-of-Prompt-Patterns/smartbugs-curated/dataset_cleaned/")
     parser.add_argument('--output', type=str, help='Output file name for the experiment', default="output")
+    parser.add_argument("--output-dir", default="../results",
+                        help="Folder for the results JSON (default: ../results)")
     parser.add_argument('--model', type=str, help='Model to use for the classification.', default='qwen/qwen3.5-9b')
     parser.add_argument('--iteration', type=int, help='Number of the iteration of the experiment, e.g., 1, 2, ..., 5')
     parser.add_argument('--prompt', type=str, help='Prompt to use for the experiment, e.g., VARIANT_1, VARIANT_2, VARIANT_3')
     parser.add_argument('--temperature', type=str, help='temperature', default="0.7")
 
-    
-    args = parser.parse_args()
-    main(args.iteration, args.prompt, args.dataset, args.output, args.model, args.temperature)
+    parser.add_argument("--concurrency", type=positive_int, default=1,
+                        help="Maximum number of simultaneous model requests (default: 1)")
 
-# python3 main_vd.py --iteration 1 --prompt VARIANT_1 --model gpt-4.1
+    args = parser.parse_args()
+    main(args.iteration, args.prompt, args.dataset, args.output, args.model,
+         args.temperature, args.concurrency, output_dir=args.output_dir)

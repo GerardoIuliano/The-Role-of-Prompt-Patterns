@@ -8,6 +8,7 @@ vulnerability type and calculates Precision, Recall, Specificity, and F1 score.
 
 import os
 import json, argparse
+from pathlib import Path
 from typing import Dict, Any
 
 # Mapping of vulnerability keys to display names
@@ -115,9 +116,10 @@ def compute_metrics() -> Dict[str, Dict[str, float]]:
     }
 
 
-def main(file: str, vuln_file: str = "../smartbugs-curated/vulnerabilities.json") -> None:
-    filename = f"../results/{file}.json"
+def main(file: str, vuln_file: str = "../smartbugs-curated/vulnerabilities.json",
+         output_dir: str = "../results") -> None:
     """Main evaluation routine."""
+    filename = Path(output_dir).expanduser() / f"{file}.json"
     with open(vuln_file, "r", encoding="utf-8") as f:
         vulns = json.load(f)
 
@@ -131,7 +133,8 @@ def main(file: str, vuln_file: str = "../smartbugs-curated/vulnerabilities.json"
                 evaluate_file(entry_r["findings"], entry_v["vulnerabilities"])
 
     metrics = compute_metrics()
-    with open(f"../results/{file}_metrics_rp.json", "w", encoding="utf-8") as f:
+    metrics_file = filename.with_name(f"{filename.stem}_metrics_rp.json")
+    with metrics_file.open("w", encoding="utf-8") as f:
         json.dump(metrics, f, indent=4, ensure_ascii=False)
     print(metrics)
 
@@ -139,8 +142,10 @@ def main(file: str, vuln_file: str = "../smartbugs-curated/vulnerabilities.json"
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Extract metrics.")
     parser.add_argument('--filename', type=str, help='Filename to process', required=True)
+    parser.add_argument("--output-dir", default="../results",
+                        help="Folder for the results and metrics JSON files (default: ../results)")
     args = parser.parse_args()
-    main(args.filename)
+    main(args.filename, output_dir=args.output_dir)
 
 
-#python3 eval_RP.py --filename original/unlabelled_gpt-4/5_ORIGINAL_output    
+#python3 eval_RP.py --filename original/unlabelled_gpt-4/5_ORIGINAL_output

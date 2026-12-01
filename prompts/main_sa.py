@@ -1,69 +1,53 @@
-from openai import OpenAI
-from keys import OPEN_AI_KEY
-from prompts import ORIGINAL_PROMPT_SA, ORIGINAL_PROMPT_SA_RP
-import os, argparse, json
-# Imposta la tua chiave API di OpenAI
+import argparse
+import json
+from pathlib import Path
 
-def esegui_prompt(model, formatted_prompt):
+from inference import (
+    completed_requests, is_legacy_error, open_client, positive_int, request_completion, save_results,
+)
+from prompts import ORIGINAL_PROMPT_SA_RP
+
+
+def main(filename, model, concurrency=1, output_dir="../results"):
+    output_file = Path(output_dir).expanduser() / f"{filename}.json"
+
     try:
-        
-        client = OpenAI(
-            base_url="http://127.0.0.1:1234/v1",            
-            api_key="lm-studio")
-
-        # setup utilizzato nel RP
-        msg = [{"role": "system", "content": "You are a semantic analyzer of text."}]
-        msg.append({"role": "user", "content": formatted_prompt})
-
-        print("\nEseguendo il prompt con il modello:", msg)
-        response = client.chat.completions.create(
-            model="qwen/qwen3.5-9b",
-            messages=msg,
-        )
-
-        print("\nRisultato del prompt:")
-        print(response.choices[0].message.content.strip())
-        return response.choices[0].message.content.strip()
-
-    except Exception as e:
-        print(f"Errore durante l'esecuzione del prompt: {e}")
-        return f"Errore durante l'esecuzione del prompt: {e}"
-
-def main(filename, model):
-
-    output_file = f"../results/{filename}.json"
-
-    # Carica i risultati esistenti
-    try:
-        with open(output_file, "r") as f:
-            results = json.load(f)
-        for result in results:
-            if result["findings"] != []:
-                print(f"File {result['file_name']} already processed. Skipping.")
-                continue
-            formatted_prompt = ORIGINAL_PROMPT_SA_RP.format(input=result["result"])
-            #formatted_prompt = ORIGINAL_PROMPT_SA.format(input=result["result"])
-            print(formatted_prompt)
-            finding = esegui_prompt(model, formatted_prompt)
-            result["findings"] = finding
-            # Scrive su file dopo ogni iterazione
-            with open(output_file, "w") as f:
-                json.dump(results, f, indent=2)
-
+        with open(output_file, encoding="utf-8") as file:
+            results = json.load(file)
     except json.JSONDecodeError:
-        print(f"Warning: Failed to decode existing JSON file. Starting fresh.")
+        print("Warning: Failed to decode existing JSON file.")
+        return
 
+    pending = (
+        item for item in results
+        if not is_legacy_error(item["result"])
+        and (item["findings"] == [] or is_legacy_error(item["findings"]))
+    )
+    with open_client() as client:
+        def format_result(item):
+            formatted_prompt = ORIGINAL_PROMPT_SA_RP.format(input=item["result"])
+            return request_completion(client, "You are a semantic analyzer of text.", formatted_prompt)
 
-                
+        for item, future in completed_requests(pending, format_result, concurrency):
+            try:
+                item["findings"] = future.result()
+            except Exception as error:
+                print(f"Error while processing {item['file_name']}: {error}")
+                continue
+
+            save_results(output_file, results)
+            print(f"Processed {item['file_name']}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Threats in the dataset.")
     parser.add_argument('--filename', type=str, help='Filename to process', required=True)
+    parser.add_argument("--output-dir", default="../results",
+                        help="Folder containing the results JSON to update (default: ../results)")
     parser.add_argument('--model', type=str, help='Model to use for the classification.', default='qwen/qwen3.5-9b')
 
+    parser.add_argument("--concurrency", type=positive_int, default=1,
+                        help="Maximum number of simultaneous model requests (default: 1)")
+
     args = parser.parse_args()
-    main(args.filename, args.model)
-
-
-# python3 main_sa.py --filename 1_VARIANT_1_output
+    main(args.filename, args.model, args.concurrency, output_dir=args.output_dir)

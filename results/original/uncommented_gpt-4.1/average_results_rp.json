@@ -114,5 +114,17 @@
     "recall": 0.974,
     "specificity": 0.652,
     "f1_score": 0.38
+  },
+  "micro_avg": {
+    "precision": 0.2568,
+    "recall": 0.9662,
+    "specificity": 0.6504,
+    "f1_score": 0.4057
+  },
+  "weighted_avg": {
+    "precision": 0.4768,
+    "recall": 0.9659,
+    "specificity": 0.6885,
+    "f1_score": 0.5924
   }
 }

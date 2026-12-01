@@ -15,6 +15,8 @@ def avg_metrics_rp(prompt_variant) -> dict:
     class_metrics = defaultdict(lambda: defaultdict(float))          # somma dei valori
     class_f1_scores = defaultdict(list)                              # lista di f1 per std
     macro_avg = defaultdict(float)
+    micro_avg = defaultdict(float)
+    weighted_avg = defaultdict(float)
     count = len(file_paths)
 
     for file_path in file_paths:
@@ -34,25 +36,80 @@ def avg_metrics_rp(prompt_variant) -> dict:
         for key, value in data["macro_avg"].items():
             macro_avg[key] += value
 
+        # Micro/Weighted avg are derived from the per-class confusion counts in each run.
+        total_tp = total_fp = total_tn = total_fn = 0.0
+        total_support = 0.0
+        weighted_precision = weighted_recall = weighted_specificity = weighted_f1 = 0.0
+        for entry in data["per_class"]:
+            tp = entry.get("tp", 0.0)
+            fp = entry.get("fp", 0.0)
+            tn = entry.get("tn", 0.0)
+            fn = entry.get("fn", 0.0)
+            precision = entry.get("precision", 0.0)
+            recall = entry.get("recall", 0.0)
+            specificity = entry.get("specificity", 0.0)
+            f1_score = entry.get("f1_score", 0.0)
+            support = tp + fn
+
+            total_tp += tp
+            total_fp += fp
+            total_tn += tn
+            total_fn += fn
+            total_support += support
+
+            weighted_precision += precision * support
+            weighted_recall += recall * support
+            weighted_specificity += specificity * support
+            weighted_f1 += f1_score * support
+
+        micro_precision = total_tp / (total_tp + total_fp) if (total_tp + total_fp) else 0.0
+        micro_recall = total_tp / (total_tp + total_fn) if (total_tp + total_fn) else 0.0
+        micro_specificity = total_tn / (total_tn + total_fp) if (total_tn + total_fp) else 0.0
+        micro_f1 = (
+            2 * micro_precision * micro_recall / (micro_precision + micro_recall)
+            if (micro_precision + micro_recall)
+            else 0.0
+        )
+
+        if total_support:
+            weighted_precision /= total_support
+            weighted_recall /= total_support
+            weighted_specificity /= total_support
+            weighted_f1 /= total_support
+
+        micro_avg["precision"] += micro_precision
+        micro_avg["recall"] += micro_recall
+        micro_avg["specificity"] += micro_specificity
+        micro_avg["f1_score"] += micro_f1
+
+        weighted_avg["precision"] += weighted_precision
+        weighted_avg["recall"] += weighted_recall
+        weighted_avg["specificity"] += weighted_specificity
+        weighted_avg["f1_score"] += weighted_f1
+
     # Calcolo media e std
     avg_per_class = []
     for class_name, metrics in class_metrics.items():
         avg_entry = {"class": class_name}
         for key, total in metrics.items():
-            avg_entry[key] = round(total / count, 4)
+            avg_entry[key] = round(total / count, 2)
         # Calcolo deviazione standard solo per f1_score
         if class_name in class_f1_scores and len(class_f1_scores[class_name]) > 1:
             std = statistics.stdev(class_f1_scores[class_name])
-            avg_entry["f1_score_std"] = round(std, 4)
+            avg_entry["f1_score_std"] = round(std, 2)
         avg_per_class.append(avg_entry)
 
     # Media macro e micro
-    avg_macro = {key: round(val / count, 4) for key, val in macro_avg.items()}
+    avg_macro = {key: round(val / count, 2) for key, val in macro_avg.items()}
+    avg_micro = {key: round(val / count, 2) for key, val in micro_avg.items()}
+    avg_weighted = {key: round(val / count, 2) for key, val in weighted_avg.items()}
 
     # Risultato finale
     final_result = {
         "per_class": sorted(avg_per_class, key=lambda x: x["class"]),
         "macro_avg": avg_macro,
+        "micro_avg": avg_micro,
+        "weighted_avg": avg_weighted,
     }
 
     # 6. Scrivi su file
@@ -262,8 +319,8 @@ if __name__ == "__main__":
     parser.add_argument('--folderpath', type=str, help='Folder to process', required=True)
     args = parser.parse_args()
     # avg_metrics(args.filename)
-    avg_metrics_rp(args.filename)
-    avg_metrics_scikit(args.filename)
+    avg_metrics_rp(args.folderpath)
+    avg_metrics_scikit(args.folderpath)
 
-# avg_metrics("original/uncommented_gpt-4")
+# avg_metrics_rp("original/uncommented_gpt-4.1")
 # avg_metrics_scikit("original/unlabelled_gpt-4")

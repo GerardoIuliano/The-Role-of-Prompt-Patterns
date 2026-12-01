@@ -6,11 +6,11 @@
       "fp": 77.4,
       "tn": 46.6,
       "fn": 2.6,
-      "precision": 0.166,
-      "recall": 0.856,
-      "specificity": 0.376,
-      "f1_score": 0.278,
-      "f1_score_std": 0.0217
+      "precision": 0.17,
+      "recall": 0.86,
+      "specificity": 0.38,
+      "f1_score": 0.28,
+      "f1_score_std": 0.02
     },
     {
       "class": "arithmetic",
@@ -18,11 +18,11 @@
       "fp": 69.2,
       "tn": 57.8,
       "fn": 0.4,
-      "precision": 0.174,
-      "recall": 0.972,
-      "specificity": 0.458,
-      "f1_score": 0.298,
-      "f1_score_std": 0.013
+      "precision": 0.17,
+      "recall": 0.97,
+      "specificity": 0.46,
+      "f1_score": 0.3,
+      "f1_score_std": 0.01
     },
     {
       "class": "bad_randomness",
@@ -42,11 +42,11 @@
       "fp": 92.4,
       "tn": 43.6,
       "fn": 0.0,
-      "precision": 0.062,
+      "precision": 0.06,
       "recall": 1.0,
-      "specificity": 0.322,
-      "f1_score": 0.114,
-      "f1_score_std": 0.0055
+      "specificity": 0.32,
+      "f1_score": 0.11,
+      "f1_score_std": 0.01
     },
     {
       "class": "front_running",
@@ -56,9 +56,9 @@
       "fn": 0.4,
       "precision": 0.11,
       "recall": 0.9,
-      "specificity": 0.792,
-      "f1_score": 0.198,
-      "f1_score_std": 0.037
+      "specificity": 0.79,
+      "f1_score": 0.2,
+      "f1_score_std": 0.04
     },
     {
       "class": "reentrancy",
@@ -66,9 +66,9 @@
       "fp": 46.8,
       "tn": 63.2,
       "fn": 0.6,
-      "precision": 0.402,
-      "recall": 0.982,
-      "specificity": 0.574,
+      "precision": 0.4,
+      "recall": 0.98,
+      "specificity": 0.57,
       "f1_score": 0.57,
       "f1_score_std": 0.01
     },
@@ -78,9 +78,9 @@
       "fp": 66.2,
       "tn": 74.8,
       "fn": 0.0,
-      "precision": 0.012,
+      "precision": 0.01,
       "recall": 1.0,
-      "specificity": 0.528,
+      "specificity": 0.53,
       "f1_score": 0.03,
       "f1_score_std": 0.0
     },
@@ -90,11 +90,11 @@
       "fp": 28.0,
       "tn": 109.0,
       "fn": 0.0,
-      "precision": 0.154,
+      "precision": 0.15,
       "recall": 1.0,
-      "specificity": 0.796,
-      "f1_score": 0.266,
-      "f1_score_std": 0.0207
+      "specificity": 0.8,
+      "f1_score": 0.27,
+      "f1_score_std": 0.02
     },
     {
       "class": "unchecked_low_level_calls",
@@ -102,17 +102,29 @@
       "fp": 20.8,
       "tn": 68.2,
       "fn": 0.0,
-      "precision": 0.722,
+      "precision": 0.72,
       "recall": 1.0,
-      "specificity": 0.766,
-      "f1_score": 0.834,
-      "f1_score_std": 0.0114
+      "specificity": 0.77,
+      "f1_score": 0.83,
+      "f1_score_std": 0.01
     }
   ],
   "macro_avg": {
-    "precision": 0.248,
-    "recall": 0.966,
-    "specificity": 0.616,
-    "f1_score": 0.356
+    "precision": 0.25,
+    "recall": 0.97,
+    "specificity": 0.62,
+    "f1_score": 0.36
+  },
+  "micro_avg": {
+    "precision": 0.24,
+    "recall": 0.97,
+    "specificity": 0.61,
+    "f1_score": 0.38
+  },
+  "weighted_avg": {
+    "precision": 0.44,
+    "recall": 0.97,
+    "specificity": 0.63,
+    "f1_score": 0.56
   }
 }

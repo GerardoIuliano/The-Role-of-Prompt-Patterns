@@ -1,5 +1,21 @@
 # Usage
 
+## Setup
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the required dependencies:
+
+```bash
+pip install -U pip
+pip install openai numpy pandas scipy matplotlib seaborn scikit-learn
+```
+
 ## Step 1. Vulnerability detection. 
 ```bash
 python3 main_vd.py --iteration NUM_ITERATION --prompt PROMPT --model MODEL --output FILENAME
@@ -30,23 +46,15 @@ To calculate metrics using the same method of the reference paper:
 python3 eval_RP.py --filename PATH_TO_FILENAME
 ```
 
-To calculate metrics using the scikit learn library:
-```bash
-python3 main_metrics2.py --filename PATH_TO_FILENAME
-```
-
-To calculate the metrics avarage across all iterations:
-```bash
-python3 metrics_avg.py --folderpath PATH_TO_FOLDER
 ```
 
 # RQ1
 
 ## Method
-We replicate the study of Chen et al. using the same prompts and the GPT-4 model.
+We addressed GPT-4 limitation using the GPT-4.1 model.
 
 ## Results
-The results are similar, and the study is reproducible.
+GPT-4.1 addressed the limitation.
 
 # RQ2
 

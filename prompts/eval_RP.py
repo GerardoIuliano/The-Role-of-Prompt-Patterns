@@ -6,23 +6,16 @@ labels provided in `vulnerabilities.json`. It computes TP, FP, TN, FN per
 vulnerability type and calculates Precision, Recall, Specificity, and F1 score.
 """
 
-import os
-import json, argparse
-from pathlib import Path
+import argparse
+import json
+from collections import Counter, defaultdict
+from pathlib import Path, PurePosixPath
 from typing import Dict, Any
 
-# Mapping of vulnerability keys to display names
-VUL_MAP = {
-    "access_control": "Access Control",
-    "arithmetic": "Arithmetic",
-    "front_running": "Front Running",
-    "reentrancy": "Reentrancy",
-    "time_manipulation": "Time Manipulation",
-    "unchecked_low_level_calls": "Unchecked Low Level Calls",
-    "denial_of_service": "Denial Of Service",
-    "bad_randomness": "Bad Randomness",
-    "short_addresses": "Short Addresses",
-}
+from prompts import FACTORIAL_DETECTION_PROMPTS
+from vulnerabilities import FACTORIAL_CATEGORIES, LEGACY_LABELS as VUL_MAP
+
+DEFAULT_ANNOTATIONS = Path(__file__).resolve().parents[1] / "smartbugs-curated" / "vulnerabilities.json"
 
 # Initialize results storage for confusion matrix values
 RES_MAP: Dict[str, Dict[str, int]] = {
@@ -35,7 +28,7 @@ def normalize_string(input_string: str) -> str:
     return input_string.lower().replace(" ", "").replace("-", "")
 
 
-def evaluate_file(findings: str, vulnerabilities: Any) -> None:
+def evaluate_file(findings: str | dict[str, int], vulnerabilities: Any) -> None:
     """
     Compare LLM output in one result file with ground truth vulnerabilities.
 
@@ -47,30 +40,35 @@ def evaluate_file(findings: str, vulnerabilities: Any) -> None:
         return
     vul_category = vulnerabilities[0]["category"]
 
-    content = normalize_string(findings)
+    if isinstance(findings, dict):
+        positives = {key for key, value in findings.items() if value == 1}
+        negatives = {key for key, value in findings.items() if value == 0}
+    else:
+        content = normalize_string(findings)
+        positives = {key for key, name in VUL_MAP.items() if normalize_string(f"{name}:1") in content}
+        negatives = {key for key, name in VUL_MAP.items() if normalize_string(f"{name}:0") in content}
 
-    for vul_key, vul_name in VUL_MAP.items():
-        positive_str = normalize_string(f"{vul_name}:1")
-        negative_str = normalize_string(f"{vul_name}:0")
-
-        if vul_category == vul_key and positive_str in content:
+    for vul_key in VUL_MAP:
+        if vul_category == vul_key and vul_key in positives:
             RES_MAP[vul_key]["TP"] += 1
-        elif vul_category == vul_key and negative_str in content:
+        elif vul_category == vul_key and vul_key in negatives:
             RES_MAP[vul_key]["FN"] += 1
-        elif vul_category != vul_key and positive_str in content:
+        elif vul_category != vul_key and vul_key in positives:
             RES_MAP[vul_key]["FP"] += 1
         else:
             RES_MAP[vul_key]["TN"] += 1
 
 
-def compute_metrics() -> Dict[str, Dict[str, float]]:
+def compute_metrics(categories=VUL_MAP) -> Dict[str, Dict[str, float]]:
     """Compute Precision, Recall, Specificity, and F1 score for each vulnerability."""
     metrics = {
         key: {"Precision": 0.0, "Recall": 0.0, "Specificity": 0.0, "F1": 0.0}
-        for key in VUL_MAP
+        for key in categories
     }
     results = []
     for vul_key, values in RES_MAP.items():
+        if vul_key not in categories:
+            continue
         tp, fp, tn, fn = values["TP"], values["FP"], values["TN"], values["FN"]
 
         precision = tp / (tp + fp) if (tp + fp) else 0.0
@@ -116,23 +114,109 @@ def compute_metrics() -> Dict[str, Dict[str, float]]:
     }
 
 
-def main(file: str, vuln_file: str = "../smartbugs-curated/vulnerabilities.json",
+def annotation_contract_id(annotation):
+    stored_path = annotation.get("path")
+    if stored_path:
+        parts = PurePosixPath(stored_path.replace("\\", "/")).parts
+        for index, part in enumerate(parts[:-1]):
+            if part == "dataset":
+                return "/".join(parts[index + 1:])
+            if part in VUL_MAP:
+                return "/".join(parts[index:])
+        return None
+
+    categories = {entry["category"] for entry in annotation["vulnerabilities"]}
+    if len(categories) == 1:
+        category = categories.pop()
+        return f"{category}/{annotation['name']}"
+    return None
+
+
+def match_annotations(results, annotations):
+    by_id = defaultdict(list)
+    by_name = defaultdict(list)
+    for annotation in annotations:
+        contract_id = annotation_contract_id(annotation)
+        by_name[annotation["name"]].append((contract_id, annotation))
+        if contract_id is not None:
+            by_id[contract_id].append((contract_id, annotation))
+
+    missing = []
+    ambiguous = []
+    matches = defaultdict(list)
+    for result in results:
+        file_name = result["file_name"]
+        contract_id = result.get("contract_id")
+        if not contract_id and result.get("category"):
+            contract_id = f"{result['category']}/{file_name}"
+        candidates = by_id.get(contract_id, ()) if contract_id else by_name.get(file_name, ())
+        if not candidates:
+            missing.append({"contract_id": contract_id, "file_name": file_name})
+        elif len(candidates) > 1:
+            ambiguous.append({
+                "contract_id": contract_id,
+                "file_name": file_name,
+                "candidate_ids": [candidate_id for candidate_id, _ in candidates],
+            })
+        else:
+            candidate_id, annotation = candidates[0]
+            matches[candidate_id or file_name].append((result, annotation))
+
+    matched_pairs = []
+    duplicate_predictions = []
+    for contract_id, pairs in matches.items():
+        if len(pairs) == 1:
+            matched_pairs.append(pairs[0])
+        else:
+            duplicate_predictions.append({"contract_id": contract_id, "count": len(pairs)})
+    return matched_pairs, {
+        "matched": len(matched_pairs),
+        "missing": missing,
+        "ambiguous": ambiguous,
+        "duplicate_predictions": duplicate_predictions,
+    }
+
+
+def main(file: str, vuln_file: str | Path = DEFAULT_ANNOTATIONS,
          output_dir: str = "../results") -> None:
     """Main evaluation routine."""
     filename = Path(output_dir).expanduser() / f"{file}.json"
     with open(vuln_file, "r", encoding="utf-8") as f:
         vulns = json.load(f)
 
-    #apri file json 
     with open(filename, "r", encoding="utf-8") as f:
         results = json.load(f)
 
-    for entry_r in results:
-        for entry_v in vulns:
-            if entry_v["name"] == entry_r["file_name"]:
-                evaluate_file(entry_r["findings"], entry_v["vulnerabilities"])
+    for counts in RES_MAP.values():
+        for key in counts:
+            counts[key] = 0
 
-    metrics = compute_metrics()
+    pairs, matching = match_annotations(results, vulns)
+    statuses = Counter(
+        entry.get("status", "unvalidated")
+        for entry in results
+        if entry.get("prompt") in FACTORIAL_DETECTION_PROMPTS
+    )
+    for entry_r, entry_v in pairs:
+        if entry_r.get("prompt") in FACTORIAL_DETECTION_PROMPTS:
+            if entry_r.get("status") != "valid":
+                continue
+            findings = entry_r["prediction"]
+        else:
+            findings = entry_r["findings"]
+
+        evaluate_file(findings, entry_v["vulnerabilities"])
+
+    historical_factorial = any(
+        entry.get("prompt") in FACTORIAL_DETECTION_PROMPTS
+        and (entry.get("prediction") or {}).keys() == VUL_MAP.keys()
+        for entry in results
+    )
+    categories = FACTORIAL_CATEGORIES if statuses and not historical_factorial else VUL_MAP
+    metrics = compute_metrics(categories)
+    metrics["annotation_matching"] = matching
+    if statuses:
+        metrics["prediction_status_counts"] = dict(statuses)
     metrics_file = filename.with_name(f"{filename.stem}_metrics_rp.json")
     with metrics_file.open("w", encoding="utf-8") as f:
         json.dump(metrics, f, indent=4, ensure_ascii=False)

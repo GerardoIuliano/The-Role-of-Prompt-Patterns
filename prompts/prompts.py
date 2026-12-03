@@ -1,3 +1,6 @@
+from vulnerabilities import CATEGORY_BY_LEGACY_LABEL, FACTORIAL_CATEGORIES
+
+
 ROLE_VD = "You are a vulnerability detector for a smart contract. "
 ROLE_SA = "You are a semantic analyzer of text. "
 
@@ -474,3 +477,74 @@ PROMPT_VD_FEW_SHOTS_3 = ROLE_VD + TASK_VD_FEW_SHOTS_3 + COT + INPUT
 
 # Few-shot variant.
 PROMPT_VD_FEW_SHOTS = ROLE_VD + TASK_VD_FEW_SHOTS + COT + INPUT
+
+
+LEGACY_DETECTION_PROMPTS = {
+    "RP": ORIGINAL_PROMPT_VD_RP,
+    "ORIGINAL": ORIGINAL_PROMPT_VD,
+    "VARIANT_1": PROMPT_VD_VARIANT_1,
+    "VARIANT_2": PROMPT_VD_VARIANT_2,
+    "VARIANT_3": PROMPT_VD_VARIANT_3,
+    "FEWSHOTS_1": PROMPT_VD_FEW_SHOTS_1,
+    "FEWSHOTS_2": PROMPT_VD_FEW_SHOTS_2,
+    "FEWSHOTS_3": PROMPT_VD_FEW_SHOTS_3,
+    "FEWSHOTS": PROMPT_VD_FEW_SHOTS,
+}
+
+FACTORIAL_DETECTION_PROMPTS = {
+    "TASK_ONLY": {},
+    "TASK_PERSONA": {"persona": True},
+    "TASK_COT": {"cot": True},
+    "TASK_FEW_SHOT": {"few_shot": True},
+    "TASK_PERSONA_COT": {"persona": True, "cot": True},
+    "TASK_PERSONA_FEW_SHOT": {"persona": True, "few_shot": True},
+    "TASK_COT_FEW_SHOT": {"cot": True, "few_shot": True},
+    "TASK_PERSONA_COT_FEW_SHOT": {"persona": True, "cot": True, "few_shot": True},
+}
+
+DETECTION_OUTPUT_FORMAT = (
+    "For the target contract, return only a JSON object. Use all IDs listed above as keys "
+    "exactly once each. Every value must be the integer 1 (present) or 0 (absent)."
+)
+
+
+def build_factorial_prompt(*, persona=False, cot=False, few_shot=False):
+    descriptions = []
+    for block in VULNS.split("\nID: ")[1:]:
+        label, description = block.split("\n", 1)
+        category = CATEGORY_BY_LEGACY_LABEL[label]
+        if category in FACTORIAL_CATEGORIES:
+            descriptions.append(f"ID: {category}\n{description.strip()}")
+    task = (
+        f"Here are {len(descriptions)} common vulnerabilities:\n"
+        + "\n\n".join(descriptions)
+        + "\nCheck the following smart contract for the above vulnerabilities."
+    )
+    sections = [task, DETECTION_OUTPUT_FORMAT]
+    if persona:
+        sections.insert(0, ROLE_VD.strip())
+    if cot:
+        sections.append(COT.strip())
+    if few_shot:
+        examples = ["Examples (each explains and gives the verdict for its focal category only):"]
+        for block in FEW_SHOTS_3.split("- Example")[1:]:
+            _, code, text_after_code = block.split("```", 2)
+            example_output = text_after_code.strip().splitlines()[0]
+            reason, verdict = example_output.removeprefix("Output:").rsplit("Verdict,", 1)
+            label, value = verdict.strip().split(": ", 1)
+            category = CATEGORY_BY_LEGACY_LABEL[label]
+            if category not in FACTORIAL_CATEGORIES:
+                continue
+            examples.append(
+                f"```solidity\n{code.strip()}\n```\n"
+                f"Reason: {reason.strip()}\nOutput: {category}: {value}"
+            )
+        sections.append("\n\n".join(examples))
+    sections.append("Target Solidity source:\n{input}")
+    return None, "\n\n".join(sections)
+
+
+def detection_prompt(prompt_id):
+    if prompt_id in LEGACY_DETECTION_PROMPTS:
+        return ROLE_VD.strip(), LEGACY_DETECTION_PROMPTS[prompt_id]
+    return build_factorial_prompt(**FACTORIAL_DETECTION_PROMPTS[prompt_id])

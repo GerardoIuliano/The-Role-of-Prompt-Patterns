@@ -12,9 +12,49 @@ source .venv/bin/activate
 Install the required dependencies:
 
 ```bash
-pip install -U pip
-pip install openai numpy pandas scipy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 ```
+
+## Run the experiment matrix on the Windows workstation (WSL)
+
+Run both vLLM and the matrix runner inside WSL. The vLLM models in `prompts/experiment_matrix.json`
+use `http://127.0.0.1:8000/v1`. Clone the `extended-version` branch in the WSL filesystem:
+
+```bash
+git clone --branch extended-version https://github.com/GerardoIuliano/The-Role-of-Prompt-Patterns.git
+cd The-Role-of-Prompt-Patterns
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+Start the selected checkpoint in a separate WSL terminal using your vLLM environment.
+For example, Dory on vLLM 0.34.0 with one replica on each GPU:
+
+```bash
+source ~/vllm-server/.venv/bin/activate
+CUDA_VISIBLE_DEVICES=0,1 vllm serve nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16 \
+  --host 127.0.0.1 --port 8000 --dtype bfloat16 \
+  --tensor-parallel-size 1 --data-parallel-size 2 \
+  --max-model-len 32768 --max-num-seqs 64 \
+  --hf-overrides '{"n_recurrent_loops":2,"recurrent_kv_cache_mode":"per_loop"}'
+```
+
+From the repository root in the first terminal, verify the model ID and run its cells:
+
+```bash
+curl -fsS http://127.0.0.1:8000/v1/models
+.venv/bin/python prompts/run_matrix.py --config prompts/experiment_matrix.json --model dory1-0-4b-bf16
+```
+
+Use the matrix `id` for `--model` and the API's model ID for `model` in the JSON. For each vLLM
+checkpoint, switch the server to that checkpoint, verify its ID, and rerun with the corresponding
+matrix `id`. If you serve a different checkpoint revision or precision, record its actual model ID
+in the JSON before the first run. Results go to `results_extension/` on the workstation.
+
+RWKV-7 has a separate endpoint entry on port `1234`. If you serve it through LM Studio on Windows,
+verify that the checkpoint loads and check `/v1/models` from WSL. Use the Windows host IP in
+`base_url` on a NAT-based WSL setup, or `127.0.0.1` with mirrored networking. Use the model ID returned
+by LM Studio. See [WSL networking](https://learn.microsoft.com/en-us/windows/wsl/networking).
 
 ## Step 1. Vulnerability detection. 
 ```bash

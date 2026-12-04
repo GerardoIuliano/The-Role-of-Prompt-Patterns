@@ -31,6 +31,18 @@
       "model": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
       "architecture": "looped_transformer",
       "base_url": "http://127.0.0.1:8000/v1"
+    },
+    {
+      "id": "nemotron-3-nano-30b-a3b-fp8",
+      "model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+      "architecture": "hybrid_mamba2_attention_moe",
+      "base_url": "http://127.0.0.1:8000/v1"
+    },
+    {
+      "id": "falcon-h1r-7b",
+      "model": "tiiuae/Falcon-H1R-7B",
+      "architecture": "hybrid_mamba2_attention",
+      "base_url": "http://127.0.0.1:8000/v1"
     }
   ],
   

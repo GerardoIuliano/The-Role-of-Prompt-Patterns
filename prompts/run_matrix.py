@@ -126,16 +126,29 @@ def build_matrix(config_path):
 
 def prepare_manifest(output_dir, manifest):
     path = output_dir / "matrix_manifest.json"
+    new_cells = manifest["cells"]
     if path.exists():
         with path.open(encoding="utf-8") as file:
             previous = json.load(file)
-        if previous != manifest:
+        if previous == manifest:
+            return
+
+        # A model addition can reuse the output directory if the saved experiment still matches.
+        previous_models = previous["models"]
+        existing_plan = {
+            **manifest,
+            "models": {model_id: model for model_id, model in manifest["models"].items()
+                       if model_id in previous_models},
+            "cells": [cell for cell in manifest["cells"] if cell["model_id"] in previous_models],
+        }
+        if previous != existing_plan:
             raise ValueError(f"Matrix settings, response format, prompts or dataset changed since {path}; use a new output_dir")
-        return
-    for cell in manifest["cells"]:
+        new_cells = [cell for cell in manifest["cells"] if cell["model_id"] not in previous_models]
+
+    for cell in new_cells:
         checkpoint = output_dir / cell["filename"]
         if checkpoint.exists():
-            raise ValueError(f"Existing checkpoint has no matrix manifest: {checkpoint}; use a new output_dir")
+            raise ValueError(f"Existing checkpoint is not covered by the saved matrix: {checkpoint}; use a new output_dir")
     save_results(path, manifest)
 
 

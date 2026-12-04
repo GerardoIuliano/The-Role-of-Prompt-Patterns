@@ -177,21 +177,13 @@ def match_annotations(results, annotations):
     }
 
 
-def main(file: str, vuln_file: str | Path = DEFAULT_ANNOTATIONS,
-         output_dir: str = "../results") -> None:
-    """Main evaluation routine."""
-    filename = Path(output_dir).expanduser() / f"{file}.json"
-    with open(vuln_file, "r", encoding="utf-8") as f:
-        vulns = json.load(f)
-
-    with open(filename, "r", encoding="utf-8") as f:
-        results = json.load(f)
-
+def evaluate_results(results, annotations):
+    """Evaluate the predictions in one matrix cell or historical result file."""
     for counts in RES_MAP.values():
         for key in counts:
             counts[key] = 0
 
-    pairs, matching = match_annotations(results, vulns)
+    pairs, matching = match_annotations(results, annotations)
     statuses = Counter(
         entry.get("status", "unvalidated")
         for entry in results
@@ -217,6 +209,19 @@ def main(file: str, vuln_file: str | Path = DEFAULT_ANNOTATIONS,
     metrics["annotation_matching"] = matching
     if statuses:
         metrics["prediction_status_counts"] = dict(statuses)
+    return metrics
+
+
+def main(file: str, vuln_file: str | Path = DEFAULT_ANNOTATIONS,
+         output_dir: str = "../results") -> None:
+    """Main evaluation routine."""
+    filename = Path(output_dir).expanduser() / f"{file}.json"
+    with open(vuln_file, "r", encoding="utf-8") as f:
+        annotations = json.load(f)
+    with filename.open(encoding="utf-8") as f:
+        results = json.load(f)
+
+    metrics = evaluate_results(results, annotations)
     metrics_file = filename.with_name(f"{filename.stem}_metrics_rp.json")
     with metrics_file.open("w", encoding="utf-8") as f:
         json.dump(metrics, f, indent=4, ensure_ascii=False)

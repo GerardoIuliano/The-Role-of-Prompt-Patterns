@@ -18,7 +18,7 @@
       "id": "rwkv7-g1m-13-3b",
       "model": "RWKV/RWKV7-G1m-13.3B-20261130",
       "architecture": "recurrent_rwkv7",
-      "base_url": "http://127.0.0.1:1234/v1"
+      "base_url": "http://172.31.16.1:1234/v1"
     },
     {
       "id": "qwen36-35b-a3b",

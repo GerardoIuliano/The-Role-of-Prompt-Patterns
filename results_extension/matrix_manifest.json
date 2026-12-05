@@ -31,6 +31,18 @@
       "architecture": "looped_transformer",
       "base_url": "http://127.0.0.1:8000/v1",
       "temperature": null
+    },
+    "nemotron-3-nano-30b-a3b-fp8": {
+      "model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+      "architecture": "hybrid_mamba2_attention_moe",
+      "base_url": "http://127.0.0.1:8000/v1",
+      "temperature": null
+    },
+    "falcon-h1r-7b": {
+      "model": "tiiuae/Falcon-H1R-7B",
+      "architecture": "hybrid_mamba2_attention",
+      "base_url": "http://127.0.0.1:8000/v1",
+      "temperature": null
     }
   },
   "concurrency": 128,
@@ -1400,6 +1412,294 @@
       "prompt": "TASK_PERSONA_COT_FEW_SHOT",
       "replica": 3,
       "filename": "3_TASK_PERSONA_COT_FEW_SHOT_dory1-0-4b-bf16.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_ONLY",
+      "replica": 1,
+      "filename": "1_TASK_ONLY_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_ONLY",
+      "replica": 2,
+      "filename": "2_TASK_ONLY_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_ONLY",
+      "replica": 3,
+      "filename": "3_TASK_ONLY_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_PERSONA",
+      "replica": 1,
+      "filename": "1_TASK_PERSONA_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_PERSONA",
+      "replica": 2,
+      "filename": "2_TASK_PERSONA_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_PERSONA",
+      "replica": 3,
+      "filename": "3_TASK_PERSONA_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_COT",
+      "replica": 1,
+      "filename": "1_TASK_COT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_COT",
+      "replica": 2,
+      "filename": "2_TASK_COT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_COT",
+      "replica": 3,
+      "filename": "3_TASK_COT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_FEW_SHOT",
+      "replica": 1,
+      "filename": "1_TASK_FEW_SHOT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_FEW_SHOT",
+      "replica": 2,
+      "filename": "2_TASK_FEW_SHOT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_FEW_SHOT",
+      "replica": 3,
+      "filename": "3_TASK_FEW_SHOT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_PERSONA_COT",
+      "replica": 1,
+      "filename": "1_TASK_PERSONA_COT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_PERSONA_COT",
+      "replica": 2,
+      "filename": "2_TASK_PERSONA_COT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_PERSONA_COT",
+      "replica": 3,
+      "filename": "3_TASK_PERSONA_COT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_PERSONA_FEW_SHOT",
+      "replica": 1,
+      "filename": "1_TASK_PERSONA_FEW_SHOT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_PERSONA_FEW_SHOT",
+      "replica": 2,
+      "filename": "2_TASK_PERSONA_FEW_SHOT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_PERSONA_FEW_SHOT",
+      "replica": 3,
+      "filename": "3_TASK_PERSONA_FEW_SHOT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_COT_FEW_SHOT",
+      "replica": 1,
+      "filename": "1_TASK_COT_FEW_SHOT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_COT_FEW_SHOT",
+      "replica": 2,
+      "filename": "2_TASK_COT_FEW_SHOT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_COT_FEW_SHOT",
+      "replica": 3,
+      "filename": "3_TASK_COT_FEW_SHOT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_PERSONA_COT_FEW_SHOT",
+      "replica": 1,
+      "filename": "1_TASK_PERSONA_COT_FEW_SHOT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_PERSONA_COT_FEW_SHOT",
+      "replica": 2,
+      "filename": "2_TASK_PERSONA_COT_FEW_SHOT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "nemotron-3-nano-30b-a3b-fp8",
+      "prompt": "TASK_PERSONA_COT_FEW_SHOT",
+      "replica": 3,
+      "filename": "3_TASK_PERSONA_COT_FEW_SHOT_nemotron-3-nano-30b-a3b-fp8.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_ONLY",
+      "replica": 1,
+      "filename": "1_TASK_ONLY_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_ONLY",
+      "replica": 2,
+      "filename": "2_TASK_ONLY_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_ONLY",
+      "replica": 3,
+      "filename": "3_TASK_ONLY_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_PERSONA",
+      "replica": 1,
+      "filename": "1_TASK_PERSONA_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_PERSONA",
+      "replica": 2,
+      "filename": "2_TASK_PERSONA_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_PERSONA",
+      "replica": 3,
+      "filename": "3_TASK_PERSONA_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_COT",
+      "replica": 1,
+      "filename": "1_TASK_COT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_COT",
+      "replica": 2,
+      "filename": "2_TASK_COT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_COT",
+      "replica": 3,
+      "filename": "3_TASK_COT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_FEW_SHOT",
+      "replica": 1,
+      "filename": "1_TASK_FEW_SHOT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_FEW_SHOT",
+      "replica": 2,
+      "filename": "2_TASK_FEW_SHOT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_FEW_SHOT",
+      "replica": 3,
+      "filename": "3_TASK_FEW_SHOT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_PERSONA_COT",
+      "replica": 1,
+      "filename": "1_TASK_PERSONA_COT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_PERSONA_COT",
+      "replica": 2,
+      "filename": "2_TASK_PERSONA_COT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_PERSONA_COT",
+      "replica": 3,
+      "filename": "3_TASK_PERSONA_COT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_PERSONA_FEW_SHOT",
+      "replica": 1,
+      "filename": "1_TASK_PERSONA_FEW_SHOT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_PERSONA_FEW_SHOT",
+      "replica": 2,
+      "filename": "2_TASK_PERSONA_FEW_SHOT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_PERSONA_FEW_SHOT",
+      "replica": 3,
+      "filename": "3_TASK_PERSONA_FEW_SHOT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_COT_FEW_SHOT",
+      "replica": 1,
+      "filename": "1_TASK_COT_FEW_SHOT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_COT_FEW_SHOT",
+      "replica": 2,
+      "filename": "2_TASK_COT_FEW_SHOT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_COT_FEW_SHOT",
+      "replica": 3,
+      "filename": "3_TASK_COT_FEW_SHOT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_PERSONA_COT_FEW_SHOT",
+      "replica": 1,
+      "filename": "1_TASK_PERSONA_COT_FEW_SHOT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_PERSONA_COT_FEW_SHOT",
+      "replica": 2,
+      "filename": "2_TASK_PERSONA_COT_FEW_SHOT_falcon-h1r-7b.json"
+    },
+    {
+      "model_id": "falcon-h1r-7b",
+      "prompt": "TASK_PERSONA_COT_FEW_SHOT",
+      "replica": 3,
+      "filename": "3_TASK_PERSONA_COT_FEW_SHOT_falcon-h1r-7b.json"
     }
   ]
 }

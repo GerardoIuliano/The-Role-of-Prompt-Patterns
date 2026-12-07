@@ -1,0 +1,2795 @@
+{
+  "model_id": "rwkv7-g1m-13-3b-lmstudio",
+  "model": "RWKV/RWKV7-G1m-13.3B-20261130",
+  "architecture": "recurrent_rwkv7",
+  "contracts_per_replica": 139,
+  "prompts": {
+    "TASK_ONLY": {
+      "replicas": [
+        {
+          "replica": 1,
+          "source_file": "1_TASK_ONLY_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 138,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 10,
+              "fp": 55,
+              "tn": 65,
+              "fn": 8,
+              "precision": 0.15,
+              "recall": 0.56,
+              "specificity": 0.54,
+              "f1_score": 0.24
+            },
+            {
+              "class": "arithmetic",
+              "tp": 7,
+              "fp": 54,
+              "tn": 69,
+              "fn": 8,
+              "precision": 0.11,
+              "recall": 0.47,
+              "specificity": 0.56,
+              "f1_score": 0.18
+            },
+            {
+              "class": "front_running",
+              "tp": 1,
+              "fp": 42,
+              "tn": 92,
+              "fn": 3,
+              "precision": 0.02,
+              "recall": 0.25,
+              "specificity": 0.69,
+              "f1_score": 0.04
+            },
+            {
+              "class": "reentrancy",
+              "tp": 26,
+              "fp": 46,
+              "tn": 61,
+              "fn": 5,
+              "precision": 0.36,
+              "recall": 0.84,
+              "specificity": 0.57,
+              "f1_score": 0.5
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 3,
+              "fp": 41,
+              "tn": 92,
+              "fn": 2,
+              "precision": 0.07,
+              "recall": 0.6,
+              "specificity": 0.69,
+              "f1_score": 0.12
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 43,
+              "fp": 53,
+              "tn": 34,
+              "fn": 8,
+              "precision": 0.45,
+              "recall": 0.84,
+              "specificity": 0.39,
+              "f1_score": 0.59
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 2,
+              "fp": 63,
+              "tn": 69,
+              "fn": 4,
+              "precision": 0.03,
+              "recall": 0.33,
+              "specificity": 0.52,
+              "f1_score": 0.06
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 6,
+              "fp": 20,
+              "tn": 110,
+              "fn": 2,
+              "precision": 0.23,
+              "recall": 0.75,
+              "specificity": 0.85,
+              "f1_score": 0.35
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.58,
+            "specificity": 0.6,
+            "f1_score": 0.26
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 138,
+            "failed": 1
+          }
+        },
+        {
+          "replica": 2,
+          "source_file": "2_TASK_ONLY_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 138,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 12,
+              "fp": 67,
+              "tn": 53,
+              "fn": 6,
+              "precision": 0.15,
+              "recall": 0.67,
+              "specificity": 0.44,
+              "f1_score": 0.25
+            },
+            {
+              "class": "arithmetic",
+              "tp": 12,
+              "fp": 67,
+              "tn": 56,
+              "fn": 3,
+              "precision": 0.15,
+              "recall": 0.8,
+              "specificity": 0.46,
+              "f1_score": 0.26
+            },
+            {
+              "class": "front_running",
+              "tp": 3,
+              "fp": 49,
+              "tn": 85,
+              "fn": 1,
+              "precision": 0.06,
+              "recall": 0.75,
+              "specificity": 0.63,
+              "f1_score": 0.11
+            },
+            {
+              "class": "reentrancy",
+              "tp": 22,
+              "fp": 61,
+              "tn": 46,
+              "fn": 9,
+              "precision": 0.27,
+              "recall": 0.71,
+              "specificity": 0.43,
+              "f1_score": 0.39
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 4,
+              "fp": 43,
+              "tn": 90,
+              "fn": 1,
+              "precision": 0.09,
+              "recall": 0.8,
+              "specificity": 0.68,
+              "f1_score": 0.15
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 48,
+              "fp": 53,
+              "tn": 34,
+              "fn": 3,
+              "precision": 0.48,
+              "recall": 0.94,
+              "specificity": 0.39,
+              "f1_score": 0.63
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 3,
+              "fp": 64,
+              "tn": 68,
+              "fn": 3,
+              "precision": 0.04,
+              "recall": 0.5,
+              "specificity": 0.52,
+              "f1_score": 0.08
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 7,
+              "fp": 28,
+              "tn": 102,
+              "fn": 1,
+              "precision": 0.2,
+              "recall": 0.88,
+              "specificity": 0.78,
+              "f1_score": 0.33
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.76,
+            "specificity": 0.54,
+            "f1_score": 0.28
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 138,
+            "failed": 1
+          }
+        },
+        {
+          "replica": 3,
+          "source_file": "3_TASK_ONLY_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 138,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 11,
+              "fp": 57,
+              "tn": 63,
+              "fn": 7,
+              "precision": 0.16,
+              "recall": 0.61,
+              "specificity": 0.53,
+              "f1_score": 0.26
+            },
+            {
+              "class": "arithmetic",
+              "tp": 12,
+              "fp": 50,
+              "tn": 73,
+              "fn": 3,
+              "precision": 0.19,
+              "recall": 0.8,
+              "specificity": 0.59,
+              "f1_score": 0.31
+            },
+            {
+              "class": "front_running",
+              "tp": 0,
+              "fp": 29,
+              "tn": 105,
+              "fn": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.78,
+              "f1_score": 0.0
+            },
+            {
+              "class": "reentrancy",
+              "tp": 25,
+              "fp": 48,
+              "tn": 59,
+              "fn": 6,
+              "precision": 0.34,
+              "recall": 0.81,
+              "specificity": 0.55,
+              "f1_score": 0.48
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 4,
+              "fp": 33,
+              "tn": 100,
+              "fn": 1,
+              "precision": 0.11,
+              "recall": 0.8,
+              "specificity": 0.75,
+              "f1_score": 0.19
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 47,
+              "fp": 52,
+              "tn": 35,
+              "fn": 4,
+              "precision": 0.47,
+              "recall": 0.92,
+              "specificity": 0.4,
+              "f1_score": 0.63
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 2,
+              "fp": 61,
+              "tn": 71,
+              "fn": 4,
+              "precision": 0.03,
+              "recall": 0.33,
+              "specificity": 0.54,
+              "f1_score": 0.06
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 3,
+              "fp": 20,
+              "tn": 110,
+              "fn": 5,
+              "precision": 0.13,
+              "recall": 0.38,
+              "specificity": 0.85,
+              "f1_score": 0.19
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.58,
+            "specificity": 0.62,
+            "f1_score": 0.27
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 138,
+            "failed": 1
+          }
+        }
+      ],
+      "missing_replicas": [],
+      "replicas_in_average": [],
+      "macro_avg": null,
+      "per_class_avg": {},
+      "prediction_status_counts": {
+        "valid": 414,
+        "failed": 3
+      }
+    },
+    "TASK_PERSONA": {
+      "replicas": [
+        {
+          "replica": 1,
+          "source_file": "1_TASK_PERSONA_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 138,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 12,
+              "fp": 58,
+              "tn": 62,
+              "fn": 6,
+              "precision": 0.17,
+              "recall": 0.67,
+              "specificity": 0.52,
+              "f1_score": 0.27
+            },
+            {
+              "class": "arithmetic",
+              "tp": 12,
+              "fp": 67,
+              "tn": 56,
+              "fn": 3,
+              "precision": 0.15,
+              "recall": 0.8,
+              "specificity": 0.46,
+              "f1_score": 0.26
+            },
+            {
+              "class": "front_running",
+              "tp": 1,
+              "fp": 36,
+              "tn": 98,
+              "fn": 3,
+              "precision": 0.03,
+              "recall": 0.25,
+              "specificity": 0.73,
+              "f1_score": 0.05
+            },
+            {
+              "class": "reentrancy",
+              "tp": 21,
+              "fp": 49,
+              "tn": 58,
+              "fn": 10,
+              "precision": 0.3,
+              "recall": 0.68,
+              "specificity": 0.54,
+              "f1_score": 0.42
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 5,
+              "fp": 26,
+              "tn": 107,
+              "fn": 0,
+              "precision": 0.16,
+              "recall": 1.0,
+              "specificity": 0.8,
+              "f1_score": 0.28
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 43,
+              "fp": 52,
+              "tn": 35,
+              "fn": 8,
+              "precision": 0.45,
+              "recall": 0.84,
+              "specificity": 0.4,
+              "f1_score": 0.59
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 4,
+              "fp": 52,
+              "tn": 80,
+              "fn": 2,
+              "precision": 0.07,
+              "recall": 0.67,
+              "specificity": 0.61,
+              "f1_score": 0.13
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 4,
+              "fp": 22,
+              "tn": 108,
+              "fn": 4,
+              "precision": 0.15,
+              "recall": 0.5,
+              "specificity": 0.83,
+              "f1_score": 0.24
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.68,
+            "specificity": 0.61,
+            "f1_score": 0.28
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 138,
+            "failed": 1
+          }
+        },
+        {
+          "replica": 2,
+          "source_file": "2_TASK_PERSONA_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 138,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 8,
+              "fp": 66,
+              "tn": 54,
+              "fn": 10,
+              "precision": 0.11,
+              "recall": 0.44,
+              "specificity": 0.45,
+              "f1_score": 0.17
+            },
+            {
+              "class": "arithmetic",
+              "tp": 13,
+              "fp": 56,
+              "tn": 67,
+              "fn": 2,
+              "precision": 0.19,
+              "recall": 0.87,
+              "specificity": 0.54,
+              "f1_score": 0.31
+            },
+            {
+              "class": "front_running",
+              "tp": 1,
+              "fp": 26,
+              "tn": 108,
+              "fn": 3,
+              "precision": 0.04,
+              "recall": 0.25,
+              "specificity": 0.81,
+              "f1_score": 0.06
+            },
+            {
+              "class": "reentrancy",
+              "tp": 21,
+              "fp": 41,
+              "tn": 66,
+              "fn": 10,
+              "precision": 0.34,
+              "recall": 0.68,
+              "specificity": 0.62,
+              "f1_score": 0.45
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 1,
+              "fp": 26,
+              "tn": 107,
+              "fn": 4,
+              "precision": 0.04,
+              "recall": 0.2,
+              "specificity": 0.8,
+              "f1_score": 0.06
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 44,
+              "fp": 46,
+              "tn": 41,
+              "fn": 7,
+              "precision": 0.49,
+              "recall": 0.86,
+              "specificity": 0.47,
+              "f1_score": 0.62
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 5,
+              "fp": 52,
+              "tn": 80,
+              "fn": 1,
+              "precision": 0.09,
+              "recall": 0.83,
+              "specificity": 0.61,
+              "f1_score": 0.16
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 6,
+              "fp": 14,
+              "tn": 116,
+              "fn": 2,
+              "precision": 0.3,
+              "recall": 0.75,
+              "specificity": 0.89,
+              "f1_score": 0.43
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.2,
+            "recall": 0.61,
+            "specificity": 0.65,
+            "f1_score": 0.28
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 138,
+            "failed": 1
+          }
+        },
+        {
+          "replica": 3,
+          "source_file": "3_TASK_PERSONA_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 138,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 9,
+              "fp": 66,
+              "tn": 54,
+              "fn": 9,
+              "precision": 0.12,
+              "recall": 0.5,
+              "specificity": 0.45,
+              "f1_score": 0.19
+            },
+            {
+              "class": "arithmetic",
+              "tp": 12,
+              "fp": 63,
+              "tn": 60,
+              "fn": 3,
+              "precision": 0.16,
+              "recall": 0.8,
+              "specificity": 0.49,
+              "f1_score": 0.27
+            },
+            {
+              "class": "front_running",
+              "tp": 1,
+              "fp": 34,
+              "tn": 100,
+              "fn": 3,
+              "precision": 0.03,
+              "recall": 0.25,
+              "specificity": 0.75,
+              "f1_score": 0.05
+            },
+            {
+              "class": "reentrancy",
+              "tp": 24,
+              "fp": 40,
+              "tn": 67,
+              "fn": 7,
+              "precision": 0.38,
+              "recall": 0.77,
+              "specificity": 0.63,
+              "f1_score": 0.51
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 2,
+              "fp": 30,
+              "tn": 103,
+              "fn": 3,
+              "precision": 0.06,
+              "recall": 0.4,
+              "specificity": 0.77,
+              "f1_score": 0.11
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 44,
+              "fp": 52,
+              "tn": 35,
+              "fn": 7,
+              "precision": 0.46,
+              "recall": 0.86,
+              "specificity": 0.4,
+              "f1_score": 0.6
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 4,
+              "fp": 51,
+              "tn": 81,
+              "fn": 2,
+              "precision": 0.07,
+              "recall": 0.67,
+              "specificity": 0.61,
+              "f1_score": 0.13
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 6,
+              "fp": 16,
+              "tn": 114,
+              "fn": 2,
+              "precision": 0.27,
+              "recall": 0.75,
+              "specificity": 0.88,
+              "f1_score": 0.4
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.19,
+            "recall": 0.62,
+            "specificity": 0.62,
+            "f1_score": 0.28
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 138,
+            "failed": 1
+          }
+        }
+      ],
+      "missing_replicas": [],
+      "replicas_in_average": [],
+      "macro_avg": null,
+      "per_class_avg": {},
+      "prediction_status_counts": {
+        "valid": 414,
+        "failed": 3
+      }
+    },
+    "TASK_COT": {
+      "replicas": [
+        {
+          "replica": 1,
+          "source_file": "1_TASK_COT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 138,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 12,
+              "fp": 61,
+              "tn": 59,
+              "fn": 6,
+              "precision": 0.16,
+              "recall": 0.67,
+              "specificity": 0.49,
+              "f1_score": 0.26
+            },
+            {
+              "class": "arithmetic",
+              "tp": 12,
+              "fp": 50,
+              "tn": 73,
+              "fn": 3,
+              "precision": 0.19,
+              "recall": 0.8,
+              "specificity": 0.59,
+              "f1_score": 0.31
+            },
+            {
+              "class": "front_running",
+              "tp": 1,
+              "fp": 32,
+              "tn": 102,
+              "fn": 3,
+              "precision": 0.03,
+              "recall": 0.25,
+              "specificity": 0.76,
+              "f1_score": 0.05
+            },
+            {
+              "class": "reentrancy",
+              "tp": 20,
+              "fp": 46,
+              "tn": 61,
+              "fn": 11,
+              "precision": 0.3,
+              "recall": 0.65,
+              "specificity": 0.57,
+              "f1_score": 0.41
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 4,
+              "fp": 32,
+              "tn": 101,
+              "fn": 1,
+              "precision": 0.11,
+              "recall": 0.8,
+              "specificity": 0.76,
+              "f1_score": 0.2
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 43,
+              "fp": 56,
+              "tn": 31,
+              "fn": 8,
+              "precision": 0.43,
+              "recall": 0.84,
+              "specificity": 0.36,
+              "f1_score": 0.57
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 2,
+              "fp": 58,
+              "tn": 74,
+              "fn": 4,
+              "precision": 0.03,
+              "recall": 0.33,
+              "specificity": 0.56,
+              "f1_score": 0.06
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 4,
+              "fp": 13,
+              "tn": 117,
+              "fn": 4,
+              "precision": 0.24,
+              "recall": 0.5,
+              "specificity": 0.9,
+              "f1_score": 0.32
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.19,
+            "recall": 0.6,
+            "specificity": 0.62,
+            "f1_score": 0.27
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 138,
+            "failed": 1
+          }
+        },
+        {
+          "replica": 2,
+          "source_file": "2_TASK_COT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 138,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 8,
+              "fp": 69,
+              "tn": 51,
+              "fn": 10,
+              "precision": 0.1,
+              "recall": 0.44,
+              "specificity": 0.42,
+              "f1_score": 0.17
+            },
+            {
+              "class": "arithmetic",
+              "tp": 13,
+              "fp": 54,
+              "tn": 69,
+              "fn": 2,
+              "precision": 0.19,
+              "recall": 0.87,
+              "specificity": 0.56,
+              "f1_score": 0.32
+            },
+            {
+              "class": "front_running",
+              "tp": 2,
+              "fp": 45,
+              "tn": 89,
+              "fn": 2,
+              "precision": 0.04,
+              "recall": 0.5,
+              "specificity": 0.66,
+              "f1_score": 0.08
+            },
+            {
+              "class": "reentrancy",
+              "tp": 26,
+              "fp": 48,
+              "tn": 59,
+              "fn": 5,
+              "precision": 0.35,
+              "recall": 0.84,
+              "specificity": 0.55,
+              "f1_score": 0.5
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 4,
+              "fp": 36,
+              "tn": 97,
+              "fn": 1,
+              "precision": 0.1,
+              "recall": 0.8,
+              "specificity": 0.73,
+              "f1_score": 0.18
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 47,
+              "fp": 46,
+              "tn": 41,
+              "fn": 4,
+              "precision": 0.51,
+              "recall": 0.92,
+              "specificity": 0.47,
+              "f1_score": 0.65
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 2,
+              "fp": 64,
+              "tn": 68,
+              "fn": 4,
+              "precision": 0.03,
+              "recall": 0.33,
+              "specificity": 0.52,
+              "f1_score": 0.06
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 5,
+              "fp": 18,
+              "tn": 112,
+              "fn": 3,
+              "precision": 0.22,
+              "recall": 0.62,
+              "specificity": 0.86,
+              "f1_score": 0.32
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.19,
+            "recall": 0.67,
+            "specificity": 0.6,
+            "f1_score": 0.29
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 138,
+            "failed": 1
+          }
+        },
+        {
+          "replica": 3,
+          "source_file": "3_TASK_COT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 138,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 14,
+              "fp": 60,
+              "tn": 60,
+              "fn": 4,
+              "precision": 0.19,
+              "recall": 0.78,
+              "specificity": 0.5,
+              "f1_score": 0.3
+            },
+            {
+              "class": "arithmetic",
+              "tp": 11,
+              "fp": 44,
+              "tn": 79,
+              "fn": 4,
+              "precision": 0.2,
+              "recall": 0.73,
+              "specificity": 0.64,
+              "f1_score": 0.31
+            },
+            {
+              "class": "front_running",
+              "tp": 1,
+              "fp": 35,
+              "tn": 99,
+              "fn": 3,
+              "precision": 0.03,
+              "recall": 0.25,
+              "specificity": 0.74,
+              "f1_score": 0.05
+            },
+            {
+              "class": "reentrancy",
+              "tp": 23,
+              "fp": 53,
+              "tn": 54,
+              "fn": 8,
+              "precision": 0.3,
+              "recall": 0.74,
+              "specificity": 0.5,
+              "f1_score": 0.43
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 1,
+              "fp": 36,
+              "tn": 97,
+              "fn": 4,
+              "precision": 0.03,
+              "recall": 0.2,
+              "specificity": 0.73,
+              "f1_score": 0.05
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 46,
+              "fp": 52,
+              "tn": 35,
+              "fn": 5,
+              "precision": 0.47,
+              "recall": 0.9,
+              "specificity": 0.4,
+              "f1_score": 0.62
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 3,
+              "fp": 57,
+              "tn": 75,
+              "fn": 3,
+              "precision": 0.05,
+              "recall": 0.5,
+              "specificity": 0.57,
+              "f1_score": 0.09
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 8,
+              "fp": 15,
+              "tn": 115,
+              "fn": 0,
+              "precision": 0.35,
+              "recall": 1.0,
+              "specificity": 0.88,
+              "f1_score": 0.52
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.2,
+            "recall": 0.64,
+            "specificity": 0.62,
+            "f1_score": 0.3
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 138,
+            "failed": 1
+          }
+        }
+      ],
+      "missing_replicas": [],
+      "replicas_in_average": [],
+      "macro_avg": null,
+      "per_class_avg": {},
+      "prediction_status_counts": {
+        "valid": 414,
+        "failed": 3
+      }
+    },
+    "TASK_FEW_SHOT": {
+      "replicas": [
+        {
+          "replica": 1,
+          "source_file": "1_TASK_FEW_SHOT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 137,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 13,
+              "fp": 65,
+              "tn": 54,
+              "fn": 5,
+              "precision": 0.17,
+              "recall": 0.72,
+              "specificity": 0.45,
+              "f1_score": 0.27
+            },
+            {
+              "class": "arithmetic",
+              "tp": 8,
+              "fp": 41,
+              "tn": 81,
+              "fn": 7,
+              "precision": 0.16,
+              "recall": 0.53,
+              "specificity": 0.66,
+              "f1_score": 0.25
+            },
+            {
+              "class": "front_running",
+              "tp": 2,
+              "fp": 33,
+              "tn": 100,
+              "fn": 2,
+              "precision": 0.06,
+              "recall": 0.5,
+              "specificity": 0.75,
+              "f1_score": 0.1
+            },
+            {
+              "class": "reentrancy",
+              "tp": 17,
+              "fp": 44,
+              "tn": 63,
+              "fn": 13,
+              "precision": 0.28,
+              "recall": 0.57,
+              "specificity": 0.59,
+              "f1_score": 0.37
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 5,
+              "fp": 30,
+              "tn": 102,
+              "fn": 0,
+              "precision": 0.14,
+              "recall": 1.0,
+              "specificity": 0.77,
+              "f1_score": 0.25
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 42,
+              "fp": 38,
+              "tn": 48,
+              "fn": 9,
+              "precision": 0.53,
+              "recall": 0.82,
+              "specificity": 0.56,
+              "f1_score": 0.64
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 4,
+              "fp": 53,
+              "tn": 78,
+              "fn": 2,
+              "precision": 0.07,
+              "recall": 0.67,
+              "specificity": 0.6,
+              "f1_score": 0.13
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 1,
+              "fp": 33,
+              "tn": 96,
+              "fn": 7,
+              "precision": 0.03,
+              "recall": 0.12,
+              "specificity": 0.74,
+              "f1_score": 0.05
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.62,
+            "specificity": 0.64,
+            "f1_score": 0.26
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 137,
+            "failed": 2
+          }
+        },
+        {
+          "replica": 2,
+          "source_file": "2_TASK_FEW_SHOT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 137,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 12,
+              "fp": 68,
+              "tn": 51,
+              "fn": 6,
+              "precision": 0.15,
+              "recall": 0.67,
+              "specificity": 0.43,
+              "f1_score": 0.24
+            },
+            {
+              "class": "arithmetic",
+              "tp": 10,
+              "fp": 48,
+              "tn": 74,
+              "fn": 5,
+              "precision": 0.17,
+              "recall": 0.67,
+              "specificity": 0.61,
+              "f1_score": 0.27
+            },
+            {
+              "class": "front_running",
+              "tp": 0,
+              "fp": 37,
+              "tn": 96,
+              "fn": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.72,
+              "f1_score": 0.0
+            },
+            {
+              "class": "reentrancy",
+              "tp": 17,
+              "fp": 47,
+              "tn": 60,
+              "fn": 13,
+              "precision": 0.27,
+              "recall": 0.57,
+              "specificity": 0.56,
+              "f1_score": 0.36
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 3,
+              "fp": 35,
+              "tn": 97,
+              "fn": 2,
+              "precision": 0.08,
+              "recall": 0.6,
+              "specificity": 0.73,
+              "f1_score": 0.14
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 43,
+              "fp": 47,
+              "tn": 39,
+              "fn": 8,
+              "precision": 0.48,
+              "recall": 0.84,
+              "specificity": 0.45,
+              "f1_score": 0.61
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 2,
+              "fp": 51,
+              "tn": 80,
+              "fn": 4,
+              "precision": 0.04,
+              "recall": 0.33,
+              "specificity": 0.61,
+              "f1_score": 0.07
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 2,
+              "fp": 32,
+              "tn": 97,
+              "fn": 6,
+              "precision": 0.06,
+              "recall": 0.25,
+              "specificity": 0.75,
+              "f1_score": 0.1
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.16,
+            "recall": 0.49,
+            "specificity": 0.61,
+            "f1_score": 0.22
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 137,
+            "failed": 2
+          }
+        },
+        {
+          "replica": 3,
+          "source_file": "3_TASK_FEW_SHOT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 137,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 13,
+              "fp": 65,
+              "tn": 54,
+              "fn": 5,
+              "precision": 0.17,
+              "recall": 0.72,
+              "specificity": 0.45,
+              "f1_score": 0.27
+            },
+            {
+              "class": "arithmetic",
+              "tp": 11,
+              "fp": 40,
+              "tn": 82,
+              "fn": 4,
+              "precision": 0.22,
+              "recall": 0.73,
+              "specificity": 0.67,
+              "f1_score": 0.33
+            },
+            {
+              "class": "front_running",
+              "tp": 1,
+              "fp": 35,
+              "tn": 98,
+              "fn": 3,
+              "precision": 0.03,
+              "recall": 0.25,
+              "specificity": 0.74,
+              "f1_score": 0.05
+            },
+            {
+              "class": "reentrancy",
+              "tp": 17,
+              "fp": 45,
+              "tn": 62,
+              "fn": 13,
+              "precision": 0.27,
+              "recall": 0.57,
+              "specificity": 0.58,
+              "f1_score": 0.37
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 4,
+              "fp": 33,
+              "tn": 99,
+              "fn": 1,
+              "precision": 0.11,
+              "recall": 0.8,
+              "specificity": 0.75,
+              "f1_score": 0.19
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 42,
+              "fp": 44,
+              "tn": 42,
+              "fn": 9,
+              "precision": 0.49,
+              "recall": 0.82,
+              "specificity": 0.49,
+              "f1_score": 0.61
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 2,
+              "fp": 47,
+              "tn": 84,
+              "fn": 4,
+              "precision": 0.04,
+              "recall": 0.33,
+              "specificity": 0.64,
+              "f1_score": 0.07
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 5,
+              "fp": 31,
+              "tn": 98,
+              "fn": 3,
+              "precision": 0.14,
+              "recall": 0.62,
+              "specificity": 0.76,
+              "f1_score": 0.23
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.6,
+            "specificity": 0.64,
+            "f1_score": 0.27
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 137,
+            "failed": 2
+          }
+        }
+      ],
+      "missing_replicas": [],
+      "replicas_in_average": [],
+      "macro_avg": null,
+      "per_class_avg": {},
+      "prediction_status_counts": {
+        "valid": 411,
+        "failed": 6
+      }
+    },
+    "TASK_PERSONA_COT": {
+      "replicas": [
+        {
+          "replica": 1,
+          "source_file": "1_TASK_PERSONA_COT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 138,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 11,
+              "fp": 57,
+              "tn": 63,
+              "fn": 7,
+              "precision": 0.16,
+              "recall": 0.61,
+              "specificity": 0.53,
+              "f1_score": 0.26
+            },
+            {
+              "class": "arithmetic",
+              "tp": 13,
+              "fp": 65,
+              "tn": 58,
+              "fn": 2,
+              "precision": 0.17,
+              "recall": 0.87,
+              "specificity": 0.47,
+              "f1_score": 0.28
+            },
+            {
+              "class": "front_running",
+              "tp": 0,
+              "fp": 29,
+              "tn": 105,
+              "fn": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.78,
+              "f1_score": 0.0
+            },
+            {
+              "class": "reentrancy",
+              "tp": 21,
+              "fp": 46,
+              "tn": 61,
+              "fn": 10,
+              "precision": 0.31,
+              "recall": 0.68,
+              "specificity": 0.57,
+              "f1_score": 0.43
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 3,
+              "fp": 30,
+              "tn": 103,
+              "fn": 2,
+              "precision": 0.09,
+              "recall": 0.6,
+              "specificity": 0.77,
+              "f1_score": 0.16
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 42,
+              "fp": 53,
+              "tn": 34,
+              "fn": 9,
+              "precision": 0.44,
+              "recall": 0.82,
+              "specificity": 0.39,
+              "f1_score": 0.58
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 3,
+              "fp": 56,
+              "tn": 76,
+              "fn": 3,
+              "precision": 0.05,
+              "recall": 0.5,
+              "specificity": 0.58,
+              "f1_score": 0.09
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 7,
+              "fp": 19,
+              "tn": 111,
+              "fn": 1,
+              "precision": 0.27,
+              "recall": 0.88,
+              "specificity": 0.85,
+              "f1_score": 0.41
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.19,
+            "recall": 0.62,
+            "specificity": 0.62,
+            "f1_score": 0.28
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 138,
+            "failed": 1
+          }
+        },
+        {
+          "replica": 2,
+          "source_file": "2_TASK_PERSONA_COT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 138,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 11,
+              "fp": 57,
+              "tn": 63,
+              "fn": 7,
+              "precision": 0.16,
+              "recall": 0.61,
+              "specificity": 0.53,
+              "f1_score": 0.26
+            },
+            {
+              "class": "arithmetic",
+              "tp": 10,
+              "fp": 58,
+              "tn": 65,
+              "fn": 5,
+              "precision": 0.15,
+              "recall": 0.67,
+              "specificity": 0.53,
+              "f1_score": 0.24
+            },
+            {
+              "class": "front_running",
+              "tp": 1,
+              "fp": 27,
+              "tn": 107,
+              "fn": 3,
+              "precision": 0.04,
+              "recall": 0.25,
+              "specificity": 0.8,
+              "f1_score": 0.06
+            },
+            {
+              "class": "reentrancy",
+              "tp": 22,
+              "fp": 38,
+              "tn": 69,
+              "fn": 9,
+              "precision": 0.37,
+              "recall": 0.71,
+              "specificity": 0.64,
+              "f1_score": 0.48
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 3,
+              "fp": 23,
+              "tn": 110,
+              "fn": 2,
+              "precision": 0.12,
+              "recall": 0.6,
+              "specificity": 0.83,
+              "f1_score": 0.19
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 40,
+              "fp": 47,
+              "tn": 40,
+              "fn": 11,
+              "precision": 0.46,
+              "recall": 0.78,
+              "specificity": 0.46,
+              "f1_score": 0.58
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 3,
+              "fp": 45,
+              "tn": 87,
+              "fn": 3,
+              "precision": 0.06,
+              "recall": 0.5,
+              "specificity": 0.66,
+              "f1_score": 0.11
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 2,
+              "fp": 15,
+              "tn": 115,
+              "fn": 6,
+              "precision": 0.12,
+              "recall": 0.25,
+              "specificity": 0.88,
+              "f1_score": 0.16
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.55,
+            "specificity": 0.67,
+            "f1_score": 0.26
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 138,
+            "failed": 1
+          }
+        },
+        {
+          "replica": 3,
+          "source_file": "3_TASK_PERSONA_COT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 138,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 11,
+              "fp": 54,
+              "tn": 66,
+              "fn": 7,
+              "precision": 0.17,
+              "recall": 0.61,
+              "specificity": 0.55,
+              "f1_score": 0.27
+            },
+            {
+              "class": "arithmetic",
+              "tp": 14,
+              "fp": 63,
+              "tn": 60,
+              "fn": 1,
+              "precision": 0.18,
+              "recall": 0.93,
+              "specificity": 0.49,
+              "f1_score": 0.3
+            },
+            {
+              "class": "front_running",
+              "tp": 1,
+              "fp": 30,
+              "tn": 104,
+              "fn": 3,
+              "precision": 0.03,
+              "recall": 0.25,
+              "specificity": 0.78,
+              "f1_score": 0.06
+            },
+            {
+              "class": "reentrancy",
+              "tp": 22,
+              "fp": 40,
+              "tn": 67,
+              "fn": 9,
+              "precision": 0.35,
+              "recall": 0.71,
+              "specificity": 0.63,
+              "f1_score": 0.47
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 2,
+              "fp": 29,
+              "tn": 104,
+              "fn": 3,
+              "precision": 0.06,
+              "recall": 0.4,
+              "specificity": 0.78,
+              "f1_score": 0.11
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 39,
+              "fp": 50,
+              "tn": 37,
+              "fn": 12,
+              "precision": 0.44,
+              "recall": 0.76,
+              "specificity": 0.43,
+              "f1_score": 0.56
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 5,
+              "fp": 47,
+              "tn": 85,
+              "fn": 1,
+              "precision": 0.1,
+              "recall": 0.83,
+              "specificity": 0.64,
+              "f1_score": 0.17
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 3,
+              "fp": 19,
+              "tn": 111,
+              "fn": 5,
+              "precision": 0.14,
+              "recall": 0.38,
+              "specificity": 0.85,
+              "f1_score": 0.2
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.61,
+            "specificity": 0.64,
+            "f1_score": 0.27
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 138,
+            "failed": 1
+          }
+        }
+      ],
+      "missing_replicas": [],
+      "replicas_in_average": [],
+      "macro_avg": null,
+      "per_class_avg": {},
+      "prediction_status_counts": {
+        "valid": 414,
+        "failed": 3
+      }
+    },
+    "TASK_PERSONA_FEW_SHOT": {
+      "replicas": [
+        {
+          "replica": 1,
+          "source_file": "1_TASK_PERSONA_FEW_SHOT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 137,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 12,
+              "fp": 67,
+              "tn": 52,
+              "fn": 6,
+              "precision": 0.15,
+              "recall": 0.67,
+              "specificity": 0.44,
+              "f1_score": 0.25
+            },
+            {
+              "class": "arithmetic",
+              "tp": 13,
+              "fp": 53,
+              "tn": 69,
+              "fn": 2,
+              "precision": 0.2,
+              "recall": 0.87,
+              "specificity": 0.57,
+              "f1_score": 0.32
+            },
+            {
+              "class": "front_running",
+              "tp": 2,
+              "fp": 32,
+              "tn": 101,
+              "fn": 2,
+              "precision": 0.06,
+              "recall": 0.5,
+              "specificity": 0.76,
+              "f1_score": 0.11
+            },
+            {
+              "class": "reentrancy",
+              "tp": 16,
+              "fp": 40,
+              "tn": 67,
+              "fn": 14,
+              "precision": 0.29,
+              "recall": 0.53,
+              "specificity": 0.63,
+              "f1_score": 0.37
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 2,
+              "fp": 33,
+              "tn": 99,
+              "fn": 3,
+              "precision": 0.06,
+              "recall": 0.4,
+              "specificity": 0.75,
+              "f1_score": 0.1
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 40,
+              "fp": 46,
+              "tn": 40,
+              "fn": 11,
+              "precision": 0.47,
+              "recall": 0.78,
+              "specificity": 0.47,
+              "f1_score": 0.58
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 4,
+              "fp": 47,
+              "tn": 84,
+              "fn": 2,
+              "precision": 0.08,
+              "recall": 0.67,
+              "specificity": 0.64,
+              "f1_score": 0.14
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 4,
+              "fp": 30,
+              "tn": 99,
+              "fn": 4,
+              "precision": 0.12,
+              "recall": 0.5,
+              "specificity": 0.77,
+              "f1_score": 0.19
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.61,
+            "specificity": 0.63,
+            "f1_score": 0.26
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 137,
+            "failed": 2
+          }
+        },
+        {
+          "replica": 2,
+          "source_file": "2_TASK_PERSONA_FEW_SHOT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 137,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 13,
+              "fp": 69,
+              "tn": 50,
+              "fn": 5,
+              "precision": 0.16,
+              "recall": 0.72,
+              "specificity": 0.42,
+              "f1_score": 0.26
+            },
+            {
+              "class": "arithmetic",
+              "tp": 11,
+              "fp": 52,
+              "tn": 70,
+              "fn": 4,
+              "precision": 0.17,
+              "recall": 0.73,
+              "specificity": 0.57,
+              "f1_score": 0.28
+            },
+            {
+              "class": "front_running",
+              "tp": 2,
+              "fp": 36,
+              "tn": 97,
+              "fn": 2,
+              "precision": 0.05,
+              "recall": 0.5,
+              "specificity": 0.73,
+              "f1_score": 0.1
+            },
+            {
+              "class": "reentrancy",
+              "tp": 17,
+              "fp": 45,
+              "tn": 62,
+              "fn": 13,
+              "precision": 0.27,
+              "recall": 0.57,
+              "specificity": 0.58,
+              "f1_score": 0.37
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 3,
+              "fp": 34,
+              "tn": 98,
+              "fn": 2,
+              "precision": 0.08,
+              "recall": 0.6,
+              "specificity": 0.74,
+              "f1_score": 0.14
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 43,
+              "fp": 47,
+              "tn": 39,
+              "fn": 8,
+              "precision": 0.48,
+              "recall": 0.84,
+              "specificity": 0.45,
+              "f1_score": 0.61
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 5,
+              "fp": 49,
+              "tn": 82,
+              "fn": 1,
+              "precision": 0.09,
+              "recall": 0.83,
+              "specificity": 0.63,
+              "f1_score": 0.17
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 6,
+              "fp": 33,
+              "tn": 96,
+              "fn": 2,
+              "precision": 0.15,
+              "recall": 0.75,
+              "specificity": 0.74,
+              "f1_score": 0.26
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.69,
+            "specificity": 0.61,
+            "f1_score": 0.27
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 137,
+            "failed": 2
+          }
+        },
+        {
+          "replica": 3,
+          "source_file": "3_TASK_PERSONA_FEW_SHOT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 137,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 8,
+              "fp": 71,
+              "tn": 48,
+              "fn": 10,
+              "precision": 0.1,
+              "recall": 0.44,
+              "specificity": 0.4,
+              "f1_score": 0.16
+            },
+            {
+              "class": "arithmetic",
+              "tp": 11,
+              "fp": 46,
+              "tn": 76,
+              "fn": 4,
+              "precision": 0.19,
+              "recall": 0.73,
+              "specificity": 0.62,
+              "f1_score": 0.31
+            },
+            {
+              "class": "front_running",
+              "tp": 0,
+              "fp": 29,
+              "tn": 104,
+              "fn": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.78,
+              "f1_score": 0.0
+            },
+            {
+              "class": "reentrancy",
+              "tp": 10,
+              "fp": 39,
+              "tn": 68,
+              "fn": 20,
+              "precision": 0.2,
+              "recall": 0.33,
+              "specificity": 0.64,
+              "f1_score": 0.25
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 3,
+              "fp": 25,
+              "tn": 107,
+              "fn": 2,
+              "precision": 0.11,
+              "recall": 0.6,
+              "specificity": 0.81,
+              "f1_score": 0.18
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 41,
+              "fp": 37,
+              "tn": 49,
+              "fn": 10,
+              "precision": 0.53,
+              "recall": 0.8,
+              "specificity": 0.57,
+              "f1_score": 0.64
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 1,
+              "fp": 40,
+              "tn": 91,
+              "fn": 5,
+              "precision": 0.02,
+              "recall": 0.17,
+              "specificity": 0.69,
+              "f1_score": 0.04
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 5,
+              "fp": 24,
+              "tn": 105,
+              "fn": 3,
+              "precision": 0.17,
+              "recall": 0.62,
+              "specificity": 0.81,
+              "f1_score": 0.27
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.17,
+            "recall": 0.46,
+            "specificity": 0.67,
+            "f1_score": 0.23
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 137,
+            "failed": 2
+          }
+        }
+      ],
+      "missing_replicas": [],
+      "replicas_in_average": [],
+      "macro_avg": null,
+      "per_class_avg": {},
+      "prediction_status_counts": {
+        "valid": 411,
+        "failed": 6
+      }
+    },
+    "TASK_COT_FEW_SHOT": {
+      "replicas": [
+        {
+          "replica": 1,
+          "source_file": "1_TASK_COT_FEW_SHOT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 137,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 12,
+              "fp": 64,
+              "tn": 55,
+              "fn": 6,
+              "precision": 0.16,
+              "recall": 0.67,
+              "specificity": 0.46,
+              "f1_score": 0.26
+            },
+            {
+              "class": "arithmetic",
+              "tp": 10,
+              "fp": 44,
+              "tn": 78,
+              "fn": 5,
+              "precision": 0.19,
+              "recall": 0.67,
+              "specificity": 0.64,
+              "f1_score": 0.29
+            },
+            {
+              "class": "front_running",
+              "tp": 1,
+              "fp": 37,
+              "tn": 96,
+              "fn": 3,
+              "precision": 0.03,
+              "recall": 0.25,
+              "specificity": 0.72,
+              "f1_score": 0.05
+            },
+            {
+              "class": "reentrancy",
+              "tp": 19,
+              "fp": 42,
+              "tn": 65,
+              "fn": 11,
+              "precision": 0.31,
+              "recall": 0.63,
+              "specificity": 0.61,
+              "f1_score": 0.42
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 2,
+              "fp": 33,
+              "tn": 99,
+              "fn": 3,
+              "precision": 0.06,
+              "recall": 0.4,
+              "specificity": 0.75,
+              "f1_score": 0.1
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 39,
+              "fp": 43,
+              "tn": 43,
+              "fn": 12,
+              "precision": 0.48,
+              "recall": 0.76,
+              "specificity": 0.5,
+              "f1_score": 0.59
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 5,
+              "fp": 45,
+              "tn": 86,
+              "fn": 1,
+              "precision": 0.1,
+              "recall": 0.83,
+              "specificity": 0.66,
+              "f1_score": 0.18
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 4,
+              "fp": 27,
+              "tn": 102,
+              "fn": 4,
+              "precision": 0.13,
+              "recall": 0.5,
+              "specificity": 0.79,
+              "f1_score": 0.21
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.59,
+            "specificity": 0.64,
+            "f1_score": 0.26
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 137,
+            "failed": 2
+          }
+        },
+        {
+          "replica": 2,
+          "source_file": "2_TASK_COT_FEW_SHOT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 137,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 14,
+              "fp": 63,
+              "tn": 56,
+              "fn": 4,
+              "precision": 0.18,
+              "recall": 0.78,
+              "specificity": 0.47,
+              "f1_score": 0.29
+            },
+            {
+              "class": "arithmetic",
+              "tp": 12,
+              "fp": 40,
+              "tn": 82,
+              "fn": 3,
+              "precision": 0.23,
+              "recall": 0.8,
+              "specificity": 0.67,
+              "f1_score": 0.36
+            },
+            {
+              "class": "front_running",
+              "tp": 2,
+              "fp": 31,
+              "tn": 102,
+              "fn": 2,
+              "precision": 0.06,
+              "recall": 0.5,
+              "specificity": 0.77,
+              "f1_score": 0.11
+            },
+            {
+              "class": "reentrancy",
+              "tp": 18,
+              "fp": 43,
+              "tn": 64,
+              "fn": 12,
+              "precision": 0.3,
+              "recall": 0.6,
+              "specificity": 0.6,
+              "f1_score": 0.4
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 3,
+              "fp": 34,
+              "tn": 98,
+              "fn": 2,
+              "precision": 0.08,
+              "recall": 0.6,
+              "specificity": 0.74,
+              "f1_score": 0.14
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 39,
+              "fp": 33,
+              "tn": 53,
+              "fn": 12,
+              "precision": 0.54,
+              "recall": 0.76,
+              "specificity": 0.62,
+              "f1_score": 0.63
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 2,
+              "fp": 45,
+              "tn": 86,
+              "fn": 4,
+              "precision": 0.04,
+              "recall": 0.33,
+              "specificity": 0.66,
+              "f1_score": 0.08
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 5,
+              "fp": 28,
+              "tn": 101,
+              "fn": 3,
+              "precision": 0.15,
+              "recall": 0.62,
+              "specificity": 0.78,
+              "f1_score": 0.24
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.2,
+            "recall": 0.62,
+            "specificity": 0.66,
+            "f1_score": 0.28
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 137,
+            "failed": 2
+          }
+        },
+        {
+          "replica": 3,
+          "source_file": "3_TASK_COT_FEW_SHOT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 137,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 11,
+              "fp": 66,
+              "tn": 53,
+              "fn": 7,
+              "precision": 0.14,
+              "recall": 0.61,
+              "specificity": 0.45,
+              "f1_score": 0.23
+            },
+            {
+              "class": "arithmetic",
+              "tp": 9,
+              "fp": 40,
+              "tn": 82,
+              "fn": 6,
+              "precision": 0.18,
+              "recall": 0.6,
+              "specificity": 0.67,
+              "f1_score": 0.28
+            },
+            {
+              "class": "front_running",
+              "tp": 0,
+              "fp": 34,
+              "tn": 99,
+              "fn": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.74,
+              "f1_score": 0.0
+            },
+            {
+              "class": "reentrancy",
+              "tp": 21,
+              "fp": 34,
+              "tn": 73,
+              "fn": 9,
+              "precision": 0.38,
+              "recall": 0.7,
+              "specificity": 0.68,
+              "f1_score": 0.49
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 3,
+              "fp": 29,
+              "tn": 103,
+              "fn": 2,
+              "precision": 0.09,
+              "recall": 0.6,
+              "specificity": 0.78,
+              "f1_score": 0.16
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 41,
+              "fp": 47,
+              "tn": 39,
+              "fn": 10,
+              "precision": 0.47,
+              "recall": 0.8,
+              "specificity": 0.45,
+              "f1_score": 0.59
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 3,
+              "fp": 47,
+              "tn": 84,
+              "fn": 3,
+              "precision": 0.06,
+              "recall": 0.5,
+              "specificity": 0.64,
+              "f1_score": 0.11
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 4,
+              "fp": 26,
+              "tn": 103,
+              "fn": 4,
+              "precision": 0.13,
+              "recall": 0.5,
+              "specificity": 0.8,
+              "f1_score": 0.21
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.54,
+            "specificity": 0.65,
+            "f1_score": 0.26
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 137,
+            "failed": 2
+          }
+        }
+      ],
+      "missing_replicas": [],
+      "replicas_in_average": [],
+      "macro_avg": null,
+      "per_class_avg": {},
+      "prediction_status_counts": {
+        "valid": 411,
+        "failed": 6
+      }
+    },
+    "TASK_PERSONA_COT_FEW_SHOT": {
+      "replicas": [
+        {
+          "replica": 1,
+          "source_file": "1_TASK_PERSONA_COT_FEW_SHOT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 137,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 9,
+              "fp": 58,
+              "tn": 61,
+              "fn": 9,
+              "precision": 0.13,
+              "recall": 0.5,
+              "specificity": 0.51,
+              "f1_score": 0.21
+            },
+            {
+              "class": "arithmetic",
+              "tp": 14,
+              "fp": 38,
+              "tn": 84,
+              "fn": 1,
+              "precision": 0.27,
+              "recall": 0.93,
+              "specificity": 0.69,
+              "f1_score": 0.42
+            },
+            {
+              "class": "front_running",
+              "tp": 0,
+              "fp": 25,
+              "tn": 108,
+              "fn": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.81,
+              "f1_score": 0.0
+            },
+            {
+              "class": "reentrancy",
+              "tp": 13,
+              "fp": 33,
+              "tn": 74,
+              "fn": 17,
+              "precision": 0.28,
+              "recall": 0.43,
+              "specificity": 0.69,
+              "f1_score": 0.34
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 4,
+              "fp": 20,
+              "tn": 112,
+              "fn": 1,
+              "precision": 0.17,
+              "recall": 0.8,
+              "specificity": 0.85,
+              "f1_score": 0.28
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 36,
+              "fp": 38,
+              "tn": 48,
+              "fn": 15,
+              "precision": 0.49,
+              "recall": 0.71,
+              "specificity": 0.56,
+              "f1_score": 0.58
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 4,
+              "fp": 37,
+              "tn": 94,
+              "fn": 2,
+              "precision": 0.1,
+              "recall": 0.67,
+              "specificity": 0.72,
+              "f1_score": 0.17
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 1,
+              "fp": 23,
+              "tn": 106,
+              "fn": 7,
+              "precision": 0.04,
+              "recall": 0.12,
+              "specificity": 0.82,
+              "f1_score": 0.06
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.52,
+            "specificity": 0.71,
+            "f1_score": 0.26
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 137,
+            "failed": 2
+          }
+        },
+        {
+          "replica": 2,
+          "source_file": "2_TASK_PERSONA_COT_FEW_SHOT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 137,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 7,
+              "fp": 60,
+              "tn": 59,
+              "fn": 11,
+              "precision": 0.1,
+              "recall": 0.39,
+              "specificity": 0.5,
+              "f1_score": 0.16
+            },
+            {
+              "class": "arithmetic",
+              "tp": 7,
+              "fp": 50,
+              "tn": 72,
+              "fn": 8,
+              "precision": 0.12,
+              "recall": 0.47,
+              "specificity": 0.59,
+              "f1_score": 0.19
+            },
+            {
+              "class": "front_running",
+              "tp": 2,
+              "fp": 32,
+              "tn": 101,
+              "fn": 2,
+              "precision": 0.06,
+              "recall": 0.5,
+              "specificity": 0.76,
+              "f1_score": 0.11
+            },
+            {
+              "class": "reentrancy",
+              "tp": 14,
+              "fp": 40,
+              "tn": 67,
+              "fn": 16,
+              "precision": 0.26,
+              "recall": 0.47,
+              "specificity": 0.63,
+              "f1_score": 0.33
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 3,
+              "fp": 34,
+              "tn": 98,
+              "fn": 2,
+              "precision": 0.08,
+              "recall": 0.6,
+              "specificity": 0.74,
+              "f1_score": 0.14
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 40,
+              "fp": 41,
+              "tn": 45,
+              "fn": 11,
+              "precision": 0.49,
+              "recall": 0.78,
+              "specificity": 0.52,
+              "f1_score": 0.61
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 5,
+              "fp": 40,
+              "tn": 91,
+              "fn": 1,
+              "precision": 0.11,
+              "recall": 0.83,
+              "specificity": 0.69,
+              "f1_score": 0.2
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 4,
+              "fp": 27,
+              "tn": 102,
+              "fn": 4,
+              "precision": 0.13,
+              "recall": 0.5,
+              "specificity": 0.79,
+              "f1_score": 0.21
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.17,
+            "recall": 0.57,
+            "specificity": 0.65,
+            "f1_score": 0.24
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 137,
+            "failed": 2
+          }
+        },
+        {
+          "replica": 3,
+          "source_file": "3_TASK_PERSONA_COT_FEW_SHOT_rwkv7-g1m-13-3b-lmstudio.json",
+          "complete": false,
+          "evaluated_contracts": 137,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 12,
+              "fp": 62,
+              "tn": 57,
+              "fn": 6,
+              "precision": 0.16,
+              "recall": 0.67,
+              "specificity": 0.48,
+              "f1_score": 0.26
+            },
+            {
+              "class": "arithmetic",
+              "tp": 11,
+              "fp": 43,
+              "tn": 79,
+              "fn": 4,
+              "precision": 0.2,
+              "recall": 0.73,
+              "specificity": 0.65,
+              "f1_score": 0.32
+            },
+            {
+              "class": "front_running",
+              "tp": 1,
+              "fp": 31,
+              "tn": 102,
+              "fn": 3,
+              "precision": 0.03,
+              "recall": 0.25,
+              "specificity": 0.77,
+              "f1_score": 0.06
+            },
+            {
+              "class": "reentrancy",
+              "tp": 14,
+              "fp": 42,
+              "tn": 65,
+              "fn": 16,
+              "precision": 0.25,
+              "recall": 0.47,
+              "specificity": 0.61,
+              "f1_score": 0.33
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 2,
+              "fp": 26,
+              "tn": 106,
+              "fn": 3,
+              "precision": 0.07,
+              "recall": 0.4,
+              "specificity": 0.8,
+              "f1_score": 0.12
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 44,
+              "fp": 42,
+              "tn": 44,
+              "fn": 7,
+              "precision": 0.51,
+              "recall": 0.86,
+              "specificity": 0.51,
+              "f1_score": 0.64
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 4,
+              "fp": 37,
+              "tn": 94,
+              "fn": 2,
+              "precision": 0.1,
+              "recall": 0.67,
+              "specificity": 0.72,
+              "f1_score": 0.17
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 2,
+              "fp": 24,
+              "tn": 105,
+              "fn": 6,
+              "precision": 0.08,
+              "recall": 0.25,
+              "specificity": 0.81,
+              "f1_score": 0.12
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.18,
+            "recall": 0.54,
+            "specificity": 0.67,
+            "f1_score": 0.25
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 137,
+            "failed": 2
+          }
+        }
+      ],
+      "missing_replicas": [],
+      "replicas_in_average": [],
+      "macro_avg": null,
+      "per_class_avg": {},
+      "prediction_status_counts": {
+        "valid": 411,
+        "failed": 6
+      }
+    }
+  },
+  "response_models": [
+    "rwkv7-g1m-13.3b"
+  ]
+}

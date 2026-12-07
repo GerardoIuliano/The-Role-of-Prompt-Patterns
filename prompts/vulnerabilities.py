@@ -14,21 +14,25 @@ LEGACY_LABELS = {
 }
 CATEGORY_BY_LEGACY_LABEL = {label: category for category, label in LEGACY_LABELS.items()}
 FACTORIAL_CATEGORIES = LEGACY_LABELS.keys() - {"short_addresses"}
-DETECTION_RESPONSE_FORMAT = {
-    "type": "json_schema",
-    "json_schema": {
-        "name": "vulnerability_detection",
-        "schema": {
-            "type": "object",
-            "properties": {
-                category: {"type": "integer", "enum": [0, 1]}
-                for category in sorted(FACTORIAL_CATEGORIES)
+
+
+def detection_response_format(categories):
+    keys = sorted(categories)
+    return {
+        "type": "json_schema",
+        "json_schema": {
+            "name": "vulnerability_detection",
+            "schema": {
+                "type": "object",
+                "properties": {category: {"type": "integer", "enum": [0, 1]} for category in keys},
+                "required": keys,
+                "additionalProperties": False,
             },
-            "required": sorted(FACTORIAL_CATEGORIES),
-            "additionalProperties": False,
         },
-    },
-}
+    }
+
+
+DETECTION_RESPONSE_FORMAT = detection_response_format(FACTORIAL_CATEGORIES)
 
 
 def reject_duplicate_keys(pairs):
@@ -40,15 +44,15 @@ def reject_duplicate_keys(pairs):
     return result
 
 
-def parse_prediction(content):
+def parse_prediction(content, categories=FACTORIAL_CATEGORIES):
     if not isinstance(content, str) or not content.strip():
         raise ValueError("Empty model response")
     prediction = json.loads(content, object_pairs_hook=reject_duplicate_keys)
     if not isinstance(prediction, dict):
         raise ValueError("Expected a JSON object")
 
-    missing = FACTORIAL_CATEGORIES - prediction.keys()
-    extra = prediction.keys() - FACTORIAL_CATEGORIES
+    missing = categories - prediction.keys()
+    extra = prediction.keys() - categories
     if missing or extra:
         raise ValueError(f"Incorrect category keys (missing: {sorted(missing)}, extra: {sorted(extra)})")
     for category, verdict in prediction.items():
@@ -57,11 +61,11 @@ def parse_prediction(content):
     return prediction
 
 
-def assess_prediction(content, finish_reason):
+def assess_prediction(content, finish_reason, categories=FACTORIAL_CATEGORIES):
     if finish_reason == "length":
         return {"prediction": None, "status": "truncated"}
     try:
-        prediction = parse_prediction(content)
+        prediction = parse_prediction(content, categories)
     except ValueError as error:
         return {"prediction": None, "status": "invalid", "error": str(error)}
     return {"prediction": prediction, "status": "valid"}

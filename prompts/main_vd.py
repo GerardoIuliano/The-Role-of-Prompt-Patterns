@@ -7,8 +7,10 @@ from inference import (
     DEFAULT_BASE_URL, DEFAULT_MODEL, completed_requests, is_legacy_error, open_client, positive_int,
     request_completion, save_results,
 )
-from prompts import FACTORIAL_DETECTION_PROMPTS, LEGACY_DETECTION_PROMPTS, detection_prompt
-from vulnerabilities import DETECTION_RESPONSE_FORMAT, FACTORIAL_CATEGORIES, LEGACY_LABELS, assess_prediction
+from prompts import FACTORIAL_DETECTION_PROMPTS, LEGACY_DETECTION_PROMPTS, ONE_SHOT_DETECTION_PROMPTS, detection_prompt
+from vulnerabilities import (
+    DETECTION_RESPONSE_FORMAT, FACTORIAL_CATEGORIES, LEGACY_LABELS, assess_prediction, detection_response_format,
+)
 
 
 DEFAULT_DATASET = Path(__file__).resolve().parents[1] / "smartbugs-curated" / "dataset_cleaned"
@@ -43,8 +45,13 @@ def results_path(output_dir, iteration, prompt, output):
 def main(iteration, prompt, dataset, output, model, temperature=None, concurrency=1,
          output_dir="../results", base_url=DEFAULT_BASE_URL, *, contract_sources=None):
     system_message, template = detection_prompt(prompt)
-    structured = prompt in FACTORIAL_DETECTION_PROMPTS
+    target_category = ONE_SHOT_DETECTION_PROMPTS.get(prompt)
+    structured = prompt in FACTORIAL_DETECTION_PROMPTS or target_category is not None
+    prediction_categories = FACTORIAL_CATEGORIES
     response_format = DETECTION_RESPONSE_FORMAT if structured else None
+    if target_category is not None:
+        prediction_categories = {target_category}
+        response_format = detection_response_format(prediction_categories)
     output_file = results_path(output_dir, iteration, prompt, output)
 
     if output_file.exists():
@@ -63,7 +70,7 @@ def main(iteration, prompt, dataset, output, model, temperature=None, concurrenc
 
     if structured and any(
         item.get("category") not in FACTORIAL_CATEGORIES
-        or (item.get("status") == "valid" and (item.get("prediction") or {}).keys() != FACTORIAL_CATEGORIES)
+        or (item.get("status") == "valid" and (item.get("prediction") or {}).keys() != prediction_categories)
         for item in results
     ):
         raise ValueError(f"Existing results use different categories in {output_file}; use a new output file")
@@ -121,6 +128,8 @@ def main(iteration, prompt, dataset, output, model, temperature=None, concurrenc
                 "category": category,
                 "findings": [],
             }
+            if target_category is not None:
+                item["target_category"] = target_category
             try:
                 result, inference_metadata = future.result()
             except Exception as error:
@@ -133,7 +142,7 @@ def main(iteration, prompt, dataset, output, model, temperature=None, concurrenc
             else:
                 item.update(result=result, inference=inference_metadata)
                 if structured:
-                    item.update(assess_prediction(result, inference_metadata["finish_reason"]))
+                    item.update(assess_prediction(result, inference_metadata["finish_reason"], prediction_categories))
 
             if contract_id in positions:
                 results[positions[contract_id]] = item

@@ -502,19 +502,41 @@ FACTORIAL_DETECTION_PROMPTS = {
     "TASK_PERSONA_COT_FEW_SHOT": {"persona": True, "cot": True, "few_shot": True},
 }
 
+ONE_SHOT_DETECTION_PROMPTS = {
+    f"TASK_PERSONA_COT_ONE_SHOT_{category.upper()}": category
+    for category in sorted(FACTORIAL_CATEGORIES)
+}
+
 DETECTION_OUTPUT_FORMAT = (
     "For the target contract, return only a JSON object. Use all IDs listed above as keys "
     "exactly once each. Every value must be the integer 1 (present) or 0 (absent)."
 )
 
 
-def build_factorial_prompt(*, persona=False, cot=False, few_shot=False):
-    descriptions = []
+def vulnerability_descriptions():
     for block in VULNS.split("\nID: ")[1:]:
         label, description = block.split("\n", 1)
         category = CATEGORY_BY_LEGACY_LABEL[label]
         if category in FACTORIAL_CATEGORIES:
-            descriptions.append(f"ID: {category}\n{description.strip()}")
+            yield category, description.strip()
+
+
+def few_shot_examples():
+    for block in FEW_SHOTS_3.split("- Example")[1:]:
+        _, code, text_after_code = block.split("```", 2)
+        example_output = text_after_code.strip().splitlines()[0]
+        reason, verdict = example_output.removeprefix("Output:").rsplit("Verdict,", 1)
+        label, value = verdict.strip().split(": ", 1)
+        category = CATEGORY_BY_LEGACY_LABEL[label]
+        if category in FACTORIAL_CATEGORIES:
+            yield category, (
+                f"```solidity\n{code.strip()}\n```\n"
+                f"Reason: {reason.strip()}\nOutput: {category}: {value}"
+            )
+
+
+def build_factorial_prompt(*, persona=False, cot=False, few_shot=False):
+    descriptions = [f"ID: {category}\n{description}" for category, description in vulnerability_descriptions()]
     task = (
         f"Here are {len(descriptions)} common vulnerabilities:\n"
         + "\n\n".join(descriptions)
@@ -527,24 +549,30 @@ def build_factorial_prompt(*, persona=False, cot=False, few_shot=False):
         sections.append(COT.strip())
     if few_shot:
         examples = ["Examples (each explains and gives the verdict for its focal category only):"]
-        for block in FEW_SHOTS_3.split("- Example")[1:]:
-            _, code, text_after_code = block.split("```", 2)
-            example_output = text_after_code.strip().splitlines()[0]
-            reason, verdict = example_output.removeprefix("Output:").rsplit("Verdict,", 1)
-            label, value = verdict.strip().split(": ", 1)
-            category = CATEGORY_BY_LEGACY_LABEL[label]
-            if category not in FACTORIAL_CATEGORIES:
-                continue
-            examples.append(
-                f"```solidity\n{code.strip()}\n```\n"
-                f"Reason: {reason.strip()}\nOutput: {category}: {value}"
-            )
+        examples.extend(example for _, example in few_shot_examples())
         sections.append("\n\n".join(examples))
     sections.append("Target Solidity source:\n{input}")
+    return None, "\n\n".join(sections)
+
+
+def build_one_shot_prompt(category):
+    description = dict(vulnerability_descriptions())[category]
+    example = dict(few_shot_examples())[category]
+    sections = [
+        ROLE_VD.strip(),
+        f"Check the target smart contract for this vulnerability only.\nID: {category}\n{description}",
+        COT.strip(),
+        f"Example for this vulnerability:\n\n{example}",
+        f'For the target contract, return only a JSON object with the single key "{category}". '
+        "The value must be the integer 1 (present) or 0 (absent).",
+        "Target Solidity source:\n{input}",
+    ]
     return None, "\n\n".join(sections)
 
 
 def detection_prompt(prompt_id):
     if prompt_id in LEGACY_DETECTION_PROMPTS:
         return ROLE_VD.strip(), LEGACY_DETECTION_PROMPTS[prompt_id]
+    if prompt_id in ONE_SHOT_DETECTION_PROMPTS:
+        return build_one_shot_prompt(ONE_SHOT_DETECTION_PROMPTS[prompt_id])
     return build_factorial_prompt(**FACTORIAL_DETECTION_PROMPTS[prompt_id])

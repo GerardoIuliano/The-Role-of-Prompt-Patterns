@@ -9,8 +9,8 @@ from urllib.parse import urlsplit
 
 import main_vd
 from inference import DEFAULT_BASE_URL, save_results
-from prompts import FACTORIAL_DETECTION_PROMPTS, detection_prompt
-from vulnerabilities import DETECTION_RESPONSE_FORMAT, FACTORIAL_CATEGORIES
+from prompts import FACTORIAL_DETECTION_PROMPTS, ONE_SHOT_DETECTION_PROMPTS, detection_prompt
+from vulnerabilities import DETECTION_RESPONSE_FORMAT, FACTORIAL_CATEGORIES, detection_response_format
 
 
 def nonempty_string(value, field):
@@ -68,7 +68,7 @@ def text_hash(source):
     return sha256(source.encode("utf-8")).hexdigest()
 
 
-def build_matrix(config_path):
+def build_matrix(config_path, *, one_shot=False):
     with config_path.open(encoding="utf-8") as file:
         config = json.load(file)
     if not isinstance(config, dict):
@@ -79,10 +79,19 @@ def build_matrix(config_path):
         config_path.parent / Path(nonempty_string(config.get("output_dir"), "output_dir")).expanduser()
     ).resolve()
     models = load_models(config.get("models"))
-    conditions = unique_strings(config.get("prompts", list(FACTORIAL_DETECTION_PROMPTS)), "prompts")
-    unknown_prompts = set(conditions) - FACTORIAL_DETECTION_PROMPTS.keys()
-    if unknown_prompts:
-        raise ValueError(f"Unknown factorial prompt conditions: {sorted(unknown_prompts)}")
+    if one_shot:
+        output_dir = output_dir.with_name(f"{output_dir.name}_1x1")
+        conditions = list(ONE_SHOT_DETECTION_PROMPTS)
+        response_format = {
+            prompt: detection_response_format({category})
+            for prompt, category in ONE_SHOT_DETECTION_PROMPTS.items()
+        }
+    else:
+        conditions = unique_strings(config.get("prompts", list(FACTORIAL_DETECTION_PROMPTS)), "prompts")
+        unknown_prompts = set(conditions) - FACTORIAL_DETECTION_PROMPTS.keys()
+        if unknown_prompts:
+            raise ValueError(f"Unknown factorial prompt conditions: {sorted(unknown_prompts)}")
+        response_format = DETECTION_RESPONSE_FORMAT
     replicas = positive_integer(config.get("replicas", 1), "replicas")
     concurrency = positive_integer(config.get("concurrency", 1), "concurrency")
 
@@ -112,7 +121,7 @@ def build_matrix(config_path):
         "dataset": str(dataset),
         "models": models,
         "concurrency": concurrency,
-        "response_format": DETECTION_RESPONSE_FORMAT,
+        "response_format": response_format,
         "prompt_hashes": {
             prompt: text_hash(json.dumps(detection_prompt(prompt), ensure_ascii=False))
             for prompt in conditions
@@ -152,8 +161,8 @@ def prepare_manifest(output_dir, manifest):
     save_results(path, manifest)
 
 
-def run_matrix(config_path, dry_run=False, *, model_id=None):
-    output_dir, manifest, sources = build_matrix(config_path)
+def run_matrix(config_path, dry_run=False, *, model_id=None, one_shot=False):
+    output_dir, manifest, sources = build_matrix(config_path, one_shot=one_shot)
     cells = manifest["cells"]
     if model_id is not None:
         if model_id not in manifest["models"]:
@@ -195,14 +204,22 @@ def run_matrix(config_path, dry_run=False, *, model_id=None):
     return int(failures > 0)
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run the crossed model × prompt detection experiment.")
+def cli(*, one_shot=False):
+    description = (
+        "Run one single-vulnerability prompt per vulnerability on every contract."
+        if one_shot else "Run the crossed model × prompt detection experiment."
+    )
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--config", type=Path, required=True, help="Path to the JSON matrix configuration")
     parser.add_argument("--model", metavar="ID", help="Run only the model with this ID in the matrix")
     parser.add_argument("--dry-run", action="store_true", help="List planned cells without running inference")
     args = parser.parse_args()
     try:
-        exit_code = run_matrix(args.config.expanduser().resolve(), dry_run=args.dry_run, model_id=args.model)
+        return run_matrix(args.config.expanduser().resolve(), dry_run=args.dry_run, model_id=args.model,
+                          one_shot=one_shot)
     except (OSError, ValueError, argparse.ArgumentTypeError) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
-    raise SystemExit(exit_code)
+
+
+if __name__ == "__main__":
+    raise SystemExit(cli())

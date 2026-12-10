@@ -502,8 +502,16 @@ FACTORIAL_DETECTION_PROMPTS = {
     "TASK_PERSONA_COT_FEW_SHOT": {"persona": True, "cot": True, "few_shot": True},
 }
 
-ONE_SHOT_DETECTION_PROMPTS = {
-    f"TASK_PERSONA_COT_ONE_SHOT_{category.upper()}": category
+
+def single_target_prompt_id(base_prompt, category):
+    if FACTORIAL_DETECTION_PROMPTS[base_prompt].get("few_shot"):
+        return f"{base_prompt.removesuffix('_FEW_SHOT')}_ONE_SHOT_{category.upper()}"
+    return f"{base_prompt}_SINGLE_TARGET_{category.upper()}"
+
+
+SINGLE_TARGET_DETECTION_PROMPTS = {
+    single_target_prompt_id(base_prompt, category): (base_prompt, category)
+    for base_prompt in FACTORIAL_DETECTION_PROMPTS
     for category in sorted(FACTORIAL_CATEGORIES)
 }
 
@@ -555,24 +563,28 @@ def build_factorial_prompt(*, persona=False, cot=False, few_shot=False):
     return None, "\n\n".join(sections)
 
 
-def build_one_shot_prompt(category):
+def build_single_target_prompt(category, *, persona=False, cot=False, few_shot=False):
     description = dict(vulnerability_descriptions())[category]
-    example = dict(few_shot_examples())[category]
-    sections = [
-        ROLE_VD.strip(),
-        f"Check the target smart contract for this vulnerability only.\nID: {category}\n{description}",
-        COT.strip(),
-        f"Example for this vulnerability:\n\n{example}",
+    sections = [f"Check the target smart contract for this vulnerability only.\nID: {category}\n{description}"]
+    if persona:
+        sections.insert(0, ROLE_VD.strip())
+    if cot:
+        sections.append(COT.strip())
+    if few_shot:
+        example = dict(few_shot_examples())[category]
+        sections.append(f"Example for this vulnerability:\n\n{example}")
+    sections.extend([
         f'For the target contract, return only a JSON object with the single key "{category}". '
         "The value must be the integer 1 (present) or 0 (absent).",
         "Target Solidity source:\n{input}",
-    ]
+    ])
     return None, "\n\n".join(sections)
 
 
 def detection_prompt(prompt_id):
     if prompt_id in LEGACY_DETECTION_PROMPTS:
         return ROLE_VD.strip(), LEGACY_DETECTION_PROMPTS[prompt_id]
-    if prompt_id in ONE_SHOT_DETECTION_PROMPTS:
-        return build_one_shot_prompt(ONE_SHOT_DETECTION_PROMPTS[prompt_id])
+    if prompt_id in SINGLE_TARGET_DETECTION_PROMPTS:
+        base_prompt, category = SINGLE_TARGET_DETECTION_PROMPTS[prompt_id]
+        return build_single_target_prompt(category, **FACTORIAL_DETECTION_PROMPTS[base_prompt])
     return build_factorial_prompt(**FACTORIAL_DETECTION_PROMPTS[prompt_id])

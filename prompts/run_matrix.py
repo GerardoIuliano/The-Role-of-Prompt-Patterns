@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 import main_vd
 from inference import DEFAULT_BASE_URL, save_results
-from prompts import FACTORIAL_DETECTION_PROMPTS, ONE_SHOT_DETECTION_PROMPTS, detection_prompt
+from prompts import FACTORIAL_DETECTION_PROMPTS, detection_prompt, single_target_prompt_id
 from vulnerabilities import DETECTION_RESPONSE_FORMAT, FACTORIAL_CATEGORIES, detection_response_format
 
 
@@ -68,7 +68,23 @@ def text_hash(source):
     return sha256(source.encode("utf-8")).hexdigest()
 
 
-def build_matrix(config_path, *, one_shot=False):
+def best_prompts_by_model(report_path, model_ids):
+    with report_path.open(encoding="utf-8") as file:
+        reports = json.load(file)["models"]
+    selected = {}
+    for model_id in model_ids:
+        if model_id not in reports:
+            continue
+        scores = reports[model_id]["mean_f1_by_prompt"]
+        if scores.keys() != FACTORIAL_DETECTION_PROMPTS.keys():
+            raise ValueError(f"RQ1a report must contain all eight prompt scores for {model_id}")
+        selected[model_id] = max(scores, key=scores.__getitem__)
+    if not selected:
+        raise ValueError(f"No matrix models have prompt scores in {report_path}")
+    return selected
+
+
+def build_matrix(config_path, *, one_shot=False, rq1a_report=None, single_target_output=None):
     with config_path.open(encoding="utf-8") as file:
         config = json.load(file)
     if not isinstance(config, dict):
@@ -80,17 +96,25 @@ def build_matrix(config_path, *, one_shot=False):
     ).resolve()
     models = load_models(config.get("models"))
     if one_shot:
-        output_dir = output_dir.with_name(f"{output_dir.name}_1x1")
-        conditions = list(ONE_SHOT_DETECTION_PROMPTS)
-        response_format = {
-            prompt: detection_response_format({category})
-            for prompt, category in ONE_SHOT_DETECTION_PROMPTS.items()
-        }
+        report_path = rq1a_report or output_dir / "paired_permutation_holm.json"
+        base_prompts = best_prompts_by_model(report_path, models)
+        output_dir = single_target_output or output_dir.with_name(f"{output_dir.name}_1x1")
+        models = {model_id: models[model_id] for model_id in base_prompts}
+        conditions_by_model = {}
+        response_format = {}
+        for model_id, base_prompt in base_prompts.items():
+            conditions_by_model[model_id] = []
+            for category in sorted(FACTORIAL_CATEGORIES):
+                prompt = single_target_prompt_id(base_prompt, category)
+                conditions_by_model[model_id].append(prompt)
+                response_format[prompt] = detection_response_format({category})
+        conditions = list(response_format)
     else:
         conditions = unique_strings(config.get("prompts", list(FACTORIAL_DETECTION_PROMPTS)), "prompts")
         unknown_prompts = set(conditions) - FACTORIAL_DETECTION_PROMPTS.keys()
         if unknown_prompts:
             raise ValueError(f"Unknown factorial prompt conditions: {sorted(unknown_prompts)}")
+        conditions_by_model = dict.fromkeys(models, conditions)
         response_format = DETECTION_RESPONSE_FORMAT
     replicas = positive_integer(config.get("replicas", 1), "replicas")
     concurrency = positive_integer(config.get("concurrency", 1), "concurrency")
@@ -112,8 +136,8 @@ def build_matrix(config_path, *, one_shot=False):
             "replica": replica,
             "filename": main_vd.results_path(output_dir, replica, prompt, model_id).name,
         }
-        for model_id in models
-        for prompt in conditions
+        for model_id, model_conditions in conditions_by_model.items()
+        for prompt in model_conditions
         for replica in range(1, replicas + 1)
     ]
     manifest = {
@@ -130,6 +154,8 @@ def build_matrix(config_path, *, one_shot=False):
                       for contract_id in contract_ids],
         "cells": cells,
     }
+    if one_shot:
+        manifest["base_prompts"] = base_prompts
     return output_dir, manifest, sources
 
 
@@ -150,6 +176,16 @@ def prepare_manifest(output_dir, manifest):
                        if model_id in previous_models},
             "cells": [cell for cell in manifest["cells"] if cell["model_id"] in previous_models],
         }
+        if "base_prompts" in manifest:
+            existing_plan["base_prompts"] = {
+                model_id: prompt for model_id, prompt in manifest["base_prompts"].items()
+                if model_id in previous_models
+            }
+            existing_prompts = {cell["prompt"] for cell in existing_plan["cells"]}
+            for key in ("response_format", "prompt_hashes"):
+                existing_plan[key] = {
+                    prompt: value for prompt, value in manifest[key].items() if prompt in existing_prompts
+                }
         if previous != existing_plan:
             raise ValueError(f"Matrix settings, response format, prompts or dataset changed since {path}; use a new output_dir")
         new_cells = [cell for cell in manifest["cells"] if cell["model_id"] not in previous_models]
@@ -161,12 +197,17 @@ def prepare_manifest(output_dir, manifest):
     save_results(path, manifest)
 
 
-def run_matrix(config_path, dry_run=False, *, model_id=None, one_shot=False):
-    output_dir, manifest, sources = build_matrix(config_path, one_shot=one_shot)
+def run_matrix(config_path, dry_run=False, *, model_id=None, one_shot=False, rq1a_report=None,
+               single_target_output=None):
+    output_dir, manifest, sources = build_matrix(
+        config_path, one_shot=one_shot, rq1a_report=rq1a_report, single_target_output=single_target_output,
+    )
     cells = manifest["cells"]
     if model_id is not None:
         if model_id not in manifest["models"]:
             available_ids = ", ".join(manifest["models"])
+            if one_shot:
+                raise ValueError(f"No configured model with RQ1a prompt scores for ID {model_id!r}. Available IDs: {available_ids}")
             raise ValueError(f"Unknown model ID {model_id!r}. Available IDs: {available_ids}")
         cells = [cell for cell in cells if cell["model_id"] == model_id]
 
@@ -206,18 +247,25 @@ def run_matrix(config_path, dry_run=False, *, model_id=None, one_shot=False):
 
 def cli(*, one_shot=False):
     description = (
-        "Run one single-vulnerability prompt per vulnerability on every contract."
+        "Run eight single-target variants of each model's highest-F1 RQ1a prompt."
         if one_shot else "Run the crossed model × prompt detection experiment."
     )
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--config", type=Path, required=True, help="Path to the JSON matrix configuration")
     parser.add_argument("--model", metavar="ID", help="Run only the model with this ID in the matrix")
     parser.add_argument("--dry-run", action="store_true", help="List planned cells without running inference")
+    parser.set_defaults(rq1a_report=None, output_dir=None)
+    if one_shot:
+        parser.add_argument("--rq1a-report", type=Path,
+                            help="Path to the RQ1a report (default: paired_permutation_holm.json in the configured output_dir)")
+        parser.add_argument("--output-dir", type=Path, help="Override the single-target output directory")
     args = parser.parse_args()
     try:
         return run_matrix(args.config.expanduser().resolve(), dry_run=args.dry_run, model_id=args.model,
-                          one_shot=one_shot)
-    except (OSError, ValueError, argparse.ArgumentTypeError) as error:
+                          one_shot=one_shot,
+                          rq1a_report=args.rq1a_report.expanduser().resolve() if args.rq1a_report else None,
+                          single_target_output=args.output_dir.expanduser().resolve() if args.output_dir else None)
+    except (OSError, ValueError, KeyError, argparse.ArgumentTypeError) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
 
 

@@ -7,7 +7,7 @@ from inference import (
     DEFAULT_BASE_URL, DEFAULT_MODEL, completed_requests, is_legacy_error, open_client, positive_int,
     request_completion, save_results,
 )
-from prompts import FACTORIAL_DETECTION_PROMPTS, LEGACY_DETECTION_PROMPTS, ONE_SHOT_DETECTION_PROMPTS, detection_prompt
+from prompts import FACTORIAL_DETECTION_PROMPTS, LEGACY_DETECTION_PROMPTS, SINGLE_TARGET_DETECTION_PROMPTS, detection_prompt
 from vulnerabilities import (
     DETECTION_RESPONSE_FORMAT, FACTORIAL_CATEGORIES, LEGACY_LABELS, assess_prediction, detection_response_format,
 )
@@ -45,7 +45,7 @@ def results_path(output_dir, iteration, prompt, output):
 def main(iteration, prompt, dataset, output, model, temperature=None, concurrency=1,
          output_dir="../results", base_url=DEFAULT_BASE_URL, *, contract_sources=None):
     system_message, template = detection_prompt(prompt)
-    target_category = ONE_SHOT_DETECTION_PROMPTS.get(prompt)
+    _, target_category = SINGLE_TARGET_DETECTION_PROMPTS.get(prompt, (None, None))
     structured = prompt in FACTORIAL_DETECTION_PROMPTS or target_category is not None
     prediction_categories = FACTORIAL_CATEGORIES
     response_format = DETECTION_RESPONSE_FORMAT if structured else None

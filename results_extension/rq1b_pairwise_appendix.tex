@@ -1,0 +1,69 @@
+% Requires \usepackage{booktabs,longtable}; use in a single-column appendix.
+\begingroup
+\small
+\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}lllrrr@{}}
+\caption{All pairwise comparisons of prompt-pattern effects across models (RQ1b). Each contrast is the mean pattern effect in Model A minus the effect in Model B, computed on the 137 shared contracts. Individual 95\% paired percentile bootstrap intervals are unadjusted. Holm correction is applied across all 45 comparisons. Bold $p$-values indicate adjusted $p<0.05$.}\label{tab:rq1b-all-pairs} \\
+\toprule
+Pattern & Model A & Model B & Effect difference & 95\% CI & Holm-adjusted $p$ \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l@{}}{\tablename\ \thetable\ (continued). Pairwise comparisons of prompt-pattern effects across models.} \\
+\toprule
+Pattern & Model A & Model B & Effect difference & 95\% CI & Holm-adjusted $p$ \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r@{}}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Persona & Gemma 4 & DeepSeek & $+0.014$ & $[-0.021,\,0.050]$ & $1$ \\
+Persona & Gemma 4 & RWKV-7 & $+0.020$ & $[-0.003,\,0.042]$ & $1$ \\
+Persona & Gemma 4 & Qwen3.6 & $-0.002$ & $[-0.020,\,0.016]$ & $1$ \\
+Persona & Gemma 4 & Dory & $+0.017$ & $[-0.004,\,0.037]$ & $1$ \\
+Persona & Gemma 4 & Nemotron 3 Nano & $+0.008$ & $[-0.009,\,0.025]$ & $1$ \\
+Persona & DeepSeek & RWKV-7 & $+0.005$ & $[-0.032,\,0.042]$ & $1$ \\
+Persona & DeepSeek & Qwen3.6 & $-0.017$ & $[-0.051,\,0.018]$ & $1$ \\
+Persona & DeepSeek & Dory & $+0.002$ & $[-0.033,\,0.038]$ & $1$ \\
+Persona & DeepSeek & Nemotron 3 Nano & $-0.006$ & $[-0.041,\,0.028]$ & $1$ \\
+Persona & RWKV-7 & Qwen3.6 & $-0.022$ & $[-0.044,\,0.001]$ & $1$ \\
+Persona & RWKV-7 & Dory & $-0.003$ & $[-0.026,\,0.020]$ & $1$ \\
+Persona & RWKV-7 & Nemotron 3 Nano & $-0.011$ & $[-0.032,\,0.010]$ & $1$ \\
+Persona & Qwen3.6 & Dory & $+0.019$ & $[-0.002,\,0.039]$ & $1$ \\
+Persona & Qwen3.6 & Nemotron 3 Nano & $+0.010$ & $[-0.007,\,0.028]$ & $1$ \\
+Persona & Dory & Nemotron 3 Nano & $-0.009$ & $[-0.030,\,0.013]$ & $1$ \\
+\addlinespace
+CoT & Gemma 4 & DeepSeek & $-0.016$ & $[-0.038,\,0.006]$ & $1$ \\
+CoT & Gemma 4 & RWKV-7 & $-0.010$ & $[-0.029,\,0.010]$ & $1$ \\
+CoT & Gemma 4 & Qwen3.6 & $-0.003$ & $[-0.019,\,0.012]$ & $1$ \\
+CoT & Gemma 4 & Dory & $+0.009$ & $[-0.010,\,0.029]$ & $1$ \\
+CoT & Gemma 4 & Nemotron 3 Nano & $+0.004$ & $[-0.012,\,0.021]$ & $1$ \\
+CoT & DeepSeek & RWKV-7 & $+0.006$ & $[-0.019,\,0.031]$ & $1$ \\
+CoT & DeepSeek & Qwen3.6 & $+0.013$ & $[-0.008,\,0.034]$ & $1$ \\
+CoT & DeepSeek & Dory & $+0.025$ & $[0.003,\,0.047]$ & $0.978595$ \\
+CoT & DeepSeek & Nemotron 3 Nano & $+0.020$ & $[-0.002,\,0.042]$ & $1$ \\
+CoT & RWKV-7 & Qwen3.6 & $+0.007$ & $[-0.015,\,0.028]$ & $1$ \\
+CoT & RWKV-7 & Dory & $+0.019$ & $[-0.006,\,0.045]$ & $1$ \\
+CoT & RWKV-7 & Nemotron 3 Nano & $+0.014$ & $[-0.008,\,0.036]$ & $1$ \\
+CoT & Qwen3.6 & Dory & $+0.012$ & $[-0.006,\,0.032]$ & $1$ \\
+CoT & Qwen3.6 & Nemotron 3 Nano & $+0.007$ & $[-0.010,\,0.024]$ & $1$ \\
+CoT & Dory & Nemotron 3 Nano & $-0.005$ & $[-0.026,\,0.015]$ & $1$ \\
+\addlinespace
+Few-shot & Gemma 4 & DeepSeek & $+0.141$ & $[0.080,\,0.203]$ & {\boldmath $1\times 10^{-3}$} \\
+Few-shot & Gemma 4 & RWKV-7 & $+0.079$ & $[0.036,\,0.121]$ & {\boldmath $0.0113999$} \\
+Few-shot & Gemma 4 & Qwen3.6 & $-0.029$ & $[-0.067,\,0.008]$ & $1$ \\
+Few-shot & Gemma 4 & Dory & $+0.053$ & $[0.009,\,0.095]$ & $0.588237$ \\
+Few-shot & Gemma 4 & Nemotron 3 Nano & $-0.014$ & $[-0.056,\,0.027]$ & $1$ \\
+Few-shot & DeepSeek & RWKV-7 & $-0.062$ & $[-0.124,\,-0.002]$ & $1$ \\
+Few-shot & DeepSeek & Qwen3.6 & $-0.170$ & $[-0.228,\,-0.113]$ & {\boldmath $2.25\times 10^{-4}$} \\
+Few-shot & DeepSeek & Dory & $-0.088$ & $[-0.150,\,-0.027]$ & $0.238279$ \\
+Few-shot & DeepSeek & Nemotron 3 Nano & $-0.155$ & $[-0.216,\,-0.094]$ & {\boldmath $8.2\times 10^{-4}$} \\
+Few-shot & RWKV-7 & Qwen3.6 & $-0.108$ & $[-0.136,\,-0.080]$ & {\boldmath $2.25\times 10^{-4}$} \\
+Few-shot & RWKV-7 & Dory & $-0.026$ & $[-0.054,\,0.001]$ & $1$ \\
+Few-shot & RWKV-7 & Nemotron 3 Nano & $-0.093$ & $[-0.121,\,-0.065]$ & {\boldmath $2.25\times 10^{-4}$} \\
+Few-shot & Qwen3.6 & Dory & $+0.082$ & $[0.049,\,0.114]$ & {\boldmath $6.3\times 10^{-4}$} \\
+Few-shot & Qwen3.6 & Nemotron 3 Nano & $+0.015$ & $[-0.007,\,0.038]$ & $1$ \\
+Few-shot & Dory & Nemotron 3 Nano & $-0.067$ & $[-0.100,\,-0.033]$ & {\boldmath $0.00604497$} \\
+\end{longtable}
+\endgroup

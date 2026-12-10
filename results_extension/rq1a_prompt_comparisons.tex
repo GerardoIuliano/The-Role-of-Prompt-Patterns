@@ -1,0 +1,22 @@
+% Requires \usepackage{booktabs}
+\begingroup
+\small
+\setlength{\tabcolsep}{0.008\linewidth}
+\begin{tabular}{@{}p{0.12\linewidth}p{0.15\linewidth}p{0.10\linewidth}p{0.16\linewidth}p{0.40\linewidth}@{}}
+\toprule
+\raggedright Model & \raggedright Highest-F1 prompt & \raggedright Mean F1 per contract & \raggedright Significantly outperformed & \raggedright Maximal groups with no significant pairwise differences \tabularnewline
+\midrule
+\raggedright Gemma 4 & \raggedright T-P-CoT-FS & \raggedright 0.655 & \raggedright T-CoT, T & \raggedright \{T-CoT-FS, T-FS, T-P-CoT, T-P, T-CoT\}\newline \{T-FS, T-P-CoT, T-P, T-CoT, T\}\newline \{T-P-CoT-FS, T-P-FS, T-CoT-FS, T-FS, T-P-CoT, T-P\} \tabularnewline
+\addlinespace
+\raggedright DeepSeek & \raggedright T-CoT & \raggedright 0.379 & \raggedright T-FS & \raggedright \{T-P, T-P-CoT, T-P-CoT-FS, T-CoT-FS, T-FS\}\newline \{T-P, T-P-CoT, T-CoT-FS, T-P-FS, T-FS\}\newline \{T-CoT, T, T-P, T-P-CoT, T-P-CoT-FS, T-CoT-FS\}\newline \{T-CoT, T, T-P, T-P-CoT, T-CoT-FS, T-P-FS\} \tabularnewline
+\addlinespace
+\raggedright RWKV-7 & \raggedright T-CoT & \raggedright 0.394 & \raggedright None & \raggedright All eight configurations \tabularnewline
+\addlinespace
+\raggedright Qwen3.6 & \raggedright T-P-CoT-FS & \raggedright 0.676 & \raggedright T-P-CoT, T-P, T-CoT, T & \raggedright \{T-P-CoT-FS, T-P-FS, T-CoT-FS, T-FS\}\newline \{T-P-CoT, T-P, T-CoT, T\} \tabularnewline
+\addlinespace
+\raggedright Dory & \raggedright T-FS & \raggedright 0.495 & \raggedright None & \raggedright All eight configurations \tabularnewline
+\addlinespace
+\raggedright Nemotron 3 Nano & \raggedright T-P-CoT-FS & \raggedright 0.591 & \raggedright T-P, T, T-P-CoT, T-CoT & \raggedright \{T-P-CoT-FS, T-P-FS, T-FS, T-CoT-FS\}\newline \{T-P, T, T-P-CoT, T-CoT\} \tabularnewline
+\bottomrule
+\end{tabular}
+\endgroup

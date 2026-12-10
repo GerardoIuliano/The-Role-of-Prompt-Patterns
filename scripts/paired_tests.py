@@ -21,12 +21,13 @@ from _review_analysis import MODEL_CLASSES, bh_adjust, load_gold, load_predictio
 def mean_prediction_rates(
     runs: List[Mapping[Tuple[str, str], Mapping[str, int]]],
     contract_keys: Sequence[Tuple[str, str]],
+    categories: Sequence[str] = MODEL_CLASSES,
 ) -> Dict[Tuple[str, str], Dict[str, float]]:
     """Average binary predictions across runs into per-contract per-class rates."""
     rates: Dict[Tuple[str, str], Dict[str, float]] = {}
     for key in contract_keys:
         rates[key] = {}
-        for cls in MODEL_CLASSES:
+        for cls in categories:
             votes = [run.get(key, {}).get(cls, 0) for run in runs]
             rates[key][cls] = sum(votes) / len(votes)
     return rates
@@ -36,12 +37,13 @@ def contract_f1_values(
     gold: Mapping[Tuple[str, str], Mapping[str, int]],
     rates: Mapping[Tuple[str, str], Mapping[str, float]],
     contract_keys: Iterable[Tuple[str, str]],
+    categories: Sequence[str] = MODEL_CLASSES,
 ) -> Dict[Tuple[str, str], float]:
     """Compute a per-contract multi-label F1 from mean prediction rates."""
     scores: Dict[Tuple[str, str], float] = {}
     for key in contract_keys:
         tp = fp = fn = 0.0
-        for cls in MODEL_CLASSES:
+        for cls in categories:
             p = float(rates[key].get(cls, 0.0))
             y = int(gold[key].get(cls, 0))
             tp += p * y

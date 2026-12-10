@@ -21,7 +21,8 @@
               "precision": 0.22,
               "recall": 0.72,
               "specificity": 0.61,
-              "f1_score": 0.33
+              "f1_score": 0.33,
+              "mcc": 0.23
             },
             {
               "class": "arithmetic",
@@ -32,7 +33,8 @@
               "precision": 0.22,
               "recall": 1.0,
               "specificity": 0.57,
-              "f1_score": 0.36
+              "f1_score": 0.36,
+              "mcc": 0.36
             },
             {
               "class": "front_running",
@@ -43,7 +45,8 @@
               "precision": 0.17,
               "recall": 0.5,
               "specificity": 0.93,
-              "f1_score": 0.25
+              "f1_score": 0.25,
+              "mcc": 0.25
             },
             {
               "class": "reentrancy",
@@ -54,7 +57,8 @@
               "precision": 0.44,
               "recall": 0.97,
               "specificity": 0.65,
-              "f1_score": 0.61
+              "f1_score": 0.61,
+              "mcc": 0.51
             },
             {
               "class": "time_manipulation",
@@ -65,7 +69,8 @@
               "precision": 0.18,
               "recall": 1.0,
               "specificity": 0.83,
-              "f1_score": 0.3
+              "f1_score": 0.3,
+              "mcc": 0.38
             },
             {
               "class": "unchecked_low_level_calls",
@@ -76,7 +81,8 @@
               "precision": 0.85,
               "recall": 1.0,
               "specificity": 0.9,
-              "f1_score": 0.92
+              "f1_score": 0.92,
+              "mcc": 0.87
             },
             {
               "class": "denial_of_service",
@@ -87,7 +93,8 @@
               "precision": 0.15,
               "recall": 0.67,
               "specificity": 0.83,
-              "f1_score": 0.24
+              "f1_score": 0.24,
+              "mcc": 0.25
             },
             {
               "class": "bad_randomness",
@@ -98,14 +105,30 @@
               "precision": 0.44,
               "recall": 0.88,
               "specificity": 0.93,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.59
             }
           ],
           "macro_avg": {
             "precision": 0.33,
             "recall": 0.84,
             "specificity": 0.78,
-            "f1_score": 0.45
+            "f1_score": 0.45,
+            "mcc": 0.43
+          },
+          "micro_avg": {
+            "precision": 0.38,
+            "recall": 0.92,
+            "specificity": 0.78,
+            "f1_score": 0.53,
+            "mcc": 0.5
+          },
+          "weighted_avg": {
+            "precision": 0.51,
+            "recall": 0.92,
+            "specificity": 0.77,
+            "f1_score": 0.62,
+            "mcc": 0.58
           },
           "annotation_matching": {
             "matched": 139,
@@ -132,7 +155,8 @@
               "precision": 0.19,
               "recall": 0.67,
               "specificity": 0.57,
-              "f1_score": 0.29
+              "f1_score": 0.29,
+              "mcc": 0.16
             },
             {
               "class": "arithmetic",
@@ -143,7 +167,8 @@
               "precision": 0.19,
               "recall": 0.93,
               "specificity": 0.52,
-              "f1_score": 0.32
+              "f1_score": 0.32,
+              "mcc": 0.28
             },
             {
               "class": "front_running",
@@ -154,7 +179,8 @@
               "precision": 0.22,
               "recall": 0.5,
               "specificity": 0.95,
-              "f1_score": 0.31
+              "f1_score": 0.31,
+              "mcc": 0.3
             },
             {
               "class": "reentrancy",
@@ -165,7 +191,8 @@
               "precision": 0.42,
               "recall": 0.97,
               "specificity": 0.61,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.48
             },
             {
               "class": "time_manipulation",
@@ -176,7 +203,8 @@
               "precision": 0.19,
               "recall": 1.0,
               "specificity": 0.84,
-              "f1_score": 0.32
+              "f1_score": 0.32,
+              "mcc": 0.4
             },
             {
               "class": "unchecked_low_level_calls",
@@ -187,7 +215,8 @@
               "precision": 0.85,
               "recall": 1.0,
               "specificity": 0.9,
-              "f1_score": 0.92
+              "f1_score": 0.92,
+              "mcc": 0.87
             },
             {
               "class": "denial_of_service",
@@ -198,7 +227,8 @@
               "precision": 0.1,
               "recall": 0.5,
               "specificity": 0.8,
-              "f1_score": 0.17
+              "f1_score": 0.17,
+              "mcc": 0.15
             },
             {
               "class": "bad_randomness",
@@ -209,14 +239,30 @@
               "precision": 0.44,
               "recall": 0.88,
               "specificity": 0.93,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.59
             }
           ],
           "macro_avg": {
             "precision": 0.33,
             "recall": 0.81,
             "specificity": 0.77,
-            "f1_score": 0.44
+            "f1_score": 0.44,
+            "mcc": 0.4
+          },
+          "micro_avg": {
+            "precision": 0.36,
+            "recall": 0.9,
+            "specificity": 0.77,
+            "f1_score": 0.51,
+            "mcc": 0.48
+          },
+          "weighted_avg": {
+            "precision": 0.5,
+            "recall": 0.9,
+            "specificity": 0.75,
+            "f1_score": 0.61,
+            "mcc": 0.55
           },
           "annotation_matching": {
             "matched": 139,
@@ -243,7 +289,8 @@
               "precision": 0.23,
               "recall": 0.78,
               "specificity": 0.62,
-              "f1_score": 0.36
+              "f1_score": 0.36,
+              "mcc": 0.27
             },
             {
               "class": "arithmetic",
@@ -254,7 +301,8 @@
               "precision": 0.18,
               "recall": 0.87,
               "specificity": 0.52,
-              "f1_score": 0.3
+              "f1_score": 0.3,
+              "mcc": 0.24
             },
             {
               "class": "front_running",
@@ -265,7 +313,8 @@
               "precision": 0.12,
               "recall": 0.25,
               "specificity": 0.95,
-              "f1_score": 0.17
+              "f1_score": 0.17,
+              "mcc": 0.14
             },
             {
               "class": "reentrancy",
@@ -276,7 +325,8 @@
               "precision": 0.43,
               "recall": 0.97,
               "specificity": 0.64,
-              "f1_score": 0.6
+              "f1_score": 0.6,
+              "mcc": 0.51
             },
             {
               "class": "time_manipulation",
@@ -287,7 +337,8 @@
               "precision": 0.17,
               "recall": 1.0,
               "specificity": 0.81,
-              "f1_score": 0.29
+              "f1_score": 0.29,
+              "mcc": 0.37
             },
             {
               "class": "unchecked_low_level_calls",
@@ -298,7 +349,8 @@
               "precision": 0.81,
               "recall": 1.0,
               "specificity": 0.86,
-              "f1_score": 0.9
+              "f1_score": 0.9,
+              "mcc": 0.84
             },
             {
               "class": "denial_of_service",
@@ -309,7 +361,8 @@
               "precision": 0.14,
               "recall": 0.67,
               "specificity": 0.81,
-              "f1_score": 0.23
+              "f1_score": 0.23,
+              "mcc": 0.24
             },
             {
               "class": "bad_randomness",
@@ -320,14 +373,30 @@
               "precision": 0.44,
               "recall": 0.88,
               "specificity": 0.93,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.59
             }
           ],
           "macro_avg": {
             "precision": 0.32,
             "recall": 0.8,
             "specificity": 0.77,
-            "f1_score": 0.43
+            "f1_score": 0.43,
+            "mcc": 0.4
+          },
+          "micro_avg": {
+            "precision": 0.36,
+            "recall": 0.91,
+            "specificity": 0.77,
+            "f1_score": 0.52,
+            "mcc": 0.48
+          },
+          "weighted_avg": {
+            "precision": 0.49,
+            "recall": 0.91,
+            "specificity": 0.75,
+            "f1_score": 0.61,
+            "mcc": 0.55
           },
           "annotation_matching": {
             "matched": 139,
@@ -350,56 +419,79 @@
         "precision": 0.3267,
         "recall": 0.8167,
         "specificity": 0.7733,
-        "f1_score": 0.44
+        "f1_score": 0.44,
+        "mcc": 0.41
+      },
+      "micro_avg": {
+        "precision": 0.3667,
+        "recall": 0.91,
+        "specificity": 0.7733,
+        "f1_score": 0.52,
+        "mcc": 0.4867
+      },
+      "weighted_avg": {
+        "precision": 0.5,
+        "recall": 0.91,
+        "specificity": 0.7567,
+        "f1_score": 0.6133,
+        "mcc": 0.56
       },
       "per_class_avg": {
         "access_control": {
           "precision": 0.2133,
           "recall": 0.7233,
           "specificity": 0.6,
-          "f1_score": 0.3267
+          "f1_score": 0.3267,
+          "mcc": 0.22
         },
         "arithmetic": {
           "precision": 0.1967,
           "recall": 0.9333,
           "specificity": 0.5367,
-          "f1_score": 0.3267
+          "f1_score": 0.3267,
+          "mcc": 0.2933
         },
         "front_running": {
           "precision": 0.17,
           "recall": 0.4167,
           "specificity": 0.9433,
-          "f1_score": 0.2433
+          "f1_score": 0.2433,
+          "mcc": 0.23
         },
         "reentrancy": {
           "precision": 0.43,
           "recall": 0.97,
           "specificity": 0.6333,
-          "f1_score": 0.5967
+          "f1_score": 0.5967,
+          "mcc": 0.5
         },
         "time_manipulation": {
           "precision": 0.18,
           "recall": 1.0,
           "specificity": 0.8267,
-          "f1_score": 0.3033
+          "f1_score": 0.3033,
+          "mcc": 0.3833
         },
         "unchecked_low_level_calls": {
           "precision": 0.8367,
           "recall": 1.0,
           "specificity": 0.8867,
-          "f1_score": 0.9133
+          "f1_score": 0.9133,
+          "mcc": 0.86
         },
         "denial_of_service": {
           "precision": 0.13,
           "recall": 0.6133,
           "specificity": 0.8133,
-          "f1_score": 0.2133
+          "f1_score": 0.2133,
+          "mcc": 0.2133
         },
         "bad_randomness": {
           "precision": 0.44,
           "recall": 0.88,
           "specificity": 0.93,
-          "f1_score": 0.58
+          "f1_score": 0.58,
+          "mcc": 0.59
         }
       },
       "prediction_status_counts": {
@@ -423,7 +515,8 @@
               "precision": 0.22,
               "recall": 0.72,
               "specificity": 0.63,
-              "f1_score": 0.34
+              "f1_score": 0.34,
+              "mcc": 0.24
             },
             {
               "class": "arithmetic",
@@ -434,7 +527,8 @@
               "precision": 0.23,
               "recall": 0.93,
               "specificity": 0.62,
-              "f1_score": 0.37
+              "f1_score": 0.37,
+              "mcc": 0.35
             },
             {
               "class": "front_running",
@@ -445,7 +539,8 @@
               "precision": 0.25,
               "recall": 0.5,
               "specificity": 0.96,
-              "f1_score": 0.33
+              "f1_score": 0.33,
+              "mcc": 0.33
             },
             {
               "class": "reentrancy",
@@ -456,7 +551,8 @@
               "precision": 0.45,
               "recall": 0.97,
               "specificity": 0.67,
-              "f1_score": 0.62
+              "f1_score": 0.62,
+              "mcc": 0.53
             },
             {
               "class": "time_manipulation",
@@ -467,7 +563,8 @@
               "precision": 0.17,
               "recall": 0.8,
               "specificity": 0.85,
-              "f1_score": 0.28
+              "f1_score": 0.28,
+              "mcc": 0.32
             },
             {
               "class": "unchecked_low_level_calls",
@@ -478,7 +575,8 @@
               "precision": 0.83,
               "recall": 1.0,
               "specificity": 0.87,
-              "f1_score": 0.9
+              "f1_score": 0.9,
+              "mcc": 0.85
             },
             {
               "class": "denial_of_service",
@@ -489,7 +587,8 @@
               "precision": 0.1,
               "recall": 0.67,
               "specificity": 0.73,
-              "f1_score": 0.17
+              "f1_score": 0.17,
+              "mcc": 0.18
             },
             {
               "class": "bad_randomness",
@@ -500,14 +599,30 @@
               "precision": 0.44,
               "recall": 0.88,
               "specificity": 0.93,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.59
             }
           ],
           "macro_avg": {
             "precision": 0.34,
             "recall": 0.81,
             "specificity": 0.78,
-            "f1_score": 0.45
+            "f1_score": 0.45,
+            "mcc": 0.42
+          },
+          "micro_avg": {
+            "precision": 0.38,
+            "recall": 0.91,
+            "specificity": 0.78,
+            "f1_score": 0.53,
+            "mcc": 0.5
+          },
+          "weighted_avg": {
+            "precision": 0.51,
+            "recall": 0.91,
+            "specificity": 0.77,
+            "f1_score": 0.62,
+            "mcc": 0.57
           },
           "annotation_matching": {
             "matched": 139,
@@ -534,7 +649,8 @@
               "precision": 0.2,
               "recall": 0.72,
               "specificity": 0.57,
-              "f1_score": 0.31
+              "f1_score": 0.31,
+              "mcc": 0.2
             },
             {
               "class": "arithmetic",
@@ -545,7 +661,8 @@
               "precision": 0.19,
               "recall": 0.8,
               "specificity": 0.59,
-              "f1_score": 0.31
+              "f1_score": 0.31,
+              "mcc": 0.24
             },
             {
               "class": "front_running",
@@ -556,7 +673,8 @@
               "precision": 0.22,
               "recall": 0.5,
               "specificity": 0.95,
-              "f1_score": 0.31
+              "f1_score": 0.31,
+              "mcc": 0.3
             },
             {
               "class": "reentrancy",
@@ -567,7 +685,8 @@
               "precision": 0.43,
               "recall": 0.97,
               "specificity": 0.63,
-              "f1_score": 0.59
+              "f1_score": 0.59,
+              "mcc": 0.5
             },
             {
               "class": "time_manipulation",
@@ -578,7 +697,8 @@
               "precision": 0.15,
               "recall": 1.0,
               "specificity": 0.78,
-              "f1_score": 0.26
+              "f1_score": 0.26,
+              "mcc": 0.34
             },
             {
               "class": "unchecked_low_level_calls",
@@ -589,7 +709,8 @@
               "precision": 0.83,
               "recall": 1.0,
               "specificity": 0.87,
-              "f1_score": 0.9
+              "f1_score": 0.9,
+              "mcc": 0.85
             },
             {
               "class": "denial_of_service",
@@ -600,7 +721,8 @@
               "precision": 0.15,
               "recall": 1.0,
               "specificity": 0.75,
-              "f1_score": 0.27
+              "f1_score": 0.27,
+              "mcc": 0.34
             },
             {
               "class": "bad_randomness",
@@ -611,14 +733,30 @@
               "precision": 0.44,
               "recall": 0.88,
               "specificity": 0.93,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.59
             }
           ],
           "macro_avg": {
             "precision": 0.33,
             "recall": 0.86,
             "specificity": 0.76,
-            "f1_score": 0.44
+            "f1_score": 0.44,
+            "mcc": 0.42
+          },
+          "micro_avg": {
+            "precision": 0.35,
+            "recall": 0.91,
+            "specificity": 0.76,
+            "f1_score": 0.51,
+            "mcc": 0.48
+          },
+          "weighted_avg": {
+            "precision": 0.49,
+            "recall": 0.91,
+            "specificity": 0.75,
+            "f1_score": 0.61,
+            "mcc": 0.55
           },
           "annotation_matching": {
             "matched": 139,
@@ -645,7 +783,8 @@
               "precision": 0.22,
               "recall": 0.67,
               "specificity": 0.64,
-              "f1_score": 0.33
+              "f1_score": 0.33,
+              "mcc": 0.21
             },
             {
               "class": "arithmetic",
@@ -656,7 +795,8 @@
               "precision": 0.25,
               "recall": 1.0,
               "specificity": 0.63,
-              "f1_score": 0.39
+              "f1_score": 0.39,
+              "mcc": 0.39
             },
             {
               "class": "front_running",
@@ -667,7 +807,8 @@
               "precision": 0.33,
               "recall": 0.25,
               "specificity": 0.99,
-              "f1_score": 0.29
+              "f1_score": 0.29,
+              "mcc": 0.27
             },
             {
               "class": "reentrancy",
@@ -678,7 +819,8 @@
               "precision": 0.43,
               "recall": 0.97,
               "specificity": 0.63,
-              "f1_score": 0.59
+              "f1_score": 0.59,
+              "mcc": 0.5
             },
             {
               "class": "time_manipulation",
@@ -689,7 +831,8 @@
               "precision": 0.15,
               "recall": 0.8,
               "specificity": 0.83,
-              "f1_score": 0.25
+              "f1_score": 0.25,
+              "mcc": 0.3
             },
             {
               "class": "unchecked_low_level_calls",
@@ -700,7 +843,8 @@
               "precision": 0.82,
               "recall": 0.98,
               "specificity": 0.87,
-              "f1_score": 0.89
+              "f1_score": 0.89,
+              "mcc": 0.83
             },
             {
               "class": "denial_of_service",
@@ -711,7 +855,8 @@
               "precision": 0.14,
               "recall": 0.67,
               "specificity": 0.81,
-              "f1_score": 0.23
+              "f1_score": 0.23,
+              "mcc": 0.24
             },
             {
               "class": "bad_randomness",
@@ -722,14 +867,30 @@
               "precision": 0.44,
               "recall": 0.88,
               "specificity": 0.93,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.59
             }
           ],
           "macro_avg": {
             "precision": 0.35,
             "recall": 0.78,
             "specificity": 0.79,
-            "f1_score": 0.44
+            "f1_score": 0.44,
+            "mcc": 0.42
+          },
+          "micro_avg": {
+            "precision": 0.38,
+            "recall": 0.89,
+            "specificity": 0.8,
+            "f1_score": 0.54,
+            "mcc": 0.5
+          },
+          "weighted_avg": {
+            "precision": 0.5,
+            "recall": 0.89,
+            "specificity": 0.77,
+            "f1_score": 0.61,
+            "mcc": 0.55
           },
           "annotation_matching": {
             "matched": 139,
@@ -752,56 +913,79 @@
         "precision": 0.34,
         "recall": 0.8167,
         "specificity": 0.7767,
-        "f1_score": 0.4433
+        "f1_score": 0.4433,
+        "mcc": 0.42
+      },
+      "micro_avg": {
+        "precision": 0.37,
+        "recall": 0.9033,
+        "specificity": 0.78,
+        "f1_score": 0.5267,
+        "mcc": 0.4933
+      },
+      "weighted_avg": {
+        "precision": 0.5,
+        "recall": 0.9033,
+        "specificity": 0.7633,
+        "f1_score": 0.6133,
+        "mcc": 0.5567
       },
       "per_class_avg": {
         "access_control": {
           "precision": 0.2133,
           "recall": 0.7033,
           "specificity": 0.6133,
-          "f1_score": 0.3267
+          "f1_score": 0.3267,
+          "mcc": 0.2167
         },
         "arithmetic": {
           "precision": 0.2233,
           "recall": 0.91,
           "specificity": 0.6133,
-          "f1_score": 0.3567
+          "f1_score": 0.3567,
+          "mcc": 0.3267
         },
         "front_running": {
           "precision": 0.2667,
           "recall": 0.4167,
           "specificity": 0.9667,
-          "f1_score": 0.31
+          "f1_score": 0.31,
+          "mcc": 0.3
         },
         "reentrancy": {
           "precision": 0.4367,
           "recall": 0.97,
           "specificity": 0.6433,
-          "f1_score": 0.6
+          "f1_score": 0.6,
+          "mcc": 0.51
         },
         "time_manipulation": {
           "precision": 0.1567,
           "recall": 0.8667,
           "specificity": 0.82,
-          "f1_score": 0.2633
+          "f1_score": 0.2633,
+          "mcc": 0.32
         },
         "unchecked_low_level_calls": {
           "precision": 0.8267,
           "recall": 0.9933,
           "specificity": 0.87,
-          "f1_score": 0.8967
+          "f1_score": 0.8967,
+          "mcc": 0.8433
         },
         "denial_of_service": {
           "precision": 0.13,
           "recall": 0.78,
           "specificity": 0.7633,
-          "f1_score": 0.2233
+          "f1_score": 0.2233,
+          "mcc": 0.2533
         },
         "bad_randomness": {
           "precision": 0.44,
           "recall": 0.88,
           "specificity": 0.93,
-          "f1_score": 0.58
+          "f1_score": 0.58,
+          "mcc": 0.59
         }
       },
       "prediction_status_counts": {
@@ -825,7 +1009,8 @@
               "precision": 0.18,
               "recall": 0.67,
               "specificity": 0.55,
-              "f1_score": 0.29
+              "f1_score": 0.29,
+              "mcc": 0.15
             },
             {
               "class": "arithmetic",
@@ -836,7 +1021,8 @@
               "precision": 0.22,
               "recall": 1.0,
               "specificity": 0.56,
-              "f1_score": 0.36
+              "f1_score": 0.36,
+              "mcc": 0.35
             },
             {
               "class": "front_running",
@@ -847,7 +1033,8 @@
               "precision": 0.25,
               "recall": 0.5,
               "specificity": 0.96,
-              "f1_score": 0.33
+              "f1_score": 0.33,
+              "mcc": 0.33
             },
             {
               "class": "reentrancy",
@@ -858,7 +1045,8 @@
               "precision": 0.42,
               "recall": 0.97,
               "specificity": 0.61,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.48
             },
             {
               "class": "time_manipulation",
@@ -869,7 +1057,8 @@
               "precision": 0.16,
               "recall": 1.0,
               "specificity": 0.81,
-              "f1_score": 0.28
+              "f1_score": 0.28,
+              "mcc": 0.36
             },
             {
               "class": "unchecked_low_level_calls",
@@ -880,7 +1069,8 @@
               "precision": 0.83,
               "recall": 1.0,
               "specificity": 0.87,
-              "f1_score": 0.9
+              "f1_score": 0.9,
+              "mcc": 0.85
             },
             {
               "class": "denial_of_service",
@@ -891,7 +1081,8 @@
               "precision": 0.15,
               "recall": 1.0,
               "specificity": 0.75,
-              "f1_score": 0.27
+              "f1_score": 0.27,
+              "mcc": 0.34
             },
             {
               "class": "bad_randomness",
@@ -902,14 +1093,30 @@
               "precision": 0.44,
               "recall": 0.88,
               "specificity": 0.93,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.59
             }
           ],
           "macro_avg": {
             "precision": 0.33,
             "recall": 0.88,
             "specificity": 0.76,
-            "f1_score": 0.45
+            "f1_score": 0.45,
+            "mcc": 0.43
+          },
+          "micro_avg": {
+            "precision": 0.35,
+            "recall": 0.93,
+            "specificity": 0.76,
+            "f1_score": 0.51,
+            "mcc": 0.48
+          },
+          "weighted_avg": {
+            "precision": 0.49,
+            "recall": 0.93,
+            "specificity": 0.74,
+            "f1_score": 0.61,
+            "mcc": 0.55
           },
           "annotation_matching": {
             "matched": 139,
@@ -936,7 +1143,8 @@
               "precision": 0.17,
               "recall": 0.61,
               "specificity": 0.55,
-              "f1_score": 0.27
+              "f1_score": 0.27,
+              "mcc": 0.11
             },
             {
               "class": "arithmetic",
@@ -947,7 +1155,8 @@
               "precision": 0.22,
               "recall": 0.93,
               "specificity": 0.59,
-              "f1_score": 0.35
+              "f1_score": 0.35,
+              "mcc": 0.32
             },
             {
               "class": "front_running",
@@ -958,7 +1167,8 @@
               "precision": 0.22,
               "recall": 0.5,
               "specificity": 0.95,
-              "f1_score": 0.31
+              "f1_score": 0.31,
+              "mcc": 0.3
             },
             {
               "class": "reentrancy",
@@ -969,7 +1179,8 @@
               "precision": 0.41,
               "recall": 1.0,
               "specificity": 0.58,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.49
             },
             {
               "class": "time_manipulation",
@@ -980,7 +1191,8 @@
               "precision": 0.18,
               "recall": 1.0,
               "specificity": 0.83,
-              "f1_score": 0.3
+              "f1_score": 0.3,
+              "mcc": 0.38
             },
             {
               "class": "unchecked_low_level_calls",
@@ -991,7 +1203,8 @@
               "precision": 0.83,
               "recall": 1.0,
               "specificity": 0.87,
-              "f1_score": 0.9
+              "f1_score": 0.9,
+              "mcc": 0.85
             },
             {
               "class": "denial_of_service",
@@ -1002,7 +1215,8 @@
               "precision": 0.2,
               "recall": 1.0,
               "specificity": 0.82,
-              "f1_score": 0.33
+              "f1_score": 0.33,
+              "mcc": 0.4
             },
             {
               "class": "bad_randomness",
@@ -1013,14 +1227,30 @@
               "precision": 0.44,
               "recall": 0.88,
               "specificity": 0.93,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.59
             }
           ],
           "macro_avg": {
             "precision": 0.33,
             "recall": 0.86,
             "specificity": 0.77,
-            "f1_score": 0.45
+            "f1_score": 0.45,
+            "mcc": 0.43
+          },
+          "micro_avg": {
+            "precision": 0.36,
+            "recall": 0.92,
+            "specificity": 0.77,
+            "f1_score": 0.52,
+            "mcc": 0.49
+          },
+          "weighted_avg": {
+            "precision": 0.49,
+            "recall": 0.92,
+            "specificity": 0.74,
+            "f1_score": 0.61,
+            "mcc": 0.55
           },
           "annotation_matching": {
             "matched": 139,
@@ -1047,7 +1277,8 @@
               "precision": 0.16,
               "recall": 0.61,
               "specificity": 0.54,
-              "f1_score": 0.26
+              "f1_score": 0.26,
+              "mcc": 0.1
             },
             {
               "class": "arithmetic",
@@ -1058,7 +1289,8 @@
               "precision": 0.21,
               "recall": 0.93,
               "specificity": 0.57,
-              "f1_score": 0.34
+              "f1_score": 0.34,
+              "mcc": 0.31
             },
             {
               "class": "front_running",
@@ -1069,7 +1301,8 @@
               "precision": 0.1,
               "recall": 0.25,
               "specificity": 0.93,
-              "f1_score": 0.14
+              "f1_score": 0.14,
+              "mcc": 0.12
             },
             {
               "class": "reentrancy",
@@ -1080,7 +1313,8 @@
               "precision": 0.44,
               "recall": 1.0,
               "specificity": 0.63,
-              "f1_score": 0.61
+              "f1_score": 0.61,
+              "mcc": 0.52
             },
             {
               "class": "time_manipulation",
@@ -1091,7 +1325,8 @@
               "precision": 0.17,
               "recall": 1.0,
               "specificity": 0.82,
-              "f1_score": 0.29
+              "f1_score": 0.29,
+              "mcc": 0.38
             },
             {
               "class": "unchecked_low_level_calls",
@@ -1102,7 +1337,8 @@
               "precision": 0.85,
               "recall": 1.0,
               "specificity": 0.9,
-              "f1_score": 0.92
+              "f1_score": 0.92,
+              "mcc": 0.87
             },
             {
               "class": "denial_of_service",
@@ -1113,7 +1349,8 @@
               "precision": 0.17,
               "recall": 0.83,
               "specificity": 0.82,
-              "f1_score": 0.29
+              "f1_score": 0.29,
+              "mcc": 0.33
             },
             {
               "class": "bad_randomness",
@@ -1124,14 +1361,30 @@
               "precision": 0.44,
               "recall": 0.88,
               "specificity": 0.93,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.59
             }
           ],
           "macro_avg": {
             "precision": 0.32,
             "recall": 0.81,
             "specificity": 0.77,
-            "f1_score": 0.43
+            "f1_score": 0.43,
+            "mcc": 0.4
+          },
+          "micro_avg": {
+            "precision": 0.36,
+            "recall": 0.91,
+            "specificity": 0.77,
+            "f1_score": 0.52,
+            "mcc": 0.48
+          },
+          "weighted_avg": {
+            "precision": 0.5,
+            "recall": 0.91,
+            "specificity": 0.75,
+            "f1_score": 0.61,
+            "mcc": 0.56
           },
           "annotation_matching": {
             "matched": 139,
@@ -1154,56 +1407,79 @@
         "precision": 0.3267,
         "recall": 0.85,
         "specificity": 0.7667,
-        "f1_score": 0.4433
+        "f1_score": 0.4433,
+        "mcc": 0.42
+      },
+      "micro_avg": {
+        "precision": 0.3567,
+        "recall": 0.92,
+        "specificity": 0.7667,
+        "f1_score": 0.5167,
+        "mcc": 0.4833
+      },
+      "weighted_avg": {
+        "precision": 0.4933,
+        "recall": 0.92,
+        "specificity": 0.7433,
+        "f1_score": 0.61,
+        "mcc": 0.5533
       },
       "per_class_avg": {
         "access_control": {
           "precision": 0.17,
           "recall": 0.63,
           "specificity": 0.5467,
-          "f1_score": 0.2733
+          "f1_score": 0.2733,
+          "mcc": 0.12
         },
         "arithmetic": {
           "precision": 0.2167,
           "recall": 0.9533,
           "specificity": 0.5733,
-          "f1_score": 0.35
+          "f1_score": 0.35,
+          "mcc": 0.3267
         },
         "front_running": {
           "precision": 0.19,
           "recall": 0.4167,
           "specificity": 0.9467,
-          "f1_score": 0.26
+          "f1_score": 0.26,
+          "mcc": 0.25
         },
         "reentrancy": {
           "precision": 0.4233,
           "recall": 0.99,
           "specificity": 0.6067,
-          "f1_score": 0.59
+          "f1_score": 0.59,
+          "mcc": 0.4967
         },
         "time_manipulation": {
           "precision": 0.17,
           "recall": 1.0,
           "specificity": 0.82,
-          "f1_score": 0.29
+          "f1_score": 0.29,
+          "mcc": 0.3733
         },
         "unchecked_low_level_calls": {
           "precision": 0.8367,
           "recall": 1.0,
           "specificity": 0.88,
-          "f1_score": 0.9067
+          "f1_score": 0.9067,
+          "mcc": 0.8567
         },
         "denial_of_service": {
           "precision": 0.1733,
           "recall": 0.9433,
           "specificity": 0.7967,
-          "f1_score": 0.2967
+          "f1_score": 0.2967,
+          "mcc": 0.3567
         },
         "bad_randomness": {
           "precision": 0.44,
           "recall": 0.88,
           "specificity": 0.93,
-          "f1_score": 0.58
+          "f1_score": 0.58,
+          "mcc": 0.59
         }
       },
       "prediction_status_counts": {
@@ -1227,7 +1503,8 @@
               "precision": 0.23,
               "recall": 0.72,
               "specificity": 0.64,
-              "f1_score": 0.35
+              "f1_score": 0.35,
+              "mcc": 0.25
             },
             {
               "class": "arithmetic",
@@ -1238,7 +1515,8 @@
               "precision": 0.32,
               "recall": 1.0,
               "specificity": 0.74,
-              "f1_score": 0.48
+              "f1_score": 0.48,
+              "mcc": 0.49
             },
             {
               "class": "front_running",
@@ -1249,7 +1527,8 @@
               "precision": 0.25,
               "recall": 0.25,
               "specificity": 0.98,
-              "f1_score": 0.25
+              "f1_score": 0.25,
+              "mcc": 0.23
             },
             {
               "class": "reentrancy",
@@ -1260,7 +1539,8 @@
               "precision": 0.48,
               "recall": 1.0,
               "specificity": 0.69,
-              "f1_score": 0.65
+              "f1_score": 0.65,
+              "mcc": 0.58
             },
             {
               "class": "time_manipulation",
@@ -1271,7 +1551,8 @@
               "precision": 0.21,
               "recall": 1.0,
               "specificity": 0.86,
-              "f1_score": 0.34
+              "f1_score": 0.34,
+              "mcc": 0.42
             },
             {
               "class": "unchecked_low_level_calls",
@@ -1282,7 +1563,8 @@
               "precision": 0.85,
               "recall": 1.0,
               "specificity": 0.9,
-              "f1_score": 0.92
+              "f1_score": 0.92,
+              "mcc": 0.87
             },
             {
               "class": "denial_of_service",
@@ -1293,7 +1575,8 @@
               "precision": 0.22,
               "recall": 0.67,
               "specificity": 0.89,
-              "f1_score": 0.33
+              "f1_score": 0.33,
+              "mcc": 0.34
             },
             {
               "class": "bad_randomness",
@@ -1304,14 +1587,30 @@
               "precision": 0.47,
               "recall": 0.88,
               "specificity": 0.94,
-              "f1_score": 0.61
+              "f1_score": 0.61,
+              "mcc": 0.61
             }
           ],
           "macro_avg": {
             "precision": 0.38,
             "recall": 0.81,
             "specificity": 0.83,
-            "f1_score": 0.49
+            "f1_score": 0.49,
+            "mcc": 0.47
+          },
+          "micro_avg": {
+            "precision": 0.44,
+            "recall": 0.92,
+            "specificity": 0.83,
+            "f1_score": 0.6,
+            "mcc": 0.57
+          },
+          "weighted_avg": {
+            "precision": 0.54,
+            "recall": 0.92,
+            "specificity": 0.81,
+            "f1_score": 0.66,
+            "mcc": 0.61
           },
           "annotation_matching": {
             "matched": 139,
@@ -1338,7 +1637,8 @@
               "precision": 0.21,
               "recall": 0.61,
               "specificity": 0.65,
-              "f1_score": 0.31
+              "f1_score": 0.31,
+              "mcc": 0.18
             },
             {
               "class": "arithmetic",
@@ -1349,7 +1649,8 @@
               "precision": 0.28,
               "recall": 0.93,
               "specificity": 0.71,
-              "f1_score": 0.43
+              "f1_score": 0.43,
+              "mcc": 0.42
             },
             {
               "class": "front_running",
@@ -1360,7 +1661,8 @@
               "precision": 0.4,
               "recall": 0.5,
               "specificity": 0.98,
-              "f1_score": 0.44
+              "f1_score": 0.44,
+              "mcc": 0.43
             },
             {
               "class": "reentrancy",
@@ -1371,7 +1673,8 @@
               "precision": 0.58,
               "recall": 0.97,
               "specificity": 0.8,
-              "f1_score": 0.72
+              "f1_score": 0.72,
+              "mcc": 0.66
             },
             {
               "class": "time_manipulation",
@@ -1382,7 +1685,8 @@
               "precision": 0.2,
               "recall": 0.8,
               "specificity": 0.88,
-              "f1_score": 0.32
+              "f1_score": 0.32,
+              "mcc": 0.36
             },
             {
               "class": "unchecked_low_level_calls",
@@ -1393,7 +1697,8 @@
               "precision": 0.85,
               "recall": 1.0,
               "specificity": 0.9,
-              "f1_score": 0.92
+              "f1_score": 0.92,
+              "mcc": 0.87
             },
             {
               "class": "denial_of_service",
@@ -1404,7 +1709,8 @@
               "precision": 0.27,
               "recall": 0.5,
               "specificity": 0.94,
-              "f1_score": 0.35
+              "f1_score": 0.35,
+              "mcc": 0.33
             },
             {
               "class": "bad_randomness",
@@ -1415,14 +1721,30 @@
               "precision": 0.44,
               "recall": 0.88,
               "specificity": 0.93,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.59
             }
           ],
           "macro_avg": {
             "precision": 0.4,
             "recall": 0.77,
             "specificity": 0.85,
-            "f1_score": 0.51
+            "f1_score": 0.51,
+            "mcc": 0.48
+          },
+          "micro_avg": {
+            "precision": 0.46,
+            "recall": 0.88,
+            "specificity": 0.85,
+            "f1_score": 0.6,
+            "mcc": 0.57
+          },
+          "weighted_avg": {
+            "precision": 0.56,
+            "recall": 0.88,
+            "specificity": 0.83,
+            "f1_score": 0.67,
+            "mcc": 0.62
           },
           "annotation_matching": {
             "matched": 139,
@@ -1449,7 +1771,8 @@
               "precision": 0.21,
               "recall": 0.67,
               "specificity": 0.62,
-              "f1_score": 0.32
+              "f1_score": 0.32,
+              "mcc": 0.2
             },
             {
               "class": "arithmetic",
@@ -1460,7 +1783,8 @@
               "precision": 0.31,
               "recall": 1.0,
               "specificity": 0.73,
-              "f1_score": 0.47
+              "f1_score": 0.47,
+              "mcc": 0.47
             },
             {
               "class": "front_running",
@@ -1471,7 +1795,8 @@
               "precision": 0.5,
               "recall": 0.75,
               "specificity": 0.98,
-              "f1_score": 0.6
+              "f1_score": 0.6,
+              "mcc": 0.6
             },
             {
               "class": "reentrancy",
@@ -1482,7 +1807,8 @@
               "precision": 0.55,
               "recall": 0.97,
               "specificity": 0.77,
-              "f1_score": 0.7
+              "f1_score": 0.7,
+              "mcc": 0.63
             },
             {
               "class": "time_manipulation",
@@ -1493,7 +1819,8 @@
               "precision": 0.22,
               "recall": 0.8,
               "specificity": 0.9,
-              "f1_score": 0.35
+              "f1_score": 0.35,
+              "mcc": 0.39
             },
             {
               "class": "unchecked_low_level_calls",
@@ -1504,7 +1831,8 @@
               "precision": 0.84,
               "recall": 1.0,
               "specificity": 0.89,
-              "f1_score": 0.91
+              "f1_score": 0.91,
+              "mcc": 0.86
             },
             {
               "class": "denial_of_service",
@@ -1515,7 +1843,8 @@
               "precision": 0.25,
               "recall": 0.67,
               "specificity": 0.91,
-              "f1_score": 0.36
+              "f1_score": 0.36,
+              "mcc": 0.37
             },
             {
               "class": "bad_randomness",
@@ -1526,14 +1855,30 @@
               "precision": 0.47,
               "recall": 0.88,
               "specificity": 0.94,
-              "f1_score": 0.61
+              "f1_score": 0.61,
+              "mcc": 0.61
             }
           ],
           "macro_avg": {
             "precision": 0.42,
             "recall": 0.84,
             "specificity": 0.84,
-            "f1_score": 0.54
+            "f1_score": 0.54,
+            "mcc": 0.52
+          },
+          "micro_avg": {
+            "precision": 0.46,
+            "recall": 0.91,
+            "specificity": 0.84,
+            "f1_score": 0.61,
+            "mcc": 0.58
+          },
+          "weighted_avg": {
+            "precision": 0.56,
+            "recall": 0.91,
+            "specificity": 0.81,
+            "f1_score": 0.67,
+            "mcc": 0.62
           },
           "annotation_matching": {
             "matched": 139,
@@ -1556,56 +1901,79 @@
         "precision": 0.4,
         "recall": 0.8067,
         "specificity": 0.84,
-        "f1_score": 0.5133
+        "f1_score": 0.5133,
+        "mcc": 0.49
+      },
+      "micro_avg": {
+        "precision": 0.4533,
+        "recall": 0.9033,
+        "specificity": 0.84,
+        "f1_score": 0.6033,
+        "mcc": 0.5733
+      },
+      "weighted_avg": {
+        "precision": 0.5533,
+        "recall": 0.9033,
+        "specificity": 0.8167,
+        "f1_score": 0.6667,
+        "mcc": 0.6167
       },
       "per_class_avg": {
         "access_control": {
           "precision": 0.2167,
           "recall": 0.6667,
           "specificity": 0.6367,
-          "f1_score": 0.3267
+          "f1_score": 0.3267,
+          "mcc": 0.21
         },
         "arithmetic": {
           "precision": 0.3033,
           "recall": 0.9767,
           "specificity": 0.7267,
-          "f1_score": 0.46
+          "f1_score": 0.46,
+          "mcc": 0.46
         },
         "front_running": {
           "precision": 0.3833,
           "recall": 0.5,
           "specificity": 0.98,
-          "f1_score": 0.43
+          "f1_score": 0.43,
+          "mcc": 0.42
         },
         "reentrancy": {
           "precision": 0.5367,
           "recall": 0.98,
           "specificity": 0.7533,
-          "f1_score": 0.69
+          "f1_score": 0.69,
+          "mcc": 0.6233
         },
         "time_manipulation": {
           "precision": 0.21,
           "recall": 0.8667,
           "specificity": 0.88,
-          "f1_score": 0.3367
+          "f1_score": 0.3367,
+          "mcc": 0.39
         },
         "unchecked_low_level_calls": {
           "precision": 0.8467,
           "recall": 1.0,
           "specificity": 0.8967,
-          "f1_score": 0.9167
+          "f1_score": 0.9167,
+          "mcc": 0.8667
         },
         "denial_of_service": {
           "precision": 0.2467,
           "recall": 0.6133,
           "specificity": 0.9133,
-          "f1_score": 0.3467
+          "f1_score": 0.3467,
+          "mcc": 0.3467
         },
         "bad_randomness": {
           "precision": 0.46,
           "recall": 0.88,
           "specificity": 0.9367,
-          "f1_score": 0.6
+          "f1_score": 0.6,
+          "mcc": 0.6033
         }
       },
       "prediction_status_counts": {
@@ -1629,7 +1997,8 @@
               "precision": 0.21,
               "recall": 0.67,
               "specificity": 0.64,
-              "f1_score": 0.32
+              "f1_score": 0.32,
+              "mcc": 0.21
             },
             {
               "class": "arithmetic",
@@ -1640,7 +2009,8 @@
               "precision": 0.21,
               "recall": 0.93,
               "specificity": 0.58,
-              "f1_score": 0.35
+              "f1_score": 0.35,
+              "mcc": 0.32
             },
             {
               "class": "front_running",
@@ -1651,7 +2021,8 @@
               "precision": 0.33,
               "recall": 0.5,
               "specificity": 0.97,
-              "f1_score": 0.4
+              "f1_score": 0.4,
+              "mcc": 0.39
             },
             {
               "class": "reentrancy",
@@ -1662,7 +2033,8 @@
               "precision": 0.48,
               "recall": 0.97,
               "specificity": 0.7,
-              "f1_score": 0.65
+              "f1_score": 0.65,
+              "mcc": 0.56
             },
             {
               "class": "time_manipulation",
@@ -1673,7 +2045,8 @@
               "precision": 0.18,
               "recall": 0.8,
               "specificity": 0.87,
-              "f1_score": 0.3
+              "f1_score": 0.3,
+              "mcc": 0.34
             },
             {
               "class": "unchecked_low_level_calls",
@@ -1684,7 +2057,8 @@
               "precision": 0.81,
               "recall": 1.0,
               "specificity": 0.86,
-              "f1_score": 0.9
+              "f1_score": 0.9,
+              "mcc": 0.84
             },
             {
               "class": "denial_of_service",
@@ -1695,7 +2069,8 @@
               "precision": 0.11,
               "recall": 0.67,
               "specificity": 0.74,
-              "f1_score": 0.18
+              "f1_score": 0.18,
+              "mcc": 0.19
             },
             {
               "class": "bad_randomness",
@@ -1706,14 +2081,30 @@
               "precision": 0.44,
               "recall": 1.0,
               "specificity": 0.92,
-              "f1_score": 0.62
+              "f1_score": 0.62,
+              "mcc": 0.64
             }
           ],
           "macro_avg": {
             "precision": 0.35,
             "recall": 0.82,
             "specificity": 0.79,
-            "f1_score": 0.47
+            "f1_score": 0.47,
+            "mcc": 0.44
+          },
+          "micro_avg": {
+            "precision": 0.38,
+            "recall": 0.91,
+            "specificity": 0.79,
+            "f1_score": 0.54,
+            "mcc": 0.5
+          },
+          "weighted_avg": {
+            "precision": 0.51,
+            "recall": 0.91,
+            "specificity": 0.77,
+            "f1_score": 0.62,
+            "mcc": 0.57
           },
           "annotation_matching": {
             "matched": 139,
@@ -1740,7 +2131,8 @@
               "precision": 0.19,
               "recall": 0.67,
               "specificity": 0.59,
-              "f1_score": 0.3
+              "f1_score": 0.3,
+              "mcc": 0.17
             },
             {
               "class": "arithmetic",
@@ -1751,7 +2143,8 @@
               "precision": 0.22,
               "recall": 0.93,
               "specificity": 0.6,
-              "f1_score": 0.35
+              "f1_score": 0.35,
+              "mcc": 0.33
             },
             {
               "class": "front_running",
@@ -1762,7 +2155,8 @@
               "precision": 0.14,
               "recall": 0.25,
               "specificity": 0.96,
-              "f1_score": 0.18
+              "f1_score": 0.18,
+              "mcc": 0.16
             },
             {
               "class": "reentrancy",
@@ -1773,7 +2167,8 @@
               "precision": 0.46,
               "recall": 0.97,
               "specificity": 0.68,
-              "f1_score": 0.62
+              "f1_score": 0.62,
+              "mcc": 0.54
             },
             {
               "class": "time_manipulation",
@@ -1784,7 +2179,8 @@
               "precision": 0.16,
               "recall": 0.8,
               "specificity": 0.84,
-              "f1_score": 0.27
+              "f1_score": 0.27,
+              "mcc": 0.31
             },
             {
               "class": "unchecked_low_level_calls",
@@ -1795,7 +2191,8 @@
               "precision": 0.8,
               "recall": 1.0,
               "specificity": 0.85,
-              "f1_score": 0.89
+              "f1_score": 0.89,
+              "mcc": 0.82
             },
             {
               "class": "denial_of_service",
@@ -1806,7 +2203,8 @@
               "precision": 0.15,
               "recall": 0.83,
               "specificity": 0.78,
-              "f1_score": 0.25
+              "f1_score": 0.25,
+              "mcc": 0.29
             },
             {
               "class": "bad_randomness",
@@ -1817,14 +2215,30 @@
               "precision": 0.44,
               "recall": 0.88,
               "specificity": 0.93,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.59
             }
           ],
           "macro_avg": {
             "precision": 0.32,
             "recall": 0.79,
             "specificity": 0.78,
-            "f1_score": 0.43
+            "f1_score": 0.43,
+            "mcc": 0.4
+          },
+          "micro_avg": {
+            "precision": 0.37,
+            "recall": 0.9,
+            "specificity": 0.78,
+            "f1_score": 0.52,
+            "mcc": 0.49
+          },
+          "weighted_avg": {
+            "precision": 0.49,
+            "recall": 0.9,
+            "specificity": 0.75,
+            "f1_score": 0.61,
+            "mcc": 0.55
           },
           "annotation_matching": {
             "matched": 139,
@@ -1851,7 +2265,8 @@
               "precision": 0.22,
               "recall": 0.72,
               "specificity": 0.62,
-              "f1_score": 0.34
+              "f1_score": 0.34,
+              "mcc": 0.23
             },
             {
               "class": "arithmetic",
@@ -1862,7 +2277,8 @@
               "precision": 0.22,
               "recall": 1.0,
               "specificity": 0.56,
-              "f1_score": 0.36
+              "f1_score": 0.36,
+              "mcc": 0.35
             },
             {
               "class": "front_running",
@@ -1873,7 +2289,8 @@
               "precision": 0.2,
               "recall": 0.25,
               "specificity": 0.97,
-              "f1_score": 0.22
+              "f1_score": 0.22,
+              "mcc": 0.2
             },
             {
               "class": "reentrancy",
@@ -1884,7 +2301,8 @@
               "precision": 0.44,
               "recall": 0.97,
               "specificity": 0.65,
-              "f1_score": 0.61
+              "f1_score": 0.61,
+              "mcc": 0.51
             },
             {
               "class": "time_manipulation",
@@ -1895,7 +2313,8 @@
               "precision": 0.19,
               "recall": 1.0,
               "specificity": 0.84,
-              "f1_score": 0.32
+              "f1_score": 0.32,
+              "mcc": 0.4
             },
             {
               "class": "unchecked_low_level_calls",
@@ -1906,7 +2325,8 @@
               "precision": 0.8,
               "recall": 1.0,
               "specificity": 0.85,
-              "f1_score": 0.89
+              "f1_score": 0.89,
+              "mcc": 0.82
             },
             {
               "class": "denial_of_service",
@@ -1917,7 +2337,8 @@
               "precision": 0.15,
               "recall": 1.0,
               "specificity": 0.75,
-              "f1_score": 0.27
+              "f1_score": 0.27,
+              "mcc": 0.34
             },
             {
               "class": "bad_randomness",
@@ -1928,14 +2349,30 @@
               "precision": 0.5,
               "recall": 0.88,
               "specificity": 0.95,
-              "f1_score": 0.64
+              "f1_score": 0.64,
+              "mcc": 0.64
             }
           ],
           "macro_avg": {
             "precision": 0.34,
             "recall": 0.85,
             "specificity": 0.77,
-            "f1_score": 0.46
+            "f1_score": 0.46,
+            "mcc": 0.44
+          },
+          "micro_avg": {
+            "precision": 0.37,
+            "recall": 0.93,
+            "specificity": 0.78,
+            "f1_score": 0.53,
+            "mcc": 0.5
+          },
+          "weighted_avg": {
+            "precision": 0.5,
+            "recall": 0.93,
+            "specificity": 0.75,
+            "f1_score": 0.62,
+            "mcc": 0.56
           },
           "annotation_matching": {
             "matched": 139,
@@ -1958,56 +2395,79 @@
         "precision": 0.3367,
         "recall": 0.82,
         "specificity": 0.78,
-        "f1_score": 0.4533
+        "f1_score": 0.4533,
+        "mcc": 0.4267
+      },
+      "micro_avg": {
+        "precision": 0.3733,
+        "recall": 0.9133,
+        "specificity": 0.7833,
+        "f1_score": 0.53,
+        "mcc": 0.4967
+      },
+      "weighted_avg": {
+        "precision": 0.5,
+        "recall": 0.9133,
+        "specificity": 0.7567,
+        "f1_score": 0.6167,
+        "mcc": 0.56
       },
       "per_class_avg": {
         "access_control": {
           "precision": 0.2067,
           "recall": 0.6867,
           "specificity": 0.6167,
-          "f1_score": 0.32
+          "f1_score": 0.32,
+          "mcc": 0.2033
         },
         "arithmetic": {
           "precision": 0.2167,
           "recall": 0.9533,
           "specificity": 0.58,
-          "f1_score": 0.3533
+          "f1_score": 0.3533,
+          "mcc": 0.3333
         },
         "front_running": {
           "precision": 0.2233,
           "recall": 0.3333,
           "specificity": 0.9667,
-          "f1_score": 0.2667
+          "f1_score": 0.2667,
+          "mcc": 0.25
         },
         "reentrancy": {
           "precision": 0.46,
           "recall": 0.97,
           "specificity": 0.6767,
-          "f1_score": 0.6267
+          "f1_score": 0.6267,
+          "mcc": 0.5367
         },
         "time_manipulation": {
           "precision": 0.1767,
           "recall": 0.8667,
           "specificity": 0.85,
-          "f1_score": 0.2967
+          "f1_score": 0.2967,
+          "mcc": 0.35
         },
         "unchecked_low_level_calls": {
           "precision": 0.8033,
           "recall": 1.0,
           "specificity": 0.8533,
-          "f1_score": 0.8933
+          "f1_score": 0.8933,
+          "mcc": 0.8267
         },
         "denial_of_service": {
           "precision": 0.1367,
           "recall": 0.8333,
           "specificity": 0.7567,
-          "f1_score": 0.2333
+          "f1_score": 0.2333,
+          "mcc": 0.2733
         },
         "bad_randomness": {
           "precision": 0.46,
           "recall": 0.92,
           "specificity": 0.9333,
-          "f1_score": 0.6133
+          "f1_score": 0.6133,
+          "mcc": 0.6233
         }
       },
       "prediction_status_counts": {
@@ -2031,7 +2491,8 @@
               "precision": 0.23,
               "recall": 0.72,
               "specificity": 0.64,
-              "f1_score": 0.35
+              "f1_score": 0.35,
+              "mcc": 0.25
             },
             {
               "class": "arithmetic",
@@ -2042,7 +2503,8 @@
               "precision": 0.29,
               "recall": 1.0,
               "specificity": 0.71,
-              "f1_score": 0.45
+              "f1_score": 0.45,
+              "mcc": 0.46
             },
             {
               "class": "front_running",
@@ -2053,7 +2515,8 @@
               "precision": 0.5,
               "recall": 0.25,
               "specificity": 0.99,
-              "f1_score": 0.33
+              "f1_score": 0.33,
+              "mcc": 0.34
             },
             {
               "class": "reentrancy",
@@ -2064,7 +2527,8 @@
               "precision": 0.52,
               "recall": 1.0,
               "specificity": 0.73,
-              "f1_score": 0.68
+              "f1_score": 0.68,
+              "mcc": 0.61
             },
             {
               "class": "time_manipulation",
@@ -2075,7 +2539,8 @@
               "precision": 0.17,
               "recall": 0.8,
               "specificity": 0.86,
-              "f1_score": 0.29
+              "f1_score": 0.29,
+              "mcc": 0.33
             },
             {
               "class": "unchecked_low_level_calls",
@@ -2086,7 +2551,8 @@
               "precision": 0.85,
               "recall": 1.0,
               "specificity": 0.9,
-              "f1_score": 0.92
+              "f1_score": 0.92,
+              "mcc": 0.87
             },
             {
               "class": "denial_of_service",
@@ -2097,7 +2563,8 @@
               "precision": 0.26,
               "recall": 0.83,
               "specificity": 0.89,
-              "f1_score": 0.4
+              "f1_score": 0.4,
+              "mcc": 0.43
             },
             {
               "class": "bad_randomness",
@@ -2108,14 +2575,30 @@
               "precision": 0.44,
               "recall": 0.88,
               "specificity": 0.93,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.59
             }
           ],
           "macro_avg": {
             "precision": 0.41,
             "recall": 0.81,
             "specificity": 0.83,
-            "f1_score": 0.5
+            "f1_score": 0.5,
+            "mcc": 0.48
+          },
+          "micro_avg": {
+            "precision": 0.44,
+            "recall": 0.92,
+            "specificity": 0.84,
+            "f1_score": 0.6,
+            "mcc": 0.57
+          },
+          "weighted_avg": {
+            "precision": 0.55,
+            "recall": 0.92,
+            "specificity": 0.81,
+            "f1_score": 0.66,
+            "mcc": 0.62
           },
           "annotation_matching": {
             "matched": 139,
@@ -2142,7 +2625,8 @@
               "precision": 0.27,
               "recall": 0.78,
               "specificity": 0.69,
-              "f1_score": 0.41
+              "f1_score": 0.41,
+              "mcc": 0.33
             },
             {
               "class": "arithmetic",
@@ -2153,7 +2637,8 @@
               "precision": 0.28,
               "recall": 0.93,
               "specificity": 0.71,
-              "f1_score": 0.43
+              "f1_score": 0.43,
+              "mcc": 0.42
             },
             {
               "class": "front_running",
@@ -2164,7 +2649,8 @@
               "precision": 0.5,
               "recall": 0.75,
               "specificity": 0.98,
-              "f1_score": 0.6
+              "f1_score": 0.6,
+              "mcc": 0.6
             },
             {
               "class": "reentrancy",
@@ -2175,7 +2661,8 @@
               "precision": 0.54,
               "recall": 0.97,
               "specificity": 0.76,
-              "f1_score": 0.69
+              "f1_score": 0.69,
+              "mcc": 0.62
             },
             {
               "class": "time_manipulation",
@@ -2186,7 +2673,8 @@
               "precision": 0.19,
               "recall": 0.8,
               "specificity": 0.87,
-              "f1_score": 0.31
+              "f1_score": 0.31,
+              "mcc": 0.35
             },
             {
               "class": "unchecked_low_level_calls",
@@ -2197,7 +2685,8 @@
               "precision": 0.84,
               "recall": 1.0,
               "specificity": 0.89,
-              "f1_score": 0.91
+              "f1_score": 0.91,
+              "mcc": 0.86
             },
             {
               "class": "denial_of_service",
@@ -2208,7 +2697,8 @@
               "precision": 0.15,
               "recall": 0.5,
               "specificity": 0.87,
-              "f1_score": 0.23
+              "f1_score": 0.23,
+              "mcc": 0.22
             },
             {
               "class": "bad_randomness",
@@ -2219,14 +2709,30 @@
               "precision": 0.44,
               "recall": 0.88,
               "specificity": 0.93,
-              "f1_score": 0.58
+              "f1_score": 0.58,
+              "mcc": 0.59
             }
           ],
           "macro_avg": {
             "precision": 0.4,
             "recall": 0.83,
             "specificity": 0.84,
-            "f1_score": 0.52
+            "f1_score": 0.52,
+            "mcc": 0.5
+          },
+          "micro_avg": {
+            "precision": 0.45,
+            "recall": 0.91,
+            "specificity": 0.84,
+            "f1_score": 0.6,
+            "mcc": 0.57
+          },
+          "weighted_avg": {
+            "precision": 0.55,
+            "recall": 0.91,
+            "specificity": 0.82,
+            "f1_score": 0.67,
+            "mcc": 0.62
           },
           "annotation_matching": {
             "matched": 139,
@@ -2253,7 +2759,8 @@
               "precision": 0.26,
               "recall": 0.67,
               "specificity": 0.72,
-              "f1_score": 0.38
+              "f1_score": 0.38,
+              "mcc": 0.28
             },
             {
               "class": "arithmetic",
@@ -2264,7 +2771,8 @@
               "precision": 0.35,
               "recall": 0.87,
               "specificity": 0.81,
-              "f1_score": 0.5
+              "f1_score": 0.5,
+              "mcc": 0.47
             },
             {
               "class": "front_running",
@@ -2275,7 +2783,8 @@
               "precision": 0.5,
               "recall": 0.5,
               "specificity": 0.99,
-              "f1_score": 0.5
+              "f1_score": 0.5,
+              "mcc": 0.49
             },
             {
               "class": "reentrancy",
@@ -2286,7 +2795,8 @@
               "precision": 0.53,
               "recall": 0.97,
               "specificity": 0.75,
-              "f1_score": 0.68
+              "f1_score": 0.68,
+              "mcc": 0.61
             },
             {
               "class": "time_manipulation",
@@ -2297,7 +2807,8 @@
               "precision": 0.2,
               "recall": 0.8,
               "specificity": 0.88,
-              "f1_score": 0.32
+              "f1_score": 0.32,
+              "mcc": 0.36
             },
             {
               "class": "unchecked_low_level_calls",
@@ -2308,7 +2819,8 @@
               "precision": 0.84,
               "recall": 1.0,
               "specificity": 0.89,
-              "f1_score": 0.91
+              "f1_score": 0.91,
+              "mcc": 0.86
             },
             {
               "class": "denial_of_service",
@@ -2319,7 +2831,8 @@
               "precision": 0.36,
               "recall": 0.67,
               "specificity": 0.95,
-              "f1_score": 0.47
+              "f1_score": 0.47,
+              "mcc": 0.46
             },
             {
               "class": "bad_randomness",
@@ -2330,14 +2843,30 @@
               "precision": 0.5,
               "recall": 1.0,
               "specificity": 0.94,
-              "f1_score": 0.67
+              "f1_score": 0.67,
+              "mcc": 0.69
             }
           ],
           "macro_avg": {
             "precision": 0.44,
             "recall": 0.81,
             "specificity": 0.87,
-            "f1_score": 0.55
+            "f1_score": 0.55,
+            "mcc": 0.53
+          },
+          "micro_avg": {
+            "precision": 0.49,
+            "recall": 0.9,
+            "specificity": 0.87,
+            "f1_score": 0.64,
+            "mcc": 0.61
+          },
+          "weighted_avg": {
+            "precision": 0.57,
+            "recall": 0.9,
+            "specificity": 0.83,
+            "f1_score": 0.68,
+            "mcc": 0.63
           },
           "annotation_matching": {
             "matched": 139,
@@ -2360,56 +2889,79 @@
         "precision": 0.4167,
         "recall": 0.8167,
         "specificity": 0.8467,
-        "f1_score": 0.5233
+        "f1_score": 0.5233,
+        "mcc": 0.5033
+      },
+      "micro_avg": {
+        "precision": 0.46,
+        "recall": 0.91,
+        "specificity": 0.85,
+        "f1_score": 0.6133,
+        "mcc": 0.5833
+      },
+      "weighted_avg": {
+        "precision": 0.5567,
+        "recall": 0.91,
+        "specificity": 0.82,
+        "f1_score": 0.67,
+        "mcc": 0.6233
       },
       "per_class_avg": {
         "access_control": {
           "precision": 0.2533,
           "recall": 0.7233,
           "specificity": 0.6833,
-          "f1_score": 0.38
+          "f1_score": 0.38,
+          "mcc": 0.2867
         },
         "arithmetic": {
           "precision": 0.3067,
           "recall": 0.9333,
           "specificity": 0.7433,
-          "f1_score": 0.46
+          "f1_score": 0.46,
+          "mcc": 0.45
         },
         "front_running": {
           "precision": 0.5,
           "recall": 0.5,
           "specificity": 0.9867,
-          "f1_score": 0.4767
+          "f1_score": 0.4767,
+          "mcc": 0.4767
         },
         "reentrancy": {
           "precision": 0.53,
           "recall": 0.98,
           "specificity": 0.7467,
-          "f1_score": 0.6833
+          "f1_score": 0.6833,
+          "mcc": 0.6133
         },
         "time_manipulation": {
           "precision": 0.1867,
           "recall": 0.8,
           "specificity": 0.87,
-          "f1_score": 0.3067
+          "f1_score": 0.3067,
+          "mcc": 0.3467
         },
         "unchecked_low_level_calls": {
           "precision": 0.8433,
           "recall": 1.0,
           "specificity": 0.8933,
-          "f1_score": 0.9133
+          "f1_score": 0.9133,
+          "mcc": 0.8633
         },
         "denial_of_service": {
           "precision": 0.2567,
           "recall": 0.6667,
           "specificity": 0.9033,
-          "f1_score": 0.3667
+          "f1_score": 0.3667,
+          "mcc": 0.37
         },
         "bad_randomness": {
           "precision": 0.46,
           "recall": 0.92,
           "specificity": 0.9333,
-          "f1_score": 0.61
+          "f1_score": 0.61,
+          "mcc": 0.6233
         }
       },
       "prediction_status_counts": {
@@ -2433,7 +2985,8 @@
               "precision": 0.19,
               "recall": 0.67,
               "specificity": 0.59,
-              "f1_score": 0.3
+              "f1_score": 0.3,
+              "mcc": 0.17
             },
             {
               "class": "arithmetic",
@@ -2444,7 +2997,8 @@
               "precision": 0.29,
               "recall": 0.87,
               "specificity": 0.74,
-              "f1_score": 0.43
+              "f1_score": 0.43,
+              "mcc": 0.4
             },
             {
               "class": "front_running",
@@ -2455,7 +3009,8 @@
               "precision": 0.33,
               "recall": 0.25,
               "specificity": 0.99,
-              "f1_score": 0.29
+              "f1_score": 0.29,
+              "mcc": 0.27
             },
             {
               "class": "reentrancy",
@@ -2466,7 +3021,8 @@
               "precision": 0.53,
               "recall": 1.0,
               "specificity": 0.75,
-              "f1_score": 0.7
+              "f1_score": 0.7,
+              "mcc": 0.63
             },
             {
               "class": "time_manipulation",
@@ -2477,7 +3033,8 @@
               "precision": 0.23,
               "recall": 1.0,
               "specificity": 0.87,
-              "f1_score": 0.37
+              "f1_score": 0.37,
+              "mcc": 0.45
             },
             {
               "class": "unchecked_low_level_calls",
@@ -2488,7 +3045,8 @@
               "precision": 0.85,
               "recall": 1.0,
               "specificity": 0.9,
-              "f1_score": 0.92
+              "f1_score": 0.92,
+              "mcc": 0.87
             },
             {
               "class": "denial_of_service",
@@ -2499,7 +3057,8 @@
               "precision": 0.38,
               "recall": 1.0,
               "specificity": 0.92,
-              "f1_score": 0.55
+              "f1_score": 0.55,
+              "mcc": 0.59
             },
             {
               "class": "bad_randomness",
@@ -2510,14 +3069,30 @@
               "precision": 0.47,
               "recall": 0.88,
               "specificity": 0.94,
-              "f1_score": 0.61
+              "f1_score": 0.61,
+              "mcc": 0.61
             }
           ],
           "macro_avg": {
             "precision": 0.41,
             "recall": 0.83,
             "specificity": 0.84,
-            "f1_score": 0.52
+            "f1_score": 0.52,
+            "mcc": 0.5
+          },
+          "micro_avg": {
+            "precision": 0.45,
+            "recall": 0.91,
+            "specificity": 0.84,
+            "f1_score": 0.6,
+            "mcc": 0.57
+          },
+          "weighted_avg": {
+            "precision": 0.56,
+            "recall": 0.91,
+            "specificity": 0.81,
+            "f1_score": 0.67,
+            "mcc": 0.62
           },
           "annotation_matching": {
             "matched": 139,
@@ -2544,7 +3119,8 @@
               "precision": 0.23,
               "recall": 0.67,
               "specificity": 0.66,
-              "f1_score": 0.34
+              "f1_score": 0.34,
+              "mcc": 0.23
             },
             {
               "class": "arithmetic",
@@ -2555,7 +3131,8 @@
               "precision": 0.32,
               "recall": 1.0,
               "specificity": 0.74,
-              "f1_score": 0.48
+              "f1_score": 0.48,
+              "mcc": 0.49
             },
             {
               "class": "front_running",
@@ -2566,7 +3143,8 @@
               "precision": 0.3,
               "recall": 0.75,
               "specificity": 0.95,
-              "f1_score": 0.43
+              "f1_score": 0.43,
+              "mcc": 0.45
             },
             {
               "class": "reentrancy",
@@ -2577,7 +3155,8 @@
               "precision": 0.52,
               "recall": 0.97,
               "specificity": 0.74,
-              "f1_score": 0.67
+              "f1_score": 0.67,
+              "mcc": 0.6
             },
             {
               "class": "time_manipulation",
@@ -2588,7 +3167,8 @@
               "precision": 0.23,
               "recall": 1.0,
               "specificity": 0.87,
-              "f1_score": 0.37
+              "f1_score": 0.37,
+              "mcc": 0.45
             },
             {
               "class": "unchecked_low_level_calls",
@@ -2599,7 +3179,8 @@
               "precision": 0.83,
               "recall": 1.0,
               "specificity": 0.87,
-              "f1_score": 0.9
+              "f1_score": 0.9,
+              "mcc": 0.85
             },
             {
               "class": "denial_of_service",
@@ -2610,7 +3191,8 @@
               "precision": 0.38,
               "recall": 1.0,
               "specificity": 0.92,
-              "f1_score": 0.55
+              "f1_score": 0.55,
+              "mcc": 0.59
             },
             {
               "class": "bad_randomness",
@@ -2621,14 +3203,30 @@
               "precision": 0.47,
               "recall": 0.88,
               "specificity": 0.94,
-              "f1_score": 0.61
+              "f1_score": 0.61,
+              "mcc": 0.61
             }
           ],
           "macro_avg": {
             "precision": 0.41,
             "recall": 0.91,
             "specificity": 0.84,
-            "f1_score": 0.54
+            "f1_score": 0.54,
+            "mcc": 0.53
+          },
+          "micro_avg": {
+            "precision": 0.46,
+            "recall": 0.94,
+            "specificity": 0.84,
+            "f1_score": 0.61,
+            "mcc": 0.59
+          },
+          "weighted_avg": {
+            "precision": 0.55,
+            "recall": 0.94,
+            "specificity": 0.81,
+            "f1_score": 0.67,
+            "mcc": 0.62
           },
           "annotation_matching": {
             "matched": 139,
@@ -2655,7 +3253,8 @@
               "precision": 0.24,
               "recall": 0.78,
               "specificity": 0.64,
-              "f1_score": 0.37
+              "f1_score": 0.37,
+              "mcc": 0.28
             },
             {
               "class": "arithmetic",
@@ -2666,7 +3265,8 @@
               "precision": 0.31,
               "recall": 0.93,
               "specificity": 0.75,
-              "f1_score": 0.47
+              "f1_score": 0.47,
+              "mcc": 0.45
             },
             {
               "class": "front_running",
@@ -2677,7 +3277,8 @@
               "precision": 0.29,
               "recall": 0.5,
               "specificity": 0.96,
-              "f1_score": 0.36
+              "f1_score": 0.36,
+              "mcc": 0.35
             },
             {
               "class": "reentrancy",
@@ -2688,7 +3289,8 @@
               "precision": 0.54,
               "recall": 0.97,
               "specificity": 0.76,
-              "f1_score": 0.69
+              "f1_score": 0.69,
+              "mcc": 0.62
             },
             {
               "class": "time_manipulation",
@@ -2699,7 +3301,8 @@
               "precision": 0.19,
               "recall": 1.0,
               "specificity": 0.84,
-              "f1_score": 0.31
+              "f1_score": 0.31,
+              "mcc": 0.39
             },
             {
               "class": "unchecked_low_level_calls",
@@ -2710,7 +3313,8 @@
               "precision": 0.85,
               "recall": 1.0,
               "specificity": 0.9,
-              "f1_score": 0.92
+              "f1_score": 0.92,
+              "mcc": 0.87
             },
             {
               "class": "denial_of_service",
@@ -2721,7 +3325,8 @@
               "precision": 0.33,
               "recall": 0.83,
               "specificity": 0.92,
-              "f1_score": 0.48
+              "f1_score": 0.48,
+              "mcc": 0.5
             },
             {
               "class": "bad_randomness",
@@ -2732,14 +3337,30 @@
               "precision": 0.47,
               "recall": 0.88,
               "specificity": 0.94,
-              "f1_score": 0.61
+              "f1_score": 0.61,
+              "mcc": 0.61
             }
           ],
           "macro_avg": {
             "precision": 0.4,
             "recall": 0.86,
             "specificity": 0.84,
-            "f1_score": 0.53
+            "f1_score": 0.53,
+            "mcc": 0.51
+          },
+          "micro_avg": {
+            "precision": 0.45,
+            "recall": 0.93,
+            "specificity": 0.84,
+            "f1_score": 0.61,
+            "mcc": 0.58
+          },
+          "weighted_avg": {
+            "precision": 0.56,
+            "recall": 0.93,
+            "specificity": 0.82,
+            "f1_score": 0.67,
+            "mcc": 0.63
           },
           "annotation_matching": {
             "matched": 139,
@@ -2762,56 +3383,79 @@
         "precision": 0.4067,
         "recall": 0.8667,
         "specificity": 0.84,
-        "f1_score": 0.53
+        "f1_score": 0.53,
+        "mcc": 0.5133
+      },
+      "micro_avg": {
+        "precision": 0.4533,
+        "recall": 0.9267,
+        "specificity": 0.84,
+        "f1_score": 0.6067,
+        "mcc": 0.58
+      },
+      "weighted_avg": {
+        "precision": 0.5567,
+        "recall": 0.9267,
+        "specificity": 0.8133,
+        "f1_score": 0.67,
+        "mcc": 0.6233
       },
       "per_class_avg": {
         "access_control": {
           "precision": 0.22,
           "recall": 0.7067,
           "specificity": 0.63,
-          "f1_score": 0.3367
+          "f1_score": 0.3367,
+          "mcc": 0.2267
         },
         "arithmetic": {
           "precision": 0.3067,
           "recall": 0.9333,
           "specificity": 0.7433,
-          "f1_score": 0.46
+          "f1_score": 0.46,
+          "mcc": 0.4467
         },
         "front_running": {
           "precision": 0.3067,
           "recall": 0.5,
           "specificity": 0.9667,
-          "f1_score": 0.36
+          "f1_score": 0.36,
+          "mcc": 0.3567
         },
         "reentrancy": {
           "precision": 0.53,
           "recall": 0.98,
           "specificity": 0.75,
-          "f1_score": 0.6867
+          "f1_score": 0.6867,
+          "mcc": 0.6167
         },
         "time_manipulation": {
           "precision": 0.2167,
           "recall": 1.0,
           "specificity": 0.86,
-          "f1_score": 0.35
+          "f1_score": 0.35,
+          "mcc": 0.43
         },
         "unchecked_low_level_calls": {
           "precision": 0.8433,
           "recall": 1.0,
           "specificity": 0.89,
-          "f1_score": 0.9133
+          "f1_score": 0.9133,
+          "mcc": 0.8633
         },
         "denial_of_service": {
           "precision": 0.3633,
           "recall": 0.9433,
           "specificity": 0.92,
-          "f1_score": 0.5267
+          "f1_score": 0.5267,
+          "mcc": 0.56
         },
         "bad_randomness": {
           "precision": 0.47,
           "recall": 0.88,
           "specificity": 0.94,
-          "f1_score": 0.61
+          "f1_score": 0.61,
+          "mcc": 0.61
         }
       },
       "prediction_status_counts": {
@@ -2835,7 +3479,8 @@
               "precision": 0.23,
               "recall": 0.67,
               "specificity": 0.67,
-              "f1_score": 0.34
+              "f1_score": 0.34,
+              "mcc": 0.23
             },
             {
               "class": "arithmetic",
@@ -2846,7 +3491,8 @@
               "precision": 0.32,
               "recall": 0.87,
               "specificity": 0.77,
-              "f1_score": 0.46
+              "f1_score": 0.46,
+              "mcc": 0.44
             },
             {
               "class": "front_running",
@@ -2857,7 +3503,8 @@
               "precision": 0.75,
               "recall": 0.75,
               "specificity": 0.99,
-              "f1_score": 0.75
+              "f1_score": 0.75,
+              "mcc": 0.74
             },
             {
               "class": "reentrancy",
@@ -2868,7 +3515,8 @@
               "precision": 0.5,
               "recall": 0.97,
               "specificity": 0.72,
-              "f1_score": 0.66
+              "f1_score": 0.66,
+              "mcc": 0.58
             },
             {
               "class": "time_manipulation",
@@ -2879,7 +3527,8 @@
               "precision": 0.22,
               "recall": 1.0,
               "specificity": 0.87,
-              "f1_score": 0.36
+              "f1_score": 0.36,
+              "mcc": 0.43
             },
             {
               "class": "unchecked_low_level_calls",
@@ -2890,7 +3539,8 @@
               "precision": 0.84,
               "recall": 1.0,
               "specificity": 0.89,
-              "f1_score": 0.91
+              "f1_score": 0.91,
+              "mcc": 0.86
             },
             {
               "class": "denial_of_service",
@@ -2901,7 +3551,8 @@
               "precision": 0.28,
               "recall": 0.83,
               "specificity": 0.9,
-              "f1_score": 0.42
+              "f1_score": 0.42,
+              "mcc": 0.45
             },
             {
               "class": "bad_randomness",
@@ -2912,14 +3563,30 @@
               "precision": 0.5,
               "recall": 1.0,
               "specificity": 0.94,
-              "f1_score": 0.67
+              "f1_score": 0.67,
+              "mcc": 0.69
             }
           ],
           "macro_avg": {
             "precision": 0.46,
             "recall": 0.89,
             "specificity": 0.84,
-            "f1_score": 0.57
+            "f1_score": 0.57,
+            "mcc": 0.55
+          },
+          "micro_avg": {
+            "precision": 0.46,
+            "recall": 0.92,
+            "specificity": 0.85,
+            "f1_score": 0.62,
+            "mcc": 0.59
+          },
+          "weighted_avg": {
+            "precision": 0.56,
+            "recall": 0.92,
+            "specificity": 0.82,
+            "f1_score": 0.67,
+            "mcc": 0.62
           },
           "annotation_matching": {
             "matched": 139,
@@ -2946,7 +3613,8 @@
               "precision": 0.26,
               "recall": 0.78,
               "specificity": 0.68,
-              "f1_score": 0.39
+              "f1_score": 0.39,
+              "mcc": 0.31
             },
             {
               "class": "arithmetic",
@@ -2957,7 +3625,8 @@
               "precision": 0.27,
               "recall": 0.87,
               "specificity": 0.72,
-              "f1_score": 0.41
+              "f1_score": 0.41,
+              "mcc": 0.38
             },
             {
               "class": "front_running",
@@ -2968,7 +3637,8 @@
               "precision": 0.5,
               "recall": 0.75,
               "specificity": 0.98,
-              "f1_score": 0.6
+              "f1_score": 0.6,
+              "mcc": 0.6
             },
             {
               "class": "reentrancy",
@@ -2979,7 +3649,8 @@
               "precision": 0.62,
               "recall": 0.94,
               "specificity": 0.83,
-              "f1_score": 0.74
+              "f1_score": 0.74,
+              "mcc": 0.68
             },
             {
               "class": "time_manipulation",
@@ -2990,7 +3661,8 @@
               "precision": 0.25,
               "recall": 1.0,
               "specificity": 0.89,
-              "f1_score": 0.4
+              "f1_score": 0.4,
+              "mcc": 0.47
             },
             {
               "class": "unchecked_low_level_calls",
@@ -3001,7 +3673,8 @@
               "precision": 0.85,
               "recall": 1.0,
               "specificity": 0.9,
-              "f1_score": 0.92
+              "f1_score": 0.92,
+              "mcc": 0.87
             },
             {
               "class": "denial_of_service",
@@ -3012,7 +3685,8 @@
               "precision": 0.29,
               "recall": 0.83,
               "specificity": 0.91,
-              "f1_score": 0.43
+              "f1_score": 0.43,
+              "mcc": 0.46
             },
             {
               "class": "bad_randomness",
@@ -3023,14 +3697,30 @@
               "precision": 0.47,
               "recall": 1.0,
               "specificity": 0.93,
-              "f1_score": 0.64
+              "f1_score": 0.64,
+              "mcc": 0.66
             }
           ],
           "macro_avg": {
             "precision": 0.44,
             "recall": 0.9,
             "specificity": 0.85,
-            "f1_score": 0.57
+            "f1_score": 0.57,
+            "mcc": 0.55
+          },
+          "micro_avg": {
+            "precision": 0.48,
+            "recall": 0.93,
+            "specificity": 0.86,
+            "f1_score": 0.63,
+            "mcc": 0.61
+          },
+          "weighted_avg": {
+            "precision": 0.58,
+            "recall": 0.93,
+            "specificity": 0.84,
+            "f1_score": 0.69,
+            "mcc": 0.65
           },
           "annotation_matching": {
             "matched": 139,
@@ -3057,7 +3747,8 @@
               "precision": 0.26,
               "recall": 0.78,
               "specificity": 0.68,
-              "f1_score": 0.39
+              "f1_score": 0.39,
+              "mcc": 0.31
             },
             {
               "class": "arithmetic",
@@ -3068,7 +3759,8 @@
               "precision": 0.35,
               "recall": 0.87,
               "specificity": 0.81,
-              "f1_score": 0.5
+              "f1_score": 0.5,
+              "mcc": 0.47
             },
             {
               "class": "front_running",
@@ -3079,7 +3771,8 @@
               "precision": 0.5,
               "recall": 0.75,
               "specificity": 0.98,
-              "f1_score": 0.6
+              "f1_score": 0.6,
+              "mcc": 0.6
             },
             {
               "class": "reentrancy",
@@ -3090,7 +3783,8 @@
               "precision": 0.52,
               "recall": 1.0,
               "specificity": 0.73,
-              "f1_score": 0.68
+              "f1_score": 0.68,
+              "mcc": 0.61
             },
             {
               "class": "time_manipulation",
@@ -3101,7 +3795,8 @@
               "precision": 0.21,
               "recall": 1.0,
               "specificity": 0.86,
-              "f1_score": 0.34
+              "f1_score": 0.34,
+              "mcc": 0.42
             },
             {
               "class": "unchecked_low_level_calls",
@@ -3112,7 +3807,8 @@
               "precision": 0.85,
               "recall": 1.0,
               "specificity": 0.9,
-              "f1_score": 0.92
+              "f1_score": 0.92,
+              "mcc": 0.87
             },
             {
               "class": "denial_of_service",
@@ -3123,7 +3819,8 @@
               "precision": 0.23,
               "recall": 0.83,
               "specificity": 0.87,
-              "f1_score": 0.36
+              "f1_score": 0.36,
+              "mcc": 0.39
             },
             {
               "class": "bad_randomness",
@@ -3134,14 +3831,30 @@
               "precision": 0.47,
               "recall": 1.0,
               "specificity": 0.93,
-              "f1_score": 0.64
+              "f1_score": 0.64,
+              "mcc": 0.66
             }
           ],
           "macro_avg": {
             "precision": 0.42,
             "recall": 0.9,
             "specificity": 0.84,
-            "f1_score": 0.55
+            "f1_score": 0.55,
+            "mcc": 0.54
+          },
+          "micro_avg": {
+            "precision": 0.47,
+            "recall": 0.94,
+            "specificity": 0.85,
+            "f1_score": 0.63,
+            "mcc": 0.6
+          },
+          "weighted_avg": {
+            "precision": 0.57,
+            "recall": 0.94,
+            "specificity": 0.82,
+            "f1_score": 0.68,
+            "mcc": 0.64
           },
           "annotation_matching": {
             "matched": 139,
@@ -3164,56 +3877,79 @@
         "precision": 0.44,
         "recall": 0.8967,
         "specificity": 0.8433,
-        "f1_score": 0.5633
+        "f1_score": 0.5633,
+        "mcc": 0.5467
+      },
+      "micro_avg": {
+        "precision": 0.47,
+        "recall": 0.93,
+        "specificity": 0.8533,
+        "f1_score": 0.6267,
+        "mcc": 0.6
+      },
+      "weighted_avg": {
+        "precision": 0.57,
+        "recall": 0.93,
+        "specificity": 0.8267,
+        "f1_score": 0.68,
+        "mcc": 0.6367
       },
       "per_class_avg": {
         "access_control": {
           "precision": 0.25,
           "recall": 0.7433,
           "specificity": 0.6767,
-          "f1_score": 0.3733
+          "f1_score": 0.3733,
+          "mcc": 0.2833
         },
         "arithmetic": {
           "precision": 0.3133,
           "recall": 0.87,
           "specificity": 0.7667,
-          "f1_score": 0.4567
+          "f1_score": 0.4567,
+          "mcc": 0.43
         },
         "front_running": {
           "precision": 0.5833,
           "recall": 0.75,
           "specificity": 0.9833,
-          "f1_score": 0.65
+          "f1_score": 0.65,
+          "mcc": 0.6467
         },
         "reentrancy": {
           "precision": 0.5467,
           "recall": 0.97,
           "specificity": 0.76,
-          "f1_score": 0.6933
+          "f1_score": 0.6933,
+          "mcc": 0.6233
         },
         "time_manipulation": {
           "precision": 0.2267,
           "recall": 1.0,
           "specificity": 0.8733,
-          "f1_score": 0.3667
+          "f1_score": 0.3667,
+          "mcc": 0.44
         },
         "unchecked_low_level_calls": {
           "precision": 0.8467,
           "recall": 1.0,
           "specificity": 0.8967,
-          "f1_score": 0.9167
+          "f1_score": 0.9167,
+          "mcc": 0.8667
         },
         "denial_of_service": {
           "precision": 0.2667,
           "recall": 0.83,
           "specificity": 0.8933,
-          "f1_score": 0.4033
+          "f1_score": 0.4033,
+          "mcc": 0.4333
         },
         "bad_randomness": {
           "precision": 0.48,
           "recall": 1.0,
           "specificity": 0.9333,
-          "f1_score": 0.65
+          "f1_score": 0.65,
+          "mcc": 0.67
         }
       },
       "prediction_status_counts": {

@@ -3,12 +3,13 @@ Evaluation script for LLM-based vulnerability detection results.
 
 This script compares normalized binary outputs from the LLM against ground-truth
 labels provided in `vulnerabilities.json`. It computes TP, FP, TN, FN per
-vulnerability type and calculates Precision, Recall, Specificity, and F1 score.
+vulnerability type and calculates precision, recall, specificity, F1, and MCC.
 """
 
 import argparse
 import json
 from collections import Counter, defaultdict
+from math import sqrt
 from pathlib import Path, PurePosixPath
 from typing import Dict, Any
 
@@ -16,6 +17,8 @@ from prompts import FACTORIAL_DETECTION_PROMPTS
 from vulnerabilities import FACTORIAL_CATEGORIES, LEGACY_LABELS as VUL_MAP
 
 DEFAULT_ANNOTATIONS = Path(__file__).resolve().parents[1] / "smartbugs-curated" / "vulnerabilities.json"
+METRIC_KEYS = ("precision", "recall", "specificity", "f1_score", "mcc")
+AVERAGE_KEYS = ("macro_avg", "micro_avg", "weighted_avg")
 
 # Initialize results storage for confusion matrix values
 RES_MAP: Dict[str, Dict[str, int]] = {
@@ -59,58 +62,44 @@ def evaluate_file(findings: str | dict[str, int], vulnerabilities: Any) -> None:
             RES_MAP[vul_key]["TN"] += 1
 
 
-def compute_metrics(categories=VUL_MAP) -> Dict[str, Dict[str, float]]:
-    """Compute Precision, Recall, Specificity, and F1 score for each vulnerability."""
-    metrics = {
-        key: {"Precision": 0.0, "Recall": 0.0, "Specificity": 0.0, "F1": 0.0}
-        for key in categories
+def metrics_from_counts(tp, fp, tn, fn):
+    precision = tp / (tp + fp) if (tp + fp) else 0.0
+    recall = tp / (tp + fn) if (tp + fn) else 0.0
+    mcc_denominator = sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
+    return {
+        "precision": precision,
+        "recall": recall,
+        "specificity": tn / (tn + fp) if (tn + fp) else 0.0,
+        "f1_score": 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0,
+        "mcc": (tp * tn - fp * fn) / mcc_denominator if mcc_denominator else 0.0,
     }
-    results = []
+
+
+def compute_metrics(categories=VUL_MAP):
+    """Compute per-class, macro, micro and support-weighted metrics."""
+    raw_results = []
     for vul_key, values in RES_MAP.items():
         if vul_key not in categories:
             continue
         tp, fp, tn, fn = values["TP"], values["FP"], values["TN"], values["FN"]
-
-        precision = tp / (tp + fp) if (tp + fp) else 0.0
-        recall = tp / (tp + fn) if (tp + fn) else 0.0
-        specificity = tn / (tn + fp) if (tn + fp) else 0.0
-        f1 = (
-            2 * precision * recall / (precision + recall)
-            if (precision + recall)
-            else 0.0
-        )
-        results.append({
-            'class': vul_key,
-            'tp': int(tp),
-            'fp': int(fp),
-            'tn': int(tn),
-            'fn': int(fn),
-            'precision': round(float(precision), 2),
-            'recall': round(float(recall), 2),
-            'specificity': round(float(specificity), 2),
-            'f1_score': round(float(f1), 2)
+        raw_results.append({
+            "class": vul_key,
+            "tp": tp, "fp": fp, "tn": tn, "fn": fn,
+            **metrics_from_counts(tp, fp, tn, fn),
         })
 
-        metrics[vul_key] = {
-            "Precision": precision,
-            "Recall": recall,
-            "Specificity": specificity,
-            "F1": f1,
-        }
-        # Macro average
-    macro_precision = sum(c['precision'] for c in results) / len(results)
-    macro_recall = sum(c['recall'] for c in results) / len(results)
-    macro_f1 = sum(c['f1_score'] for c in results) / len(results)
-    macro_specificity = sum(c['specificity'] for c in results) / len(results)
+    results = [{**row, **{key: round(row[key], 2) for key in METRIC_KEYS}} for row in raw_results]
+    totals = {key: sum(row[key] for row in raw_results) for key in ("tp", "fp", "tn", "fn")}
+    support = totals["tp"] + totals["fn"]
+    weighted_sums = {
+        key: sum((row["tp"] + row["fn"]) * row[key] for row in raw_results) for key in METRIC_KEYS
+    }
 
     return {
-        'per_class': results,
-        'macro_avg': {
-            'precision': round(float(macro_precision), 2),
-            'recall': round(float(macro_recall), 2),
-            'specificity': round(float(macro_specificity), 2),
-            'f1_score': round(float(macro_f1), 2)
-        }
+        "per_class": results,
+        "macro_avg": {key: round(sum(row[key] for row in results) / len(results), 2) for key in METRIC_KEYS},
+        "micro_avg": {key: round(value, 2) for key, value in metrics_from_counts(**totals).items()},
+        "weighted_avg": {key: round(value / support, 2) if support else 0.0 for key, value in weighted_sums.items()},
     }
 
 

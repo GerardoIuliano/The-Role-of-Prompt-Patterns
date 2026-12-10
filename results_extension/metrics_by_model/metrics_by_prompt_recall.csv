@@ -1,0 +1,10 @@
+prompt,gemma4-12b-it,gemma4-12b-it,gemma4-12b-it,deepseek-coder-v2-lite-instruct,deepseek-coder-v2-lite-instruct,deepseek-coder-v2-lite-instruct,rwkv7-g1m-13-3b,rwkv7-g1m-13-3b,rwkv7-g1m-13-3b,rwkv7-g1m-13-3b-lmstudio,rwkv7-g1m-13-3b-lmstudio,rwkv7-g1m-13-3b-lmstudio,qwen36-35b-a3b,qwen36-35b-a3b,qwen36-35b-a3b,dory1-0-4b-bf16,dory1-0-4b-bf16,dory1-0-4b-bf16,nemotron-3-nano-30b-a3b-fp8,nemotron-3-nano-30b-a3b-fp8,nemotron-3-nano-30b-a3b-fp8,falcon-h1r-7b,falcon-h1r-7b,falcon-h1r-7b
+,recall_macro,recall_micro,recall-weighted,recall_macro,recall_micro,recall-weighted,recall_macro,recall_micro,recall-weighted,recall_macro,recall_micro,recall-weighted,recall_macro,recall_micro,recall-weighted,recall_macro,recall_micro,recall-weighted,recall_macro,recall_micro,recall-weighted,recall_macro,recall_micro,recall-weighted
+TASK_ONLY,0.7867,0.8633,0.8633,0.5767,0.54,0.54,,,,0.64,0.7567,0.7567,0.8167,0.91,0.91,0.61,0.7,0.7,0.7433,0.8667,0.8667,,,
+TASK_PERSONA,0.8033,0.8833,0.8833,0.58,0.5,0.5,,,,0.6367,0.7333,0.7333,0.8167,0.9033,0.9033,0.6367,0.72,0.72,0.7733,0.8767,0.8767,,,
+TASK_COT,0.7933,0.8767,0.8767,0.57,0.5367,0.5367,,,,0.64,0.76,0.76,0.85,0.92,0.92,0.6267,0.73,0.73,0.7533,0.8833,0.8833,,,
+TASK_FEW_SHOT,0.7833,0.8467,0.8467,0.41,0.4933,0.4933,,,,0.57,0.67,0.67,0.8067,0.9033,0.9033,0.75,0.8233,0.8233,0.7433,0.87,0.87,,,
+TASK_PERSONA_COT,0.7967,0.88,0.88,0.54,0.44,0.44,,,,0.5933,0.7033,0.7033,0.82,0.9133,0.9133,0.6667,0.7333,0.7333,0.73,0.8633,0.8633,,,
+TASK_PERSONA_FEW_SHOT,0.82,0.8667,0.8667,0.4267,0.5833,0.5833,,,,0.5867,0.6633,0.6633,0.8167,0.91,0.91,0.7567,0.81,0.81,0.71,0.86,0.86,,,
+TASK_COT_FEW_SHOT,0.8067,0.8667,0.8667,0.41,0.5367,0.5367,,,,0.5833,0.6767,0.6767,0.8667,0.9267,0.9267,0.7233,0.7967,0.7967,0.79,0.8867,0.8867,,,
+TASK_PERSONA_COT_FEW_SHOT,0.81,0.86,0.86,0.5267,0.6933,0.6933,,,,0.5433,0.6167,0.6167,0.8967,0.93,0.93,0.7467,0.81,0.81,0.7633,0.8733,0.8733,,,

@@ -1,0 +1,2420 @@
+{
+  "metric": "Mean per-contract multilabel F1 from per-class prediction rates across three replicas",
+  "comparison": "Two-sided paired Monte Carlo permutation test, swapping scores within each contract",
+  "multiple_comparison_correction": "Holm across the 28 prompt pairs within each model",
+  "confidence_intervals": "Unadjusted paired percentile bootstrap intervals for the mean F1 difference",
+  "alpha": 0.05,
+  "default_permutations": 200000,
+  "bootstrap_resamples": 20000,
+  "random_seed": 20261207,
+  "refinement_seed": 20261208,
+  "class_labels": [
+    "access_control",
+    "arithmetic",
+    "bad_randomness",
+    "denial_of_service",
+    "front_running",
+    "reentrancy",
+    "time_manipulation",
+    "unchecked_low_level_calls"
+  ],
+  "models": {
+    "gemma4-12b-it": {
+      "contracts": 139,
+      "excluded_contract_ids": [],
+      "mean_f1_by_prompt": {
+        "TASK_PERSONA_COT_FEW_SHOT": 0.6545159829120896,
+        "TASK_PERSONA_FEW_SHOT": 0.6507714862493578,
+        "TASK_COT_FEW_SHOT": 0.6446866036582498,
+        "TASK_FEW_SHOT": 0.6411300530005566,
+        "TASK_PERSONA_COT": 0.5981878987736841,
+        "TASK_PERSONA": 0.5970125374695836,
+        "TASK_COT": 0.5803760710931569,
+        "TASK_ONLY": 0.5792301728310817
+      },
+      "significant_pairs": 5,
+      "maximal_nonsignificant_groups": [
+        [
+          "TASK_COT_FEW_SHOT",
+          "TASK_FEW_SHOT",
+          "TASK_PERSONA_COT",
+          "TASK_PERSONA",
+          "TASK_COT"
+        ],
+        [
+          "TASK_FEW_SHOT",
+          "TASK_PERSONA_COT",
+          "TASK_PERSONA",
+          "TASK_COT",
+          "TASK_ONLY"
+        ],
+        [
+          "TASK_PERSONA_COT_FEW_SHOT",
+          "TASK_PERSONA_FEW_SHOT",
+          "TASK_COT_FEW_SHOT",
+          "TASK_FEW_SHOT",
+          "TASK_PERSONA_COT",
+          "TASK_PERSONA"
+        ]
+      ],
+      "pairwise_comparisons": [
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0037444966627317297,
+          "ci_95_percent": [
+            -0.011804644907524836,
+            0.01910352687345021
+          ],
+          "p_value": 0.6416317918410408,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.009829379253839681,
+          "ci_95_percent": [
+            -0.006511379308141904,
+            0.025477144522849115
+          ],
+          "p_value": 0.2389038054809726,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.013385929911532955,
+          "ci_95_percent": [
+            -0.012305135265355328,
+            0.03751807125140808
+          ],
+          "p_value": 0.3028434857825711,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.05632808413840553,
+          "ci_95_percent": [
+            0.013931528920058209,
+            0.09925239287295767
+          ],
+          "p_value": 0.010594947025264874,
+          "p_value_holm": 0.2013039934800326,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.057503445442505956,
+          "ci_95_percent": [
+            0.014649376285537937,
+            0.10012122601971306
+          ],
+          "p_value": 0.00922995385023075,
+          "p_value_holm": 0.18459907700461498,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.07413991181893269,
+          "ci_95_percent": [
+            0.02997604323267785,
+            0.11860821208400109
+          ],
+          "p_value": 0.0010949945250273748,
+          "p_value_holm": 0.028469857650711746,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.07528581008100799,
+          "ci_95_percent": [
+            0.03370587073578086,
+            0.11713125905346423
+          ],
+          "p_value": 0.00038999805000974994,
+          "p_value_holm": 0.010919945400272999,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.006084882591107949,
+          "ci_95_percent": [
+            -0.010900287919409465,
+            0.023024101745564195
+          ],
+          "p_value": 0.4912125439372803,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.00964143324880123,
+          "ci_95_percent": [
+            -0.014584714950580148,
+            0.03295685796200861
+          ],
+          "p_value": 0.44380278098609505,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.052583587475673814,
+          "ci_95_percent": [
+            0.009600115523729575,
+            0.09617047241914994
+          ],
+          "p_value": 0.019299903500482496,
+          "p_value_holm": 0.32809835950820243,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.05375894877977424,
+          "ci_95_percent": [
+            0.010395279898225522,
+            0.09730456467059134
+          ],
+          "p_value": 0.01679991600042,
+          "p_value_holm": 0.30239848800756,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.07039541515620096,
+          "ci_95_percent": [
+            0.025895163012119592,
+            0.11478886058672846
+          ],
+          "p_value": 0.002044989775051125,
+          "p_value_holm": 0.049079754601227,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.07154131341827626,
+          "ci_95_percent": [
+            0.03091925105387865,
+            0.11270782842214397
+          ],
+          "p_value": 0.000644996775016125,
+          "p_value_holm": 0.017414912925435375,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.003556550657693284,
+          "ci_95_percent": [
+            -0.018806697780988934,
+            0.024785144265148492
+          ],
+          "p_value": 0.7568862155689221,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.04649870488456584,
+          "ci_95_percent": [
+            0.004951208269720641,
+            0.0895110022914079
+          ],
+          "p_value": 0.03180984095079525,
+          "p_value_holm": 0.4771476142619287,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.0476740661886663,
+          "ci_95_percent": [
+            0.0062398229151297245,
+            0.08949866125199381
+          ],
+          "p_value": 0.025849870750646247,
+          "p_value_holm": 0.41359793201033995,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.06431053256509299,
+          "ci_95_percent": [
+            0.02157928769518909,
+            0.10766074828918668
+          ],
+          "p_value": 0.0034299828500857494,
+          "p_value_holm": 0.07545962270188648,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.06545643082716827,
+          "ci_95_percent": [
+            0.02576398306140827,
+            0.10624408858644997
+          ],
+          "p_value": 0.001204993975030125,
+          "p_value_holm": 0.030124849375753122,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.04294215422687257,
+          "ci_95_percent": [
+            0.0009155356130655081,
+            0.08733700691732393
+          ],
+          "p_value": 0.05573972130139349,
+          "p_value_holm": 0.7246163769181154,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.04411751553097302,
+          "ci_95_percent": [
+            0.003895512020776511,
+            0.08533670384019504
+          ],
+          "p_value": 0.03837980810095949,
+          "p_value_holm": 0.5373173134134329,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.060753981907399765,
+          "ci_95_percent": [
+            0.017914105456911755,
+            0.10535060676201784
+          ],
+          "p_value": 0.007264963675181624,
+          "p_value_holm": 0.15256423717881412,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.06189988016947503,
+          "ci_95_percent": [
+            0.022386882360140584,
+            0.10369793822652584
+          ],
+          "p_value": 0.0029749851250743748,
+          "p_value_holm": 0.06842465787671062,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.0011753613041004178,
+          "ci_95_percent": [
+            -0.014459559236562718,
+            0.015774158636613248
+          ],
+          "p_value": 0.8831255843720781,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.017811827680527147,
+          "ci_95_percent": [
+            -0.001787107097971413,
+            0.03713570801854816
+          ],
+          "p_value": 0.07609961950190249,
+          "p_value_holm": 0.9131954340228299,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.018957725942602432,
+          "ci_95_percent": [
+            -0.0028013675959947405,
+            0.040548034475677196
+          ],
+          "p_value": 0.09046454767726161,
+          "p_value_holm": 0.9951100244498777,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.016636466376426733,
+          "ci_95_percent": [
+            -0.002556472318580587,
+            0.036898183355129247
+          ],
+          "p_value": 0.09945950270248649,
+          "p_value_holm": 0.9951100244498777,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.017782364638502024,
+          "ci_95_percent": [
+            -0.0052993221447683835,
+            0.04176552197310819
+          ],
+          "p_value": 0.14882925585372073,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.0011458982620752888,
+          "ci_95_percent": [
+            -0.020030555475699364,
+            0.02425826338338587
+          ],
+          "p_value": 0.9259703701481493,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        }
+      ]
+    },
+    "deepseek-coder-v2-lite-instruct": {
+      "contracts": 139,
+      "excluded_contract_ids": [],
+      "mean_f1_by_prompt": {
+        "TASK_COT": 0.3790526171059391,
+        "TASK_ONLY": 0.365522125403632,
+        "TASK_PERSONA": 0.3427073008659752,
+        "TASK_PERSONA_COT": 0.3386340638902784,
+        "TASK_PERSONA_COT_FEW_SHOT": 0.31671737371067044,
+        "TASK_COT_FEW_SHOT": 0.27365703340576264,
+        "TASK_PERSONA_FEW_SHOT": 0.2690345775710732,
+        "TASK_FEW_SHOT": 0.26207444465934676
+      },
+      "significant_pairs": 3,
+      "maximal_nonsignificant_groups": [
+        [
+          "TASK_PERSONA",
+          "TASK_PERSONA_COT",
+          "TASK_PERSONA_COT_FEW_SHOT",
+          "TASK_COT_FEW_SHOT",
+          "TASK_FEW_SHOT"
+        ],
+        [
+          "TASK_PERSONA",
+          "TASK_PERSONA_COT",
+          "TASK_COT_FEW_SHOT",
+          "TASK_PERSONA_FEW_SHOT",
+          "TASK_FEW_SHOT"
+        ],
+        [
+          "TASK_COT",
+          "TASK_ONLY",
+          "TASK_PERSONA",
+          "TASK_PERSONA_COT",
+          "TASK_PERSONA_COT_FEW_SHOT",
+          "TASK_COT_FEW_SHOT"
+        ],
+        [
+          "TASK_COT",
+          "TASK_ONLY",
+          "TASK_PERSONA",
+          "TASK_PERSONA_COT",
+          "TASK_COT_FEW_SHOT",
+          "TASK_PERSONA_FEW_SHOT"
+        ]
+      ],
+      "pairwise_comparisons": [
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.013530491702307188,
+          "ci_95_percent": [
+            -0.01892250783612399,
+            0.04584189711755302
+          ],
+          "p_value": 0.42031289843550784,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.03634531623996397,
+          "ci_95_percent": [
+            -0.015704295317376375,
+            0.0881254717384191
+          ],
+          "p_value": 0.17569412152939234,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.0404185532156608,
+          "ci_95_percent": [
+            -0.006056915968128676,
+            0.08730561360855843
+          ],
+          "p_value": 0.08663456682716586,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.06233524339526869,
+          "ci_95_percent": [
+            -0.005172960295517376,
+            0.13182304339221146
+          ],
+          "p_value": 0.07855960720196399,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.10539558370017649,
+          "ci_95_percent": [
+            0.03968426840703507,
+            0.17112718943673463
+          ],
+          "p_value": 0.0020400997959900205,
+          "p_value_holm": 0.05100249489975051,
+          "permutations": 10000000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.11001803953486598,
+          "ci_95_percent": [
+            0.040827873986976806,
+            0.17918563806880225
+          ],
+          "p_value": 0.0023999880000599998,
+          "p_value_holm": 0.05759971200144,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.1169781724465925,
+          "ci_95_percent": [
+            0.05333813656739539,
+            0.1814463208805958
+          ],
+          "p_value": 0.0004249978750106249,
+          "p_value_holm": 0.011899940500297497,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_ONLY",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.022814824537656805,
+          "ci_95_percent": [
+            -0.024762733735034223,
+            0.06923987759468116
+          ],
+          "p_value": 0.34034329828350857,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_ONLY",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.02688806151335362,
+          "ci_95_percent": [
+            -0.021639120484108425,
+            0.07560262473455448
+          ],
+          "p_value": 0.27782361088194557,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_ONLY",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.04880475169296156,
+          "ci_95_percent": [
+            -0.017906426627416636,
+            0.11692359731425096
+          ],
+          "p_value": 0.16329418352908234,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_ONLY",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0918650919978693,
+          "ci_95_percent": [
+            0.028955014900364083,
+            0.15599970731049154
+          ],
+          "p_value": 0.0051199744001279995,
+          "p_value_holm": 0.11775941120294399,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_ONLY",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0964875478325588,
+          "ci_95_percent": [
+            0.028053310136661434,
+            0.1669932224199134
+          ],
+          "p_value": 0.007834960825195874,
+          "p_value_holm": 0.1723691381543092,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_ONLY",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.10344768074428523,
+          "ci_95_percent": [
+            0.043014212128994894,
+            0.16556721889833786
+          ],
+          "p_value": 0.0011049944750276249,
+          "p_value_holm": 0.02983485082574587,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.004073236975696821,
+          "ci_95_percent": [
+            -0.03908393996504609,
+            0.04692522973266163
+          ],
+          "p_value": 0.8572957135214324,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.025989927155304675,
+          "ci_95_percent": [
+            -0.03911996225595116,
+            0.0939425792769895
+          ],
+          "p_value": 0.44586277068614655,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0690502674602125,
+          "ci_95_percent": [
+            -0.0030038277702169737,
+            0.14151177614990976
+          ],
+          "p_value": 0.06520467397663011,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.07367272329490199,
+          "ci_95_percent": [
+            0.006780628726868488,
+            0.1430538221331532
+          ],
+          "p_value": 0.03606481967590162,
+          "p_value_holm": 0.6491667541662292,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.08063285620662844,
+          "ci_95_percent": [
+            0.011544759675253065,
+            0.15036237428535704
+          ],
+          "p_value": 0.024689876550617246,
+          "p_value_holm": 0.4937975310123449,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.021916690179607873,
+          "ci_95_percent": [
+            -0.04759374039615783,
+            0.09413016295374416
+          ],
+          "p_value": 0.5535672321638392,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.06497703048451561,
+          "ci_95_percent": [
+            -0.006581433525727752,
+            0.1384954768961409
+          ],
+          "p_value": 0.08552457237713812,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.06959948631920511,
+          "ci_95_percent": [
+            -0.0020155906355962265,
+            0.14263912735191317
+          ],
+          "p_value": 0.06385968070159649,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0765596192309316,
+          "ci_95_percent": [
+            0.007772681871459892,
+            0.14667881098280602
+          ],
+          "p_value": 0.03270483647581762,
+          "p_value_holm": 0.6213918930405349,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.043060340304907824,
+          "ci_95_percent": [
+            -0.00010612866981526468,
+            0.08622348195436957
+          ],
+          "p_value": 0.05602971985140074,
+          "p_value_holm": 0.9525052374738125,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.047682796139597236,
+          "ci_95_percent": [
+            0.018729498594486308,
+            0.0781475206766271
+          ],
+          "p_value": 0.0017049914750426247,
+          "p_value_holm": 0.04432977835110824,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.05464292905132372,
+          "ci_95_percent": [
+            0.013627853375371611,
+            0.09640429673349091
+          ],
+          "p_value": 0.011574942125289374,
+          "p_value_holm": 0.24307378463107684,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.004622455834689429,
+          "ci_95_percent": [
+            -0.036273057410037245,
+            0.04659723747764158
+          ],
+          "p_value": 0.8298558507207464,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.011582588746415904,
+          "ci_95_percent": [
+            -0.016316842210705798,
+            0.040506789757148526
+          ],
+          "p_value": 0.4305328473357633,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0069601329117264564,
+          "ci_95_percent": [
+            -0.03289514768328279,
+            0.045487881588402904
+          ],
+          "p_value": 0.7326213368933155,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        }
+      ]
+    },
+    "rwkv7-g1m-13-3b-lmstudio": {
+      "contracts": 137,
+      "excluded_contract_ids": [
+        "reentrancy/spank_chain_payment.sol",
+        "unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol"
+      ],
+      "mean_f1_by_prompt": {
+        "TASK_COT": 0.39390689687654723,
+        "TASK_PERSONA_COT": 0.37621357955484525,
+        "TASK_PERSONA": 0.37348321562859094,
+        "TASK_COT_FEW_SHOT": 0.3695080737151514,
+        "TASK_FEW_SHOT": 0.35703110395115883,
+        "TASK_ONLY": 0.3558302141035717,
+        "TASK_PERSONA_FEW_SHOT": 0.3539245348291177,
+        "TASK_PERSONA_COT_FEW_SHOT": 0.3488475555743748
+      },
+      "significant_pairs": 0,
+      "maximal_nonsignificant_groups": [
+        [
+          "TASK_COT",
+          "TASK_PERSONA_COT",
+          "TASK_PERSONA",
+          "TASK_COT_FEW_SHOT",
+          "TASK_FEW_SHOT",
+          "TASK_ONLY",
+          "TASK_PERSONA_FEW_SHOT",
+          "TASK_PERSONA_COT_FEW_SHOT"
+        ]
+      ],
+      "pairwise_comparisons": [
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.017693317321702044,
+          "ci_95_percent": [
+            -0.017948685192060308,
+            0.05509415916812641
+          ],
+          "p_value": 0.3464282678586607,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.0204236812479564,
+          "ci_95_percent": [
+            -0.011003911113405812,
+            0.05226427046823195
+          ],
+          "p_value": 0.21065394673026636,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.024398823161395952,
+          "ci_95_percent": [
+            -0.01371832554830667,
+            0.06102887511072404
+          ],
+          "p_value": 0.20976895115524422,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.036875792925388486,
+          "ci_95_percent": [
+            0.004916441969252007,
+            0.06965257643548835
+          ],
+          "p_value": 0.02936485317573412,
+          "p_value_holm": 0.7341213293933531,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.03807668277297555,
+          "ci_95_percent": [
+            0.006096116908627409,
+            0.07133971584143353
+          ],
+          "p_value": 0.02417487912560437,
+          "p_value_holm": 0.6285468572657136,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.03998236204742962,
+          "ci_95_percent": [
+            0.007070411383481934,
+            0.07261501168005821
+          ],
+          "p_value": 0.019954900225498874,
+          "p_value_holm": 0.5387823060884696,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.04505934130217244,
+          "ci_95_percent": [
+            0.010551549103906809,
+            0.08019714699523159
+          ],
+          "p_value": 0.012879935600321999,
+          "p_value_holm": 0.360638196809016,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.0027303639262543605,
+          "ci_95_percent": [
+            -0.032825185974380965,
+            0.037942591864519926
+          ],
+          "p_value": 0.8808505957470213,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.006705505839693918,
+          "ci_95_percent": [
+            -0.0361848720363776,
+            0.04786777216363241
+          ],
+          "p_value": 0.7578712106439468,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.019182475603686428,
+          "ci_95_percent": [
+            -0.01848308166953508,
+            0.05714966121701635
+          ],
+          "p_value": 0.3249383753081235,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.020383365451273526,
+          "ci_95_percent": [
+            -0.014158880748831315,
+            0.05476576984838639
+          ],
+          "p_value": 0.25529872350638244,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.02228904472572756,
+          "ci_95_percent": [
+            -0.01532538138332911,
+            0.05934814170070516
+          ],
+          "p_value": 0.2515637421812891,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.027366023980470423,
+          "ci_95_percent": [
+            -0.010114861210797514,
+            0.0640783639853619
+          ],
+          "p_value": 0.15092924535377322,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0039751419134395494,
+          "ci_95_percent": [
+            -0.03401878091876868,
+            0.040964668999300076
+          ],
+          "p_value": 0.835000824995875,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.016452111677432074,
+          "ci_95_percent": [
+            -0.020809054730833318,
+            0.054336834579271215
+          ],
+          "p_value": 0.3932580337098315,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.017653001525019165,
+          "ci_95_percent": [
+            -0.01350569190312925,
+            0.04904342272633688
+          ],
+          "p_value": 0.28124359378203106,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.019558680799473198,
+          "ci_95_percent": [
+            -0.018003036997292707,
+            0.05652664289470518
+          ],
+          "p_value": 0.31087344563277186,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.024635660054216045,
+          "ci_95_percent": [
+            -0.014828592677749601,
+            0.06135680278512283
+          ],
+          "p_value": 0.20881895590522048,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.012476969763992509,
+          "ci_95_percent": [
+            -0.02986867804972148,
+            0.055815190851044076
+          ],
+          "p_value": 0.571477142614287,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.013677859611579598,
+          "ci_95_percent": [
+            -0.023421462746930587,
+            0.052349746029910896
+          ],
+          "p_value": 0.48966255168724154,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.015583538886033648,
+          "ci_95_percent": [
+            -0.023590370558583873,
+            0.055206968645143184
+          ],
+          "p_value": 0.4481627591862041,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.020660518140776504,
+          "ci_95_percent": [
+            -0.020774961732705384,
+            0.06262273047955728
+          ],
+          "p_value": 0.34278328608356956,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.0012008898475870883,
+          "ci_95_percent": [
+            -0.03501802909093103,
+            0.0367845440048355
+          ],
+          "p_value": 0.9473552632236839,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0031065691220411363,
+          "ci_95_percent": [
+            -0.03683859877197661,
+            0.04309239701859763
+          ],
+          "p_value": 0.8817455912720437,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.008183548376784,
+          "ci_95_percent": [
+            -0.032995932658968156,
+            0.048731191676152204
+          ],
+          "p_value": 0.6980865095674522,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_ONLY",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0019056792744540543,
+          "ci_95_percent": [
+            -0.0372211007769213,
+            0.03975444843176459
+          ],
+          "p_value": 0.9251053744731277,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_ONLY",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0069826585291969025,
+          "ci_95_percent": [
+            -0.029019545032903972,
+            0.04271831178414044
+          ],
+          "p_value": 0.707716461417693,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.005076979254742863,
+          "ci_95_percent": [
+            -0.03180291592998,
+            0.0407870846596482
+          ],
+          "p_value": 0.785921070394648,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        }
+      ]
+    },
+    "qwen36-35b-a3b": {
+      "contracts": 139,
+      "excluded_contract_ids": [],
+      "mean_f1_by_prompt": {
+        "TASK_PERSONA_COT_FEW_SHOT": 0.6763793539541363,
+        "TASK_PERSONA_FEW_SHOT": 0.6676883268609888,
+        "TASK_COT_FEW_SHOT": 0.6616829592217702,
+        "TASK_FEW_SHOT": 0.653258701142747,
+        "TASK_PERSONA_COT": 0.5858307316195226,
+        "TASK_PERSONA": 0.5783238429066659,
+        "TASK_COT": 0.5664755029267134,
+        "TASK_ONLY": 0.5663605264469465
+      },
+      "significant_pairs": 16,
+      "maximal_nonsignificant_groups": [
+        [
+          "TASK_PERSONA_COT_FEW_SHOT",
+          "TASK_PERSONA_FEW_SHOT",
+          "TASK_COT_FEW_SHOT",
+          "TASK_FEW_SHOT"
+        ],
+        [
+          "TASK_PERSONA_COT",
+          "TASK_PERSONA",
+          "TASK_COT",
+          "TASK_ONLY"
+        ]
+      ],
+      "pairwise_comparisons": [
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.008691027093147504,
+          "ci_95_percent": [
+            -0.015962844215400063,
+            0.03398616521368319
+          ],
+          "p_value": 0.500202498987505,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.014696394732365958,
+          "ci_95_percent": [
+            -0.010857147002309818,
+            0.040279541391336146
+          ],
+          "p_value": 0.2655786721066395,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.02312065281138937,
+          "ci_95_percent": [
+            -0.004397964150801208,
+            0.05171288598909042
+          ],
+          "p_value": 0.10782946085269574,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.09054862233461361,
+          "ci_95_percent": [
+            0.059909161861169645,
+            0.12175565179692431
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.09805551104747041,
+          "ci_95_percent": [
+            0.0669123715264326,
+            0.13118761244812258
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.1099038510274227,
+          "ci_95_percent": [
+            0.0787873170703176,
+            0.14268239656348825
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.11001882750718972,
+          "ci_95_percent": [
+            0.07812936596130629,
+            0.1433512577315476
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.006005367639218448,
+          "ci_95_percent": [
+            -0.017258109832655456,
+            0.02946050528524018
+          ],
+          "p_value": 0.616996915015425,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.01442962571824188,
+          "ci_95_percent": [
+            -0.008003189033658783,
+            0.03697430385009723
+          ],
+          "p_value": 0.21256893715531422,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.08185759524146613,
+          "ci_95_percent": [
+            0.05604748179963454,
+            0.10823715446829488
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.08936448395432288,
+          "ci_95_percent": [
+            0.06446193485328895,
+            0.11485246021904925
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.1012128239342752,
+          "ci_95_percent": [
+            0.07510112081340392,
+            0.1278397510524657
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.10132780041404219,
+          "ci_95_percent": [
+            0.07335218828799969,
+            0.13007711791398618
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.008424258079023429,
+          "ci_95_percent": [
+            -0.013864184188259302,
+            0.030422446981933075
+          ],
+          "p_value": 0.45543772281138595,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.0758522276022477,
+          "ci_95_percent": [
+            0.051191002682065924,
+            0.10087258003363257
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.08335911631510444,
+          "ci_95_percent": [
+            0.05767107007168981,
+            0.10938525435284685
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.09520745629505677,
+          "ci_95_percent": [
+            0.07013149088922525,
+            0.12060028050403238
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.09532243277482381,
+          "ci_95_percent": [
+            0.06934968720557125,
+            0.12224377825087498
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.06742796952322429,
+          "ci_95_percent": [
+            0.04024769619804717,
+            0.09543700949621475
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.07493485823608098,
+          "ci_95_percent": [
+            0.04876724864452331,
+            0.1019097792750542
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.08678319821603338,
+          "ci_95_percent": [
+            0.06209666279403679,
+            0.11279254150240792
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.08689817469580037,
+          "ci_95_percent": [
+            0.05951008982312578,
+            0.11530866617716796
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.0075068887128567656,
+          "ci_95_percent": [
+            -0.012024216202822846,
+            0.027513431107782566
+          ],
+          "p_value": 0.4632626836865816,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.019355228692809114,
+          "ci_95_percent": [
+            -0.0005009458272966688,
+            0.03950780206400192
+          ],
+          "p_value": 0.06125969370153149,
+          "p_value_holm": 0.7351163244183778,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.019470205172576117,
+          "ci_95_percent": [
+            -0.0011439548451026903,
+            0.0414425201043176
+          ],
+          "p_value": 0.07704461477692612,
+          "p_value_holm": 0.8474907625461873,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.011848339979952348,
+          "ci_95_percent": [
+            -0.007430539313905686,
+            0.031181968370491517
+          ],
+          "p_value": 0.2347438262808686,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.01196331645971935,
+          "ci_95_percent": [
+            -0.011027319515400567,
+            0.03530886449186948
+          ],
+          "p_value": 0.31820340898295507,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.00011497647976699876,
+          "ci_95_percent": [
+            -0.023199269289918445,
+            0.023844078742443337
+          ],
+          "p_value": 0.9922600386998065,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        }
+      ]
+    },
+    "dory1-0-4b-bf16": {
+      "contracts": 139,
+      "excluded_contract_ids": [],
+      "mean_f1_by_prompt": {
+        "TASK_FEW_SHOT": 0.4948779041179424,
+        "TASK_PERSONA_FEW_SHOT": 0.48433256555681214,
+        "TASK_COT": 0.47683163712965254,
+        "TASK_PERSONA_COT_FEW_SHOT": 0.47561677859034807,
+        "TASK_ONLY": 0.4726236980680485,
+        "TASK_PERSONA_COT": 0.47218998028350545,
+        "TASK_PERSONA": 0.4664948776960716,
+        "TASK_COT_FEW_SHOT": 0.4646182021669248
+      },
+      "significant_pairs": 0,
+      "maximal_nonsignificant_groups": [
+        [
+          "TASK_FEW_SHOT",
+          "TASK_PERSONA_FEW_SHOT",
+          "TASK_COT",
+          "TASK_PERSONA_COT_FEW_SHOT",
+          "TASK_ONLY",
+          "TASK_PERSONA_COT",
+          "TASK_PERSONA",
+          "TASK_COT_FEW_SHOT"
+        ]
+      ],
+      "pairwise_comparisons": [
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.010545338561130262,
+          "ci_95_percent": [
+            -0.01816592993269608,
+            0.03981313264695223
+          ],
+          "p_value": 0.47780261098694504,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.018046266988289865,
+          "ci_95_percent": [
+            -0.02400192519224693,
+            0.06297522745807152
+          ],
+          "p_value": 0.4188079059604702,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.019261125527594403,
+          "ci_95_percent": [
+            -0.012142835841131142,
+            0.053142016212366916
+          ],
+          "p_value": 0.25865870670646646,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.022254206049893976,
+          "ci_95_percent": [
+            -0.02160252022801302,
+            0.06897908159988589
+          ],
+          "p_value": 0.335838320808396,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.02268792383443695,
+          "ci_95_percent": [
+            -0.019828427279300936,
+            0.06690945490098271
+          ],
+          "p_value": 0.31010844945775273,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.028383026421870895,
+          "ci_95_percent": [
+            -0.010848190913715888,
+            0.06870040395342754
+          ],
+          "p_value": 0.16042919785401072,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.030259701951017605,
+          "ci_95_percent": [
+            -0.00037153884615853753,
+            0.06275640249793586
+          ],
+          "p_value": 0.05998970005149974,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.007500928427159568,
+          "ci_95_percent": [
+            -0.02614399071421534,
+            0.042472107708315
+          ],
+          "p_value": 0.6723116384418077,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.008715786966464118,
+          "ci_95_percent": [
+            -0.017709689141423953,
+            0.03631738948510133
+          ],
+          "p_value": 0.5294873525632372,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.011708867488763701,
+          "ci_95_percent": [
+            -0.026203562777401233,
+            0.05132918148583169
+          ],
+          "p_value": 0.5559572202138989,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.012142585273306698,
+          "ci_95_percent": [
+            -0.022448843104761095,
+            0.047844347283313125
+          ],
+          "p_value": 0.5032324838375808,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.017837687860740612,
+          "ci_95_percent": [
+            -0.014456929517053253,
+            0.04993541850578509
+          ],
+          "p_value": 0.2777486112569437,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.01971436338988737,
+          "ci_95_percent": [
+            -0.005619141739957165,
+            0.04548872317201771
+          ],
+          "p_value": 0.13060934695326523,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_PERSONA_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0012148585393045436,
+          "ci_95_percent": [
+            -0.03385672818052463,
+            0.03577904980725784
+          ],
+          "p_value": 0.9448202758986205,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.00420793906160412,
+          "ci_95_percent": [
+            -0.026621397498530153,
+            0.036409396026199435
+          ],
+          "p_value": 0.7921510392448038,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.0046416568461471125,
+          "ci_95_percent": [
+            -0.025856924549960837,
+            0.033827609782100046
+          ],
+          "p_value": 0.7620861895690522,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.01033675943358104,
+          "ci_95_percent": [
+            -0.020087015285845385,
+            0.040272559750253116
+          ],
+          "p_value": 0.5039074804625977,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_COT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.012213434962727782,
+          "ci_95_percent": [
+            -0.01812093289679488,
+            0.041255601723561706
+          ],
+          "p_value": 0.4251428742856286,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.002993080522299587,
+          "ci_95_percent": [
+            -0.03557271301551567,
+            0.04217604952931572
+          ],
+          "p_value": 0.8813355933220334,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.003426798306842578,
+          "ci_95_percent": [
+            -0.03225315905673532,
+            0.039192200686551625
+          ],
+          "p_value": 0.8512707436462817,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.009121900894276497,
+          "ci_95_percent": [
+            -0.02235861758140287,
+            0.040367688205953364
+          ],
+          "p_value": 0.5696471517642412,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.010998576423423237,
+          "ci_95_percent": [
+            -0.014397846842061557,
+            0.03588959602315411
+          ],
+          "p_value": 0.3948680256598717,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_ONLY",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.0004337177845430018,
+          "ci_95_percent": [
+            -0.03399871167883228,
+            0.03369174437731352
+          ],
+          "p_value": 0.9798051009744951,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_ONLY",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.006128820371976927,
+          "ci_95_percent": [
+            -0.028973175055276867,
+            0.04032838099052149
+          ],
+          "p_value": 0.7292313538432308,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_ONLY",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.008005495901123661,
+          "ci_95_percent": [
+            -0.028131286957085465,
+            0.042204557707403084
+          ],
+          "p_value": 0.6548117259413703,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.005695102587433922,
+          "ci_95_percent": [
+            -0.02173265556450958,
+            0.03253595725900389
+          ],
+          "p_value": 0.6843365783171084,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0075717781165806726,
+          "ci_95_percent": [
+            -0.02470427226631705,
+            0.03909045889388392
+          ],
+          "p_value": 0.6439767801160994,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0018766755291467474,
+          "ci_95_percent": [
+            -0.029240756158075244,
+            0.03239156010827835
+          ],
+          "p_value": 0.903640481797591,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        }
+      ]
+    },
+    "nemotron-3-nano-30b-a3b-fp8": {
+      "contracts": 139,
+      "excluded_contract_ids": [],
+      "mean_f1_by_prompt": {
+        "TASK_PERSONA_COT_FEW_SHOT": 0.5907944341013366,
+        "TASK_PERSONA_FEW_SHOT": 0.5838525822327635,
+        "TASK_FEW_SHOT": 0.5824289069778746,
+        "TASK_COT_FEW_SHOT": 0.5820241463943571,
+        "TASK_PERSONA": 0.5187875014584895,
+        "TASK_ONLY": 0.5100524110520178,
+        "TASK_PERSONA_COT": 0.5089883683716233,
+        "TASK_COT": 0.5065045675654402
+      },
+      "significant_pairs": 16,
+      "maximal_nonsignificant_groups": [
+        [
+          "TASK_PERSONA_COT_FEW_SHOT",
+          "TASK_PERSONA_FEW_SHOT",
+          "TASK_FEW_SHOT",
+          "TASK_COT_FEW_SHOT"
+        ],
+        [
+          "TASK_PERSONA",
+          "TASK_ONLY",
+          "TASK_PERSONA_COT",
+          "TASK_COT"
+        ]
+      ],
+      "pairwise_comparisons": [
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.00694185186857302,
+          "ci_95_percent": [
+            -0.01816496907786416,
+            0.03331914021582865
+          ],
+          "p_value": 0.6027669861650692,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.008365527123461952,
+          "ci_95_percent": [
+            -0.014518579999959603,
+            0.031923437626463436
+          ],
+          "p_value": 0.48276758616206916,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.008770287706979513,
+          "ci_95_percent": [
+            -0.017220306320916815,
+            0.034168153289394924
+          ],
+          "p_value": 0.5094974525127375,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.0720069326428471,
+          "ci_95_percent": [
+            0.040859639592264664,
+            0.10560624005038251
+          ],
+          "p_value": 9.999950000249999e-06,
+          "p_value_holm": 0.00021999890000549998,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.08074202304931864,
+          "ci_95_percent": [
+            0.04862341582853314,
+            0.11575107200211363
+          ],
+          "p_value": 9.999950000249999e-06,
+          "p_value_holm": 0.00021999890000549998,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.08180606572971316,
+          "ci_95_percent": [
+            0.05176932973095855,
+            0.11278876449135593
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.08428986653589629,
+          "ci_95_percent": [
+            0.05337559770971246,
+            0.11634519986130336
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0014236752548889252,
+          "ci_95_percent": [
+            -0.023332887873906753,
+            0.025735781991405925
+          ],
+          "p_value": 0.9103454482727587,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0018284358384064977,
+          "ci_95_percent": [
+            -0.023348058677489635,
+            0.026201561379499437
+          ],
+          "p_value": 0.8861855690721546,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.06506508077427407,
+          "ci_95_percent": [
+            0.03393518507713281,
+            0.09679196110314348
+          ],
+          "p_value": 4.9999750001249995e-05,
+          "p_value_holm": 0.0006999965000174999,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.07380017118074564,
+          "ci_95_percent": [
+            0.04021259183449926,
+            0.10748172830567271
+          ],
+          "p_value": 9.999950000249999e-06,
+          "p_value_holm": 0.00021999890000549998,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.07486421386114014,
+          "ci_95_percent": [
+            0.04445029663924858,
+            0.10343638306818198
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.07734801466732334,
+          "ci_95_percent": [
+            0.046574927831261784,
+            0.10622511749726543
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_COT_FEW_SHOT",
+          "delta_f1_a_minus_b": 0.0004047605835175652,
+          "ci_95_percent": [
+            -0.02280929112512285,
+            0.022585393657278803
+          ],
+          "p_value": 0.9721351393243034,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.06364140551938516,
+          "ci_95_percent": [
+            0.031997837251401325,
+            0.09631667715640777
+          ],
+          "p_value": 9.499952500237499e-05,
+          "p_value_holm": 0.001234993825030875,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.07237649592585672,
+          "ci_95_percent": [
+            0.040045470059366595,
+            0.10577523246252563
+          ],
+          "p_value": 1.4999925000374999e-05,
+          "p_value_holm": 0.00026999865000674995,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.07344053860625122,
+          "ci_95_percent": [
+            0.041556922550836393,
+            0.10451193807745186
+          ],
+          "p_value": 9.999950000249999e-06,
+          "p_value_holm": 0.00021999890000549998,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.07592433941243436,
+          "ci_95_percent": [
+            0.04264041036418645,
+            0.1088569300456369
+          ],
+          "p_value": 1.4999925000374999e-05,
+          "p_value_holm": 0.00026999865000674995,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA",
+          "delta_f1_a_minus_b": 0.06323664493586754,
+          "ci_95_percent": [
+            0.0348587717438195,
+            0.09310611336077049
+          ],
+          "p_value": 1.4999925000374999e-05,
+          "p_value_holm": 0.00026999865000674995,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.07197173534233915,
+          "ci_95_percent": [
+            0.04090420313050722,
+            0.10527067588850486
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.07303577802273363,
+          "ci_95_percent": [
+            0.04074874818399163,
+            0.10591068381018676
+          ],
+          "p_value": 1.9999900000499998e-05,
+          "p_value_holm": 0.00029999850000749997,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_COT_FEW_SHOT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.0755195788289168,
+          "ci_95_percent": [
+            0.04585607176213175,
+            0.10494233614031123
+          ],
+          "p_value": 4.9999750001249995e-06,
+          "p_value_holm": 0.0001399993000035,
+          "permutations": 200000,
+          "significant": true
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_ONLY",
+          "delta_f1_a_minus_b": 0.008735090406471574,
+          "ci_95_percent": [
+            -0.013314377847561771,
+            0.030988186371344185
+          ],
+          "p_value": 0.44482277588612057,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.009799133086866075,
+          "ci_95_percent": [
+            -0.016594573889549415,
+            0.034418745610372864
+          ],
+          "p_value": 0.46048269758651206,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.012282933893049228,
+          "ci_95_percent": [
+            -0.01158465183575436,
+            0.03473602274317451
+          ],
+          "p_value": 0.3102834485827571,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_ONLY",
+          "prompt_b": "TASK_PERSONA_COT",
+          "delta_f1_a_minus_b": 0.0010640426803944982,
+          "ci_95_percent": [
+            -0.025356364342279933,
+            0.026208242983127104
+          ],
+          "p_value": 0.9368703156484217,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_ONLY",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.0035478434865776473,
+          "ci_95_percent": [
+            -0.02222309547790407,
+            0.02863087775829959
+          ],
+          "p_value": 0.7881060594697027,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        },
+        {
+          "prompt_a": "TASK_PERSONA_COT",
+          "prompt_b": "TASK_COT",
+          "delta_f1_a_minus_b": 0.00248380080618315,
+          "ci_95_percent": [
+            -0.018540279363374445,
+            0.023250840286193387
+          ],
+          "p_value": 0.8185909070454648,
+          "p_value_holm": 1.0,
+          "permutations": 200000,
+          "significant": false
+        }
+      ]
+    }
+  }
+}

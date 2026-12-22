@@ -1,0 +1,73 @@
+% Requires \usepackage{booktabs}
+\begin{table*}[tp]
+\centering
+\caption{RQ1 ablation results by model. $\Delta F_1$ is the mean per-contract $F_1$ of the full prompt minus that of the variant. Intervals are unadjusted 95\% paired bootstrap confidence intervals. Holm adjusts the seven comparisons within each model. Bold $p$-values indicate adjusted $p<0.05$.}
+\label{tab:rq1-ablation}
+\footnotesize
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model & Prompt & $F_1$ & $\Delta F_1$ & 95\% CI & Holm-adjusted $p$ \\
+\midrule
+Gemma & \textbf{Full} (T-P-CoT-FS) & 0.65 & --- & --- & --- \\
+\cmidrule(l){2-6}
+ & V1 (T-CoT-FS) & 0.64 & +0.01 & [-0.01, 0.03] & 0.717 \\
+ & V2 (T-P-FS) & 0.65 & 0.00 & [-0.01, 0.02] & 0.717 \\
+ & V3 (T-P-CoT) & 0.60 & +0.06 & [0.01, 0.10] & {\bfseries\boldmath 0.046} \\
+ & V4 (T-FS) & 0.64 & +0.01 & [-0.01, 0.04] & 0.717 \\
+ & V5 (T-CoT) & 0.58 & +0.07 & [0.03, 0.12] & {\bfseries\boldmath 0.007} \\
+ & V6 (T-P) & 0.60 & +0.06 & [0.01, 0.10] & {\bfseries\boldmath 0.046} \\
+ & V7 (T) & 0.58 & +0.08 & [0.03, 0.12] & {\bfseries\boldmath 0.003} \\
+\midrule
+DeepSeek & \textbf{Full} (T-P-CoT-FS) & 0.32 & --- & --- & --- \\
+\cmidrule(l){2-6}
+ & V1 (T-CoT-FS) & 0.27 & +0.04 & [0.00, 0.09] & 0.280 \\
+ & V2 (T-P-FS) & 0.27 & +0.05 & [0.02, 0.08] & {\bfseries\boldmath 0.012} \\
+ & V3 (T-P-CoT) & 0.34 & -0.02 & [-0.09, 0.05] & 0.892 \\
+ & V4 (T-FS) & 0.26 & +0.05 & [0.01, 0.10] & 0.069 \\
+ & V5 (T-CoT) & 0.38 & -0.06 & [-0.13, 0.01] & 0.314 \\
+ & V6 (T-P) & 0.34 & -0.03 & [-0.09, 0.04] & 0.892 \\
+ & V7 (T) & 0.37 & -0.05 & [-0.12, 0.02] & 0.490 \\
+\midrule
+RWKV & \textbf{Full} (T-P-CoT-FS) & 0.35 & --- & --- & --- \\
+\cmidrule(l){2-6}
+ & V1 (T-CoT-FS) & 0.37 & -0.02 & [-0.06, 0.02] & 1.000 \\
+ & V2 (T-P-FS) & 0.35 & -0.01 & [-0.04, 0.03] & 1.000 \\
+ & V3 (T-P-CoT) & 0.38 & -0.03 & [-0.06, 0.01] & 0.906 \\
+ & V4 (T-FS) & 0.36 & -0.01 & [-0.05, 0.03] & 1.000 \\
+ & V5 (T-CoT) & 0.39 & -0.05 & [-0.08, -0.01] & 0.090 \\
+ & V6 (T-P) & 0.37 & -0.02 & [-0.06, 0.01] & 1.000 \\
+ & V7 (T) & 0.36 & -0.01 & [-0.04, 0.03] & 1.000 \\
+\midrule
+Qwen & \textbf{Full} (T-P-CoT-FS) & 0.68 & --- & --- & --- \\
+\cmidrule(l){2-6}
+ & V1 (T-CoT-FS) & 0.66 & +0.01 & [-0.01, 0.04] & 0.531 \\
+ & V2 (T-P-FS) & 0.67 & +0.01 & [-0.02, 0.03] & 0.531 \\
+ & V3 (T-P-CoT) & 0.59 & +0.09 & [0.06, 0.12] & {\bfseries\boldmath \(<0.001\)} \\
+ & V4 (T-FS) & 0.65 & +0.02 & [0.00, 0.05] & 0.323 \\
+ & V5 (T-CoT) & 0.57 & +0.11 & [0.08, 0.14] & {\bfseries\boldmath \(<0.001\)} \\
+ & V6 (T-P) & 0.58 & +0.10 & [0.07, 0.13] & {\bfseries\boldmath \(<0.001\)} \\
+ & V7 (T) & 0.57 & +0.11 & [0.08, 0.14] & {\bfseries\boldmath \(<0.001\)} \\
+\midrule
+Dory & \textbf{Full} (T-P-CoT-FS) & 0.48 & --- & --- & --- \\
+\cmidrule(l){2-6}
+ & V1 (T-CoT-FS) & 0.46 & +0.01 & [-0.01, 0.04] & 1.000 \\
+ & V2 (T-P-FS) & 0.48 & -0.01 & [-0.04, 0.02] & 1.000 \\
+ & V3 (T-P-CoT) & 0.47 & 0.00 & [-0.03, 0.04] & 1.000 \\
+ & V4 (T-FS) & 0.49 & -0.02 & [-0.05, 0.01] & 1.000 \\
+ & V5 (T-CoT) & 0.48 & 0.00 & [-0.04, 0.03] & 1.000 \\
+ & V6 (T-P) & 0.47 & +0.01 & [-0.02, 0.04] & 1.000 \\
+ & V7 (T) & 0.47 & 0.00 & [-0.04, 0.04] & 1.000 \\
+\midrule
+Nemotron & \textbf{Full} (T-P-CoT-FS) & 0.59 & --- & --- & --- \\
+\cmidrule(l){2-6}
+ & V1 (T-CoT-FS) & 0.58 & +0.01 & [-0.02, 0.03] & 1.000 \\
+ & V2 (T-P-FS) & 0.58 & +0.01 & [-0.02, 0.03] & 1.000 \\
+ & V3 (T-P-CoT) & 0.51 & +0.08 & [0.05, 0.11] & {\bfseries\boldmath \(<0.001\)} \\
+ & V4 (T-FS) & 0.58 & +0.01 & [-0.01, 0.03] & 1.000 \\
+ & V5 (T-CoT) & 0.51 & +0.08 & [0.05, 0.12] & {\bfseries\boldmath \(<0.001\)} \\
+ & V6 (T-P) & 0.52 & +0.07 & [0.04, 0.11] & {\bfseries\boldmath \(<0.001\)} \\
+ & V7 (T) & 0.51 & +0.08 & [0.05, 0.12] & {\bfseries\boldmath \(<0.001\)} \\
+\bottomrule
+\end{tabular}
+\end{table*}

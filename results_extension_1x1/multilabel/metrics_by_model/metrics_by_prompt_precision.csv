@@ -1,0 +1,5 @@
+prompt,gemma4-12b-it,gemma4-12b-it,gemma4-12b-it,deepseek-coder-v2-lite-instruct,deepseek-coder-v2-lite-instruct,deepseek-coder-v2-lite-instruct,rwkv7-g1m-13-3b-lmstudio,rwkv7-g1m-13-3b-lmstudio,rwkv7-g1m-13-3b-lmstudio,qwen36-35b-a3b,qwen36-35b-a3b,qwen36-35b-a3b,dory1-0-4b-bf16,dory1-0-4b-bf16,dory1-0-4b-bf16,nemotron-3-nano-30b-a3b-fp8,nemotron-3-nano-30b-a3b-fp8,nemotron-3-nano-30b-a3b-fp8
+,precision_macro,precision_micro,precision-weighted,precision_macro,precision_micro,precision-weighted,precision_macro,precision_micro,precision-weighted,precision_macro,precision_micro,precision-weighted,precision_macro,precision_micro,precision-weighted,precision_macro,precision_micro,precision-weighted
+TASK_PERSONA_COT_FEW_SHOT,0.3367,0.31,0.5067,,,,,,,0.23,0.2367,0.38,,,,0.23,0.2533,0.3267
+TASK_COT,,,,0.19,0.18,0.3433,0.1633,0.1833,0.28,,,,,,,,,
+TASK_FEW_SHOT,,,,,,,,,,,,,0.1467,0.16,0.2667,,,

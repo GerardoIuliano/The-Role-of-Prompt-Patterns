@@ -1,0 +1,505 @@
+{
+  "model_id": "gemma4-12b-it",
+  "model": "google/gemma-4-12B-it",
+  "architecture": "dense_transformer",
+  "contracts_per_replica": 139,
+  "prompts": {
+    "TASK_PERSONA_COT_FEW_SHOT": {
+      "replicas": [
+        {
+          "replica": 1,
+          "source_file": "1_TASK_PERSONA_COT_FEW_SHOT_gemma4-12b-it.json",
+          "complete": true,
+          "evaluated_contracts": 139,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 14,
+              "fp": 54,
+              "tn": 67,
+              "fn": 4,
+              "precision": 0.21,
+              "recall": 0.78,
+              "specificity": 0.55,
+              "f1_score": 0.33,
+              "mcc": 0.22
+            },
+            {
+              "class": "arithmetic",
+              "tp": 12,
+              "fp": 24,
+              "tn": 100,
+              "fn": 3,
+              "precision": 0.33,
+              "recall": 0.8,
+              "specificity": 0.81,
+              "f1_score": 0.47,
+              "mcc": 0.43
+            },
+            {
+              "class": "front_running",
+              "tp": 3,
+              "fp": 12,
+              "tn": 123,
+              "fn": 1,
+              "precision": 0.2,
+              "recall": 0.75,
+              "specificity": 0.91,
+              "f1_score": 0.32,
+              "mcc": 0.36
+            },
+            {
+              "class": "reentrancy",
+              "tp": 30,
+              "fp": 48,
+              "tn": 60,
+              "fn": 1,
+              "precision": 0.38,
+              "recall": 0.97,
+              "specificity": 0.56,
+              "f1_score": 0.55,
+              "mcc": 0.44
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 5,
+              "fp": 21,
+              "tn": 113,
+              "fn": 0,
+              "precision": 0.19,
+              "recall": 1.0,
+              "specificity": 0.84,
+              "f1_score": 0.32,
+              "mcc": 0.4
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 51,
+              "fp": 9,
+              "tn": 78,
+              "fn": 1,
+              "precision": 0.85,
+              "recall": 0.98,
+              "specificity": 0.9,
+              "f1_score": 0.91,
+              "mcc": 0.86
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 6,
+              "fp": 110,
+              "tn": 23,
+              "fn": 0,
+              "precision": 0.05,
+              "recall": 1.0,
+              "specificity": 0.17,
+              "f1_score": 0.1,
+              "mcc": 0.09
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 8,
+              "fp": 10,
+              "tn": 121,
+              "fn": 0,
+              "precision": 0.44,
+              "recall": 1.0,
+              "specificity": 0.92,
+              "f1_score": 0.62,
+              "mcc": 0.64
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.33,
+            "recall": 0.91,
+            "specificity": 0.71,
+            "f1_score": 0.45,
+            "mcc": 0.43
+          },
+          "micro_avg": {
+            "precision": 0.31,
+            "recall": 0.93,
+            "specificity": 0.7,
+            "f1_score": 0.46,
+            "mcc": 0.43
+          },
+          "weighted_avg": {
+            "precision": 0.51,
+            "recall": 0.93,
+            "specificity": 0.74,
+            "f1_score": 0.62,
+            "mcc": 0.56
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 139
+          }
+        },
+        {
+          "replica": 2,
+          "source_file": "2_TASK_PERSONA_COT_FEW_SHOT_gemma4-12b-it.json",
+          "complete": true,
+          "evaluated_contracts": 139,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 13,
+              "fp": 52,
+              "tn": 69,
+              "fn": 5,
+              "precision": 0.2,
+              "recall": 0.72,
+              "specificity": 0.57,
+              "f1_score": 0.31,
+              "mcc": 0.2
+            },
+            {
+              "class": "arithmetic",
+              "tp": 13,
+              "fp": 21,
+              "tn": 103,
+              "fn": 2,
+              "precision": 0.38,
+              "recall": 0.87,
+              "specificity": 0.83,
+              "f1_score": 0.53,
+              "mcc": 0.5
+            },
+            {
+              "class": "front_running",
+              "tp": 3,
+              "fp": 9,
+              "tn": 126,
+              "fn": 1,
+              "precision": 0.25,
+              "recall": 0.75,
+              "specificity": 0.93,
+              "f1_score": 0.38,
+              "mcc": 0.41
+            },
+            {
+              "class": "reentrancy",
+              "tp": 30,
+              "fp": 51,
+              "tn": 57,
+              "fn": 1,
+              "precision": 0.37,
+              "recall": 0.97,
+              "specificity": 0.53,
+              "f1_score": 0.54,
+              "mcc": 0.42
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 5,
+              "fp": 22,
+              "tn": 112,
+              "fn": 0,
+              "precision": 0.19,
+              "recall": 1.0,
+              "specificity": 0.84,
+              "f1_score": 0.31,
+              "mcc": 0.39
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 51,
+              "fp": 9,
+              "tn": 78,
+              "fn": 1,
+              "precision": 0.85,
+              "recall": 0.98,
+              "specificity": 0.9,
+              "f1_score": 0.91,
+              "mcc": 0.86
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 6,
+              "fp": 111,
+              "tn": 22,
+              "fn": 0,
+              "precision": 0.05,
+              "recall": 1.0,
+              "specificity": 0.17,
+              "f1_score": 0.1,
+              "mcc": 0.09
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 8,
+              "fp": 10,
+              "tn": 121,
+              "fn": 0,
+              "precision": 0.44,
+              "recall": 1.0,
+              "specificity": 0.92,
+              "f1_score": 0.62,
+              "mcc": 0.64
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.34,
+            "recall": 0.91,
+            "specificity": 0.71,
+            "f1_score": 0.46,
+            "mcc": 0.44
+          },
+          "micro_avg": {
+            "precision": 0.31,
+            "recall": 0.93,
+            "specificity": 0.71,
+            "f1_score": 0.47,
+            "mcc": 0.43
+          },
+          "weighted_avg": {
+            "precision": 0.51,
+            "recall": 0.93,
+            "specificity": 0.73,
+            "f1_score": 0.62,
+            "mcc": 0.56
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 139
+          }
+        },
+        {
+          "replica": 3,
+          "source_file": "3_TASK_PERSONA_COT_FEW_SHOT_gemma4-12b-it.json",
+          "complete": true,
+          "evaluated_contracts": 139,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 13,
+              "fp": 54,
+              "tn": 67,
+              "fn": 5,
+              "precision": 0.19,
+              "recall": 0.72,
+              "specificity": 0.55,
+              "f1_score": 0.31,
+              "mcc": 0.19
+            },
+            {
+              "class": "arithmetic",
+              "tp": 12,
+              "fp": 23,
+              "tn": 101,
+              "fn": 3,
+              "precision": 0.34,
+              "recall": 0.8,
+              "specificity": 0.81,
+              "f1_score": 0.48,
+              "mcc": 0.44
+            },
+            {
+              "class": "front_running",
+              "tp": 3,
+              "fp": 9,
+              "tn": 126,
+              "fn": 1,
+              "precision": 0.25,
+              "recall": 0.75,
+              "specificity": 0.93,
+              "f1_score": 0.38,
+              "mcc": 0.41
+            },
+            {
+              "class": "reentrancy",
+              "tp": 30,
+              "fp": 53,
+              "tn": 55,
+              "fn": 1,
+              "precision": 0.36,
+              "recall": 0.97,
+              "specificity": 0.51,
+              "f1_score": 0.53,
+              "mcc": 0.4
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 5,
+              "fp": 20,
+              "tn": 114,
+              "fn": 0,
+              "precision": 0.2,
+              "recall": 1.0,
+              "specificity": 0.85,
+              "f1_score": 0.33,
+              "mcc": 0.41
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 51,
+              "fp": 9,
+              "tn": 78,
+              "fn": 1,
+              "precision": 0.85,
+              "recall": 0.98,
+              "specificity": 0.9,
+              "f1_score": 0.91,
+              "mcc": 0.86
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 6,
+              "fp": 109,
+              "tn": 24,
+              "fn": 0,
+              "precision": 0.05,
+              "recall": 1.0,
+              "specificity": 0.18,
+              "f1_score": 0.1,
+              "mcc": 0.1
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 8,
+              "fp": 10,
+              "tn": 121,
+              "fn": 0,
+              "precision": 0.44,
+              "recall": 1.0,
+              "specificity": 0.92,
+              "f1_score": 0.62,
+              "mcc": 0.64
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.34,
+            "recall": 0.9,
+            "specificity": 0.71,
+            "f1_score": 0.46,
+            "mcc": 0.43
+          },
+          "micro_avg": {
+            "precision": 0.31,
+            "recall": 0.92,
+            "specificity": 0.71,
+            "f1_score": 0.46,
+            "mcc": 0.43
+          },
+          "weighted_avg": {
+            "precision": 0.5,
+            "recall": 0.92,
+            "specificity": 0.73,
+            "f1_score": 0.61,
+            "mcc": 0.55
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 139
+          }
+        }
+      ],
+      "missing_replicas": [],
+      "replicas_in_average": [
+        1,
+        2,
+        3
+      ],
+      "macro_avg": {
+        "precision": 0.3367,
+        "recall": 0.9067,
+        "specificity": 0.71,
+        "f1_score": 0.4567,
+        "mcc": 0.4333
+      },
+      "micro_avg": {
+        "precision": 0.31,
+        "recall": 0.9267,
+        "specificity": 0.7067,
+        "f1_score": 0.4633,
+        "mcc": 0.43
+      },
+      "weighted_avg": {
+        "precision": 0.5067,
+        "recall": 0.9267,
+        "specificity": 0.7333,
+        "f1_score": 0.6167,
+        "mcc": 0.5567
+      },
+      "per_class_avg": {
+        "access_control": {
+          "precision": 0.2,
+          "recall": 0.74,
+          "specificity": 0.5567,
+          "f1_score": 0.3167,
+          "mcc": 0.2033
+        },
+        "arithmetic": {
+          "precision": 0.35,
+          "recall": 0.8233,
+          "specificity": 0.8167,
+          "f1_score": 0.4933,
+          "mcc": 0.4567
+        },
+        "front_running": {
+          "precision": 0.2333,
+          "recall": 0.75,
+          "specificity": 0.9233,
+          "f1_score": 0.36,
+          "mcc": 0.3933
+        },
+        "reentrancy": {
+          "precision": 0.37,
+          "recall": 0.97,
+          "specificity": 0.5333,
+          "f1_score": 0.54,
+          "mcc": 0.42
+        },
+        "time_manipulation": {
+          "precision": 0.1933,
+          "recall": 1.0,
+          "specificity": 0.8433,
+          "f1_score": 0.32,
+          "mcc": 0.4
+        },
+        "unchecked_low_level_calls": {
+          "precision": 0.85,
+          "recall": 0.98,
+          "specificity": 0.9,
+          "f1_score": 0.91,
+          "mcc": 0.86
+        },
+        "denial_of_service": {
+          "precision": 0.05,
+          "recall": 1.0,
+          "specificity": 0.1733,
+          "f1_score": 0.1,
+          "mcc": 0.0933
+        },
+        "bad_randomness": {
+          "precision": 0.44,
+          "recall": 1.0,
+          "specificity": 0.92,
+          "f1_score": 0.62,
+          "mcc": 0.64
+        }
+      },
+      "prediction_status_counts": {
+        "valid": 417
+      }
+    }
+  },
+  "response_models": [
+    "google/gemma-4-12B-it"
+  ]
+}

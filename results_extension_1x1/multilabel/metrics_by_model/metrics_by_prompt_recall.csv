@@ -1,0 +1,5 @@
+prompt,gemma4-12b-it,gemma4-12b-it,gemma4-12b-it,deepseek-coder-v2-lite-instruct,deepseek-coder-v2-lite-instruct,deepseek-coder-v2-lite-instruct,rwkv7-g1m-13-3b-lmstudio,rwkv7-g1m-13-3b-lmstudio,rwkv7-g1m-13-3b-lmstudio,qwen36-35b-a3b,qwen36-35b-a3b,qwen36-35b-a3b,dory1-0-4b-bf16,dory1-0-4b-bf16,dory1-0-4b-bf16,nemotron-3-nano-30b-a3b-fp8,nemotron-3-nano-30b-a3b-fp8,nemotron-3-nano-30b-a3b-fp8
+,recall_macro,recall_micro,recall-weighted,recall_macro,recall_micro,recall-weighted,recall_macro,recall_micro,recall-weighted,recall_macro,recall_micro,recall-weighted,recall_macro,recall_micro,recall-weighted,recall_macro,recall_micro,recall-weighted
+TASK_PERSONA_COT_FEW_SHOT,0.9067,0.9267,0.9267,,,,,,,0.7833,0.87,0.87,,,,0.7267,0.81,0.81
+TASK_COT,,,,0.7333,0.7533,0.7533,0.7133,0.75,0.75,,,,,,,,,
+TASK_FEW_SHOT,,,,,,,,,,,,,0.7267,0.76,0.76,,,

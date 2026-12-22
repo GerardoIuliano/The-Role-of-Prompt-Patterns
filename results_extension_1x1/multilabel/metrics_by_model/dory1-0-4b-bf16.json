@@ -1,0 +1,505 @@
+{
+  "model_id": "dory1-0-4b-bf16",
+  "model": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+  "architecture": "looped_transformer",
+  "contracts_per_replica": 139,
+  "prompts": {
+    "TASK_FEW_SHOT": {
+      "replicas": [
+        {
+          "replica": 1,
+          "source_file": "1_TASK_FEW_SHOT_dory1-0-4b-bf16.json",
+          "complete": true,
+          "evaluated_contracts": 139,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 12,
+              "fp": 65,
+              "tn": 56,
+              "fn": 6,
+              "precision": 0.16,
+              "recall": 0.67,
+              "specificity": 0.46,
+              "f1_score": 0.25,
+              "mcc": 0.09
+            },
+            {
+              "class": "arithmetic",
+              "tp": 12,
+              "fp": 90,
+              "tn": 34,
+              "fn": 3,
+              "precision": 0.12,
+              "recall": 0.8,
+              "specificity": 0.27,
+              "f1_score": 0.21,
+              "mcc": 0.05
+            },
+            {
+              "class": "front_running",
+              "tp": 2,
+              "fp": 60,
+              "tn": 75,
+              "fn": 2,
+              "precision": 0.03,
+              "recall": 0.5,
+              "specificity": 0.56,
+              "f1_score": 0.06,
+              "mcc": 0.02
+            },
+            {
+              "class": "reentrancy",
+              "tp": 29,
+              "fp": 78,
+              "tn": 30,
+              "fn": 2,
+              "precision": 0.27,
+              "recall": 0.94,
+              "specificity": 0.28,
+              "f1_score": 0.42,
+              "mcc": 0.21
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 5,
+              "fp": 76,
+              "tn": 58,
+              "fn": 0,
+              "precision": 0.06,
+              "recall": 1.0,
+              "specificity": 0.43,
+              "f1_score": 0.12,
+              "mcc": 0.16
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 42,
+              "fp": 47,
+              "tn": 40,
+              "fn": 10,
+              "precision": 0.47,
+              "recall": 0.81,
+              "specificity": 0.46,
+              "f1_score": 0.6,
+              "mcc": 0.27
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 2,
+              "fp": 72,
+              "tn": 61,
+              "fn": 4,
+              "precision": 0.03,
+              "recall": 0.33,
+              "specificity": 0.46,
+              "f1_score": 0.05,
+              "mcc": -0.08
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 6,
+              "fp": 60,
+              "tn": 71,
+              "fn": 2,
+              "precision": 0.09,
+              "recall": 0.75,
+              "specificity": 0.54,
+              "f1_score": 0.16,
+              "mcc": 0.14
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.15,
+            "recall": 0.72,
+            "specificity": 0.43,
+            "f1_score": 0.23,
+            "mcc": 0.11
+          },
+          "micro_avg": {
+            "precision": 0.17,
+            "recall": 0.79,
+            "specificity": 0.44,
+            "f1_score": 0.28,
+            "mcc": 0.15
+          },
+          "weighted_avg": {
+            "precision": 0.28,
+            "recall": 0.79,
+            "specificity": 0.41,
+            "f1_score": 0.39,
+            "mcc": 0.18
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 139
+          }
+        },
+        {
+          "replica": 2,
+          "source_file": "2_TASK_FEW_SHOT_dory1-0-4b-bf16.json",
+          "complete": true,
+          "evaluated_contracts": 139,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 11,
+              "fp": 77,
+              "tn": 44,
+              "fn": 7,
+              "precision": 0.12,
+              "recall": 0.61,
+              "specificity": 0.36,
+              "f1_score": 0.21,
+              "mcc": -0.02
+            },
+            {
+              "class": "arithmetic",
+              "tp": 12,
+              "fp": 83,
+              "tn": 41,
+              "fn": 3,
+              "precision": 0.13,
+              "recall": 0.8,
+              "specificity": 0.33,
+              "f1_score": 0.22,
+              "mcc": 0.09
+            },
+            {
+              "class": "front_running",
+              "tp": 2,
+              "fp": 59,
+              "tn": 76,
+              "fn": 2,
+              "precision": 0.03,
+              "recall": 0.5,
+              "specificity": 0.56,
+              "f1_score": 0.06,
+              "mcc": 0.02
+            },
+            {
+              "class": "reentrancy",
+              "tp": 23,
+              "fp": 74,
+              "tn": 34,
+              "fn": 8,
+              "precision": 0.24,
+              "recall": 0.74,
+              "specificity": 0.31,
+              "f1_score": 0.36,
+              "mcc": 0.05
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 4,
+              "fp": 73,
+              "tn": 61,
+              "fn": 1,
+              "precision": 0.05,
+              "recall": 0.8,
+              "specificity": 0.46,
+              "f1_score": 0.1,
+              "mcc": 0.1
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 37,
+              "fp": 47,
+              "tn": 40,
+              "fn": 15,
+              "precision": 0.44,
+              "recall": 0.71,
+              "specificity": 0.46,
+              "f1_score": 0.54,
+              "mcc": 0.17
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 4,
+              "fp": 75,
+              "tn": 58,
+              "fn": 2,
+              "precision": 0.05,
+              "recall": 0.67,
+              "specificity": 0.44,
+              "f1_score": 0.09,
+              "mcc": 0.04
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 6,
+              "fp": 55,
+              "tn": 76,
+              "fn": 2,
+              "precision": 0.1,
+              "recall": 0.75,
+              "specificity": 0.58,
+              "f1_score": 0.17,
+              "mcc": 0.15
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.14,
+            "recall": 0.7,
+            "specificity": 0.44,
+            "f1_score": 0.22,
+            "mcc": 0.07
+          },
+          "micro_avg": {
+            "precision": 0.15,
+            "recall": 0.71,
+            "specificity": 0.44,
+            "f1_score": 0.25,
+            "mcc": 0.1
+          },
+          "weighted_avg": {
+            "precision": 0.26,
+            "recall": 0.71,
+            "specificity": 0.41,
+            "f1_score": 0.35,
+            "mcc": 0.1
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 139
+          }
+        },
+        {
+          "replica": 3,
+          "source_file": "3_TASK_FEW_SHOT_dory1-0-4b-bf16.json",
+          "complete": true,
+          "evaluated_contracts": 139,
+          "per_class": [
+            {
+              "class": "access_control",
+              "tp": 14,
+              "fp": 84,
+              "tn": 37,
+              "fn": 4,
+              "precision": 0.14,
+              "recall": 0.78,
+              "specificity": 0.31,
+              "f1_score": 0.24,
+              "mcc": 0.06
+            },
+            {
+              "class": "arithmetic",
+              "tp": 13,
+              "fp": 88,
+              "tn": 36,
+              "fn": 2,
+              "precision": 0.13,
+              "recall": 0.87,
+              "specificity": 0.29,
+              "f1_score": 0.22,
+              "mcc": 0.11
+            },
+            {
+              "class": "front_running",
+              "tp": 3,
+              "fp": 65,
+              "tn": 70,
+              "fn": 1,
+              "precision": 0.04,
+              "recall": 0.75,
+              "specificity": 0.52,
+              "f1_score": 0.08,
+              "mcc": 0.09
+            },
+            {
+              "class": "reentrancy",
+              "tp": 26,
+              "fp": 84,
+              "tn": 24,
+              "fn": 5,
+              "precision": 0.24,
+              "recall": 0.84,
+              "specificity": 0.22,
+              "f1_score": 0.37,
+              "mcc": 0.06
+            },
+            {
+              "class": "time_manipulation",
+              "tp": 5,
+              "fp": 73,
+              "tn": 61,
+              "fn": 0,
+              "precision": 0.06,
+              "recall": 1.0,
+              "specificity": 0.46,
+              "f1_score": 0.12,
+              "mcc": 0.17
+            },
+            {
+              "class": "unchecked_low_level_calls",
+              "tp": 39,
+              "fp": 53,
+              "tn": 34,
+              "fn": 13,
+              "precision": 0.42,
+              "recall": 0.75,
+              "specificity": 0.39,
+              "f1_score": 0.54,
+              "mcc": 0.14
+            },
+            {
+              "class": "denial_of_service",
+              "tp": 1,
+              "fp": 90,
+              "tn": 43,
+              "fn": 5,
+              "precision": 0.01,
+              "recall": 0.17,
+              "specificity": 0.32,
+              "f1_score": 0.02,
+              "mcc": -0.22
+            },
+            {
+              "class": "bad_randomness",
+              "tp": 7,
+              "fp": 44,
+              "tn": 87,
+              "fn": 1,
+              "precision": 0.14,
+              "recall": 0.88,
+              "specificity": 0.66,
+              "f1_score": 0.24,
+              "mcc": 0.26
+            }
+          ],
+          "macro_avg": {
+            "precision": 0.15,
+            "recall": 0.76,
+            "specificity": 0.4,
+            "f1_score": 0.23,
+            "mcc": 0.08
+          },
+          "micro_avg": {
+            "precision": 0.16,
+            "recall": 0.78,
+            "specificity": 0.4,
+            "f1_score": 0.26,
+            "mcc": 0.12
+          },
+          "weighted_avg": {
+            "precision": 0.26,
+            "recall": 0.78,
+            "specificity": 0.35,
+            "f1_score": 0.36,
+            "mcc": 0.1
+          },
+          "annotation_matching": {
+            "matched": 139,
+            "missing": [],
+            "ambiguous": [],
+            "duplicate_predictions": []
+          },
+          "prediction_status_counts": {
+            "valid": 139
+          }
+        }
+      ],
+      "missing_replicas": [],
+      "replicas_in_average": [
+        1,
+        2,
+        3
+      ],
+      "macro_avg": {
+        "precision": 0.1467,
+        "recall": 0.7267,
+        "specificity": 0.4233,
+        "f1_score": 0.2267,
+        "mcc": 0.0867
+      },
+      "micro_avg": {
+        "precision": 0.16,
+        "recall": 0.76,
+        "specificity": 0.4267,
+        "f1_score": 0.2633,
+        "mcc": 0.1233
+      },
+      "weighted_avg": {
+        "precision": 0.2667,
+        "recall": 0.76,
+        "specificity": 0.39,
+        "f1_score": 0.3667,
+        "mcc": 0.1267
+      },
+      "per_class_avg": {
+        "access_control": {
+          "precision": 0.14,
+          "recall": 0.6867,
+          "specificity": 0.3767,
+          "f1_score": 0.2333,
+          "mcc": 0.0433
+        },
+        "arithmetic": {
+          "precision": 0.1267,
+          "recall": 0.8233,
+          "specificity": 0.2967,
+          "f1_score": 0.2167,
+          "mcc": 0.0833
+        },
+        "front_running": {
+          "precision": 0.0333,
+          "recall": 0.5833,
+          "specificity": 0.5467,
+          "f1_score": 0.0667,
+          "mcc": 0.0433
+        },
+        "reentrancy": {
+          "precision": 0.25,
+          "recall": 0.84,
+          "specificity": 0.27,
+          "f1_score": 0.3833,
+          "mcc": 0.1067
+        },
+        "time_manipulation": {
+          "precision": 0.0567,
+          "recall": 0.9333,
+          "specificity": 0.45,
+          "f1_score": 0.1133,
+          "mcc": 0.1433
+        },
+        "unchecked_low_level_calls": {
+          "precision": 0.4433,
+          "recall": 0.7567,
+          "specificity": 0.4367,
+          "f1_score": 0.56,
+          "mcc": 0.1933
+        },
+        "denial_of_service": {
+          "precision": 0.03,
+          "recall": 0.39,
+          "specificity": 0.4067,
+          "f1_score": 0.0533,
+          "mcc": -0.0867
+        },
+        "bad_randomness": {
+          "precision": 0.11,
+          "recall": 0.7933,
+          "specificity": 0.5933,
+          "f1_score": 0.19,
+          "mcc": 0.1833
+        }
+      },
+      "prediction_status_counts": {
+        "valid": 417
+      }
+    }
+  },
+  "response_models": [
+    "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16"
+  ]
+}

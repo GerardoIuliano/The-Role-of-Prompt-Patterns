@@ -34,7 +34,10 @@ def common_valid_contract_ids(cells, contract_ids, results_dir):
     return common
 
 
-def summarize_model(cells, model_id, model, contract_ids, results_dir, annotations, common_valid=False):
+def summarize_model(cells, model_id, model, contract_ids, results_dir, annotations, common_valid=False,
+                    *, excluded_ids=()):
+    excluded = set(excluded_ids)
+    contract_ids = contract_ids - excluded
     report = {
         "model_id": model_id,
         "model": model["model"],
@@ -44,9 +47,11 @@ def summarize_model(cells, model_id, model, contract_ids, results_dir, annotatio
     }
     if common_valid:
         common_ids = common_valid_contract_ids(cells, contract_ids, results_dir)
-        report["excluded_contract_ids"] = sorted(contract_ids - common_ids)
+        excluded.update(contract_ids - common_ids)
         contract_ids = common_ids
         report["contracts_per_replica"] = len(contract_ids)
+    if excluded or common_valid:
+        report["excluded_contract_ids"] = sorted(excluded)
     response_models = set()
     for cell in cells:
         prompt = report["prompts"].setdefault(cell["prompt"], {"replicas": [], "missing_replicas": []})
@@ -58,6 +63,8 @@ def summarize_model(cells, model_id, model, contract_ids, results_dir, annotatio
             rows = json.load(file)
         if common_valid:
             rows = [row for row in rows if row["contract_id"] in contract_ids]
+        elif excluded:
+            rows = [row for row in rows if row["contract_id"] not in excluded]
         if not rows:
             prompt["missing_replicas"].append(cell["replica"])
             continue
@@ -81,6 +88,8 @@ def summarize_model(cells, model_id, model, contract_ids, results_dir, annotatio
         response_models.update(
             name for row in rows if (name := (row.get("inference") or {}).get("response_model"))
         )
+        for row in rows:
+            response_models.update(row.get("source_response_models", ()))
 
     for prompt in report["prompts"].values():
         scored = [run for run in prompt["replicas"] if run["complete"] and run["evaluated_contracts"]]
@@ -120,7 +129,7 @@ def write_prompt_comparison(path, prompt_ids, reports, columns):
         temporary_path.unlink(missing_ok=True)
 
 
-def summarize_matrix(results_dir, common_valid_models=()):
+def summarize_matrix(results_dir, common_valid_models=(), *, excluded_by_model=None):
     with (results_dir / "matrix_manifest.json").open(encoding="utf-8") as file:
         manifest = json.load(file)
     unknown_models = set(common_valid_models) - manifest["models"].keys()
@@ -140,6 +149,7 @@ def summarize_matrix(results_dir, common_valid_models=()):
         report = summarize_model(
             cells_by_model[model_id], model_id, model, contract_ids, results_dir, annotations,
             common_valid=model_id in common_valid_models,
+            excluded_ids=(excluded_by_model or {}).get(model_id, ()),
         )
         reports[model_id] = report
         if not any(prompt["replicas"] for prompt in report["prompts"].values()):

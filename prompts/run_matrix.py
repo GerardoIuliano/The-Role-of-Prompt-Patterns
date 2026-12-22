@@ -13,6 +13,9 @@ from prompts import FACTORIAL_DETECTION_PROMPTS, detection_prompt, single_target
 from vulnerabilities import DETECTION_RESPONSE_FORMAT, FACTORIAL_CATEGORIES, detection_response_format
 
 
+FULL_PROMPT = "TASK_PERSONA_COT_FEW_SHOT"
+
+
 def nonempty_string(value, field):
     if not isinstance(value, str) or not value.strip() or value != value.strip():
         raise ValueError(f"{field} must be a non-empty string without surrounding whitespace")
@@ -84,7 +87,7 @@ def best_prompts_by_model(report_path, model_ids):
     return selected
 
 
-def build_matrix(config_path, *, one_shot=False, rq1a_report=None, single_target_output=None):
+def build_matrix(config_path, *, one_shot=False, rq1a_report=None, single_target_output=None, full_prompt=False):
     with config_path.open(encoding="utf-8") as file:
         config = json.load(file)
     if not isinstance(config, dict):
@@ -98,7 +101,15 @@ def build_matrix(config_path, *, one_shot=False, rq1a_report=None, single_target
     if one_shot:
         report_path = rq1a_report or output_dir / "paired_permutation_holm.json"
         base_prompts = best_prompts_by_model(report_path, models)
-        output_dir = single_target_output or output_dir.with_name(f"{output_dir.name}_1x1")
+        suffix = "_1x1"
+        if full_prompt:
+            base_prompts = {
+                model_id: FULL_PROMPT for model_id, best in base_prompts.items() if best != FULL_PROMPT
+            }
+            if not base_prompts:
+                raise ValueError("Every evaluated model already selects the full prompt in RQ1a")
+            suffix = "_1x1_full"
+        output_dir = single_target_output or output_dir.with_name(f"{output_dir.name}{suffix}")
         models = {model_id: models[model_id] for model_id in base_prompts}
         conditions_by_model = {}
         response_format = {}
@@ -198,14 +209,17 @@ def prepare_manifest(output_dir, manifest):
 
 
 def run_matrix(config_path, dry_run=False, *, model_id=None, one_shot=False, rq1a_report=None,
-               single_target_output=None):
+               single_target_output=None, full_prompt=False):
     output_dir, manifest, sources = build_matrix(
         config_path, one_shot=one_shot, rq1a_report=rq1a_report, single_target_output=single_target_output,
+        full_prompt=full_prompt,
     )
     cells = manifest["cells"]
     if model_id is not None:
         if model_id not in manifest["models"]:
             available_ids = ", ".join(manifest["models"])
+            if full_prompt:
+                raise ValueError(f"Model {model_id!r} is outside the full-prompt completion plan. Available IDs: {available_ids}")
             if one_shot:
                 raise ValueError(f"No configured model with RQ1a prompt scores for ID {model_id!r}. Available IDs: {available_ids}")
             raise ValueError(f"Unknown model ID {model_id!r}. Available IDs: {available_ids}")
@@ -247,15 +261,17 @@ def run_matrix(config_path, dry_run=False, *, model_id=None, one_shot=False, rq1
 
 def cli(*, one_shot=False):
     description = (
-        "Run eight single-target variants of each model's highest-F1 RQ1a prompt."
+        "Run eight single-target variants of each model's highest-F1 RQ1a prompt or complete the full-prompt experiment."
         if one_shot else "Run the crossed model × prompt detection experiment."
     )
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--config", type=Path, required=True, help="Path to the JSON matrix configuration")
     parser.add_argument("--model", metavar="ID", help="Run only the model with this ID in the matrix")
     parser.add_argument("--dry-run", action="store_true", help="List planned cells without running inference")
-    parser.set_defaults(rq1a_report=None, output_dir=None)
+    parser.set_defaults(rq1a_report=None, output_dir=None, full_prompt=False)
     if one_shot:
+        parser.add_argument("--full-prompt", action="store_true",
+                            help="Use the full prompt for models whose highest-F1 RQ1a prompt differs from it")
         parser.add_argument("--rq1a-report", type=Path,
                             help="Path to the RQ1a report (default: paired_permutation_holm.json in the configured output_dir)")
         parser.add_argument("--output-dir", type=Path, help="Override the single-target output directory")
@@ -264,7 +280,8 @@ def cli(*, one_shot=False):
         return run_matrix(args.config.expanduser().resolve(), dry_run=args.dry_run, model_id=args.model,
                           one_shot=one_shot,
                           rq1a_report=args.rq1a_report.expanduser().resolve() if args.rq1a_report else None,
-                          single_target_output=args.output_dir.expanduser().resolve() if args.output_dir else None)
+                          single_target_output=args.output_dir.expanduser().resolve() if args.output_dir else None,
+                          full_prompt=args.full_prompt)
     except (OSError, ValueError, KeyError, argparse.ArgumentTypeError) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
 

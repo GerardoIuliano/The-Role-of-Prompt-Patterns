@@ -1,0 +1,74 @@
+% Requires \usepackage{booktabs,multirow}
+\begin{table*}[tp]
+\centering
+\caption{Confusion counts for the best multi-target prompt and its recomposed single-target variants (RQ2). For each model, both configurations are evaluated on the same contracts. Counts are summed over three runs per contract (139 contracts per model, with 137 for RWKV-7). AC = access control, AR = arithmetic, BR = bad randomness, DoS = denial of service, FR = front running, RE = reentrancy, TM = time manipulation, and ULC = unchecked low-level calls.}
+\label{tab:rq2-confusion-counts}
+\footnotesize
+\renewcommand{\arraystretch}{0.86}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llc*{8}{r}@{}}
+\toprule
+\shortstack[l]{Best prompt \\ Model} & Target & \shortstack{Confusion \\ matrix} & AC & AR & BR & DoS & FR & RE & TM & ULC \\
+\midrule
+\multirow{8}{*}{\shortstack[l]{T-P-CoT-FS \\ Gemma 4}} & \multirow{4}{*}{Multi-target} & TP & 27 & 33 & 21 & 18 & 6 & 89 & 15 & 148 \\
+ &  & FP & 110 & 4 & 27 & 16 & 2 & 82 & 71 & 33 \\
+ &  & TN & 253 & 368 & 366 & 383 & 403 & 242 & 331 & 228 \\
+ &  & FN & 27 & 12 & 3 & 0 & 6 & 4 & 0 & 8 \\
+\cmidrule(l){2-11}
+ & \multirow{4}{*}{Single-target} & TP & 40 & 37 & 24 & 18 & 9 & 90 & 15 & 153 \\
+ &  & FP & 160 & 68 & 30 & 330 & 30 & 152 & 63 & 27 \\
+ &  & TN & 203 & 304 & 363 & 69 & 375 & 172 & 339 & 234 \\
+ &  & FN & 14 & 8 & 0 & 0 & 3 & 3 & 0 & 3 \\
+\midrule
+\multirow{8}{*}{\shortstack[l]{T-CoT \\ DeepSeek}} & \multirow{4}{*}{Multi-target} & TP & 9 & 36 & 16 & 13 & 0 & 78 & 15 & 56 \\
+ &  & FP & 88 & 58 & 13 & 68 & 14 & 96 & 137 & 20 \\
+ &  & TN & 275 & 314 & 380 & 331 & 391 & 228 & 265 & 241 \\
+ &  & FN & 45 & 9 & 8 & 5 & 12 & 15 & 0 & 100 \\
+\cmidrule(l){2-11}
+ & \multirow{4}{*}{Single-target} & TP & 26 & 39 & 24 & 14 & 4 & 40 & 15 & 153 \\
+ &  & FP & 152 & 224 & 281 & 164 & 185 & 42 & 269 & 149 \\
+ &  & TN & 211 & 148 & 112 & 235 & 220 & 282 & 133 & 112 \\
+ &  & FN & 28 & 6 & 0 & 4 & 8 & 53 & 0 & 3 \\
+\midrule
+\multirow{8}{*}{\shortstack[l]{T-CoT \\ RWKV-7}} & \multirow{4}{*}{Multi-target} & TP & 34 & 36 & 17 & 7 & 4 & 69 & 9 & 136 \\
+ &  & FP & 189 & 148 & 46 & 178 & 112 & 147 & 103 & 152 \\
+ &  & TN & 168 & 218 & 341 & 215 & 287 & 174 & 293 & 106 \\
+ &  & FN & 20 & 9 & 7 & 11 & 8 & 21 & 6 & 17 \\
+\cmidrule(l){2-11}
+ & \multirow{4}{*}{Single-target} & TP & 35 & 35 & 21 & 10 & 8 & 64 & 10 & 125 \\
+ &  & FP & 186 & 194 & 141 & 199 & 200 & 150 & 171 & 164 \\
+ &  & TN & 171 & 172 & 246 & 194 & 199 & 171 & 225 & 94 \\
+ &  & FN & 19 & 10 & 3 & 8 & 4 & 26 & 5 & 28 \\
+\midrule
+\multirow{8}{*}{\shortstack[l]{T-P-CoT-FS \\ Qwen3.6}} & \multirow{4}{*}{Multi-target} & TP & 40 & 39 & 24 & 15 & 9 & 90 & 15 & 156 \\
+ &  & FP & 118 & 87 & 26 & 42 & 7 & 77 & 52 & 28 \\
+ &  & TN & 245 & 285 & 367 & 357 & 398 & 247 & 350 & 233 \\
+ &  & FN & 14 & 6 & 0 & 3 & 3 & 3 & 0 & 0 \\
+\cmidrule(l){2-11}
+ & \multirow{4}{*}{Single-target} & TP & 41 & 33 & 22 & 14 & 3 & 86 & 14 & 150 \\
+ &  & FP & 189 & 194 & 44 & 271 & 127 & 158 & 92 & 90 \\
+ &  & TN & 174 & 178 & 349 & 128 & 278 & 166 & 310 & 171 \\
+ &  & FN & 13 & 12 & 2 & 4 & 9 & 7 & 1 & 6 \\
+\midrule
+\multirow{8}{*}{\shortstack[l]{T-FS \\ Dory}} & \multirow{4}{*}{Multi-target} & TP & 40 & 38 & 15 & 16 & 1 & 88 & 15 & 130 \\
+ &  & FP & 141 & 51 & 19 & 177 & 9 & 152 & 101 & 111 \\
+ &  & TN & 222 & 321 & 374 & 222 & 396 & 172 & 301 & 150 \\
+ &  & FN & 14 & 7 & 9 & 2 & 11 & 5 & 0 & 26 \\
+\cmidrule(l){2-11}
+ & \multirow{4}{*}{Single-target} & TP & 37 & 37 & 19 & 7 & 7 & 78 & 14 & 118 \\
+ &  & FP & 226 & 261 & 159 & 237 & 184 & 236 & 222 & 147 \\
+ &  & TN & 137 & 111 & 234 & 162 & 221 & 88 & 180 & 114 \\
+ &  & FN & 17 & 8 & 5 & 11 & 5 & 15 & 1 & 38 \\
+\midrule
+\multirow{8}{*}{\shortstack[l]{T-P-CoT-FS \\ Nemotron 3 Nano}} & \multirow{4}{*}{Multi-target} & TP & 30 & 44 & 24 & 8 & 3 & 88 & 14 & 154 \\
+ &  & FP & 117 & 173 & 26 & 70 & 14 & 77 & 31 & 39 \\
+ &  & TN & 246 & 199 & 367 & 329 & 391 & 247 & 371 & 222 \\
+ &  & FN & 24 & 1 & 0 & 10 & 9 & 5 & 1 & 2 \\
+\cmidrule(l){2-11}
+ & \multirow{4}{*}{Single-target} & TP & 34 & 36 & 20 & 12 & 4 & 76 & 12 & 144 \\
+ &  & FP & 183 & 159 & 32 & 203 & 66 & 137 & 52 & 171 \\
+ &  & TN & 180 & 213 & 361 & 196 & 339 & 187 & 350 & 90 \\
+ &  & FN & 20 & 9 & 4 & 6 & 8 & 17 & 3 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table*}

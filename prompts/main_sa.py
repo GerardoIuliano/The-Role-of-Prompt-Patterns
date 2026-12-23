@@ -6,7 +6,7 @@ from inference import (
     DEFAULT_BASE_URL, DEFAULT_MODEL, completed_requests, is_legacy_error, open_client, positive_int,
     request_completion, save_results,
 )
-from prompts import FACTORIAL_DETECTION_PROMPTS, ORIGINAL_PROMPT_SA_RP
+from prompts import MULTI_TARGET_DETECTION_PROMPTS, ORIGINAL_PROMPT_SA_RP
 
 
 def main(filename, model, concurrency=1, output_dir="../results", base_url=DEFAULT_BASE_URL):
@@ -21,7 +21,7 @@ def main(filename, model, concurrency=1, output_dir="../results", base_url=DEFAU
 
     pending = (
         item for item in results
-        if item.get("prompt") not in FACTORIAL_DETECTION_PROMPTS
+        if item.get("prompt") not in MULTI_TARGET_DETECTION_PROMPTS
         and not is_legacy_error(item["result"])
         and (item["findings"] == [] or is_legacy_error(item["findings"]))
     )

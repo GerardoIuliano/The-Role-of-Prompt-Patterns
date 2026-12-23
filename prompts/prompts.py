@@ -1,3 +1,4 @@
+from rq2_negative_examples import NEGATIVE_EXAMPLES, negative_example_excerpt
 from vulnerabilities import CATEGORY_BY_LEGACY_LABEL, FACTORIAL_CATEGORIES
 
 
@@ -502,6 +503,22 @@ FACTORIAL_DETECTION_PROMPTS = {
     "TASK_PERSONA_COT_FEW_SHOT": {"persona": True, "cot": True, "few_shot": True},
 }
 
+MULTI_TARGET_DETECTION_PROMPTS = {
+    **FACTORIAL_DETECTION_PROMPTS,
+    "TASK_PERSONA_COT_FEW_SHOT_POS_NEG": {
+        **FACTORIAL_DETECTION_PROMPTS["TASK_PERSONA_COT_FEW_SHOT"],
+        "include_negative_examples": True,
+    },
+}
+
+RQ2_POSITIVE_REASONS = {
+    "bad_randomness": (
+        "The payout depends on the parity of the hash returned by "
+        "block.blockhash(blockNumber). The hash of a recent past block is publicly "
+        "available, so it cannot provide unpredictable randomness for the payout decision."
+    ),
+}
+
 
 def single_target_prompt_id(base_prompt, category):
     if FACTORIAL_DETECTION_PROMPTS[base_prompt].get("few_shot"):
@@ -529,7 +546,15 @@ def vulnerability_descriptions():
             yield category, description.strip()
 
 
-def few_shot_examples():
+def format_few_shot_example(category, code, reason, verdict):
+    return (
+        f"```solidity\n{code.strip()}\n```\n"
+        f"Reason: {reason.strip()}\nOutput: {category}: {verdict}"
+    )
+
+
+def few_shot_examples(*, reason_overrides=None):
+    reason_overrides = reason_overrides or {}
     for block in FEW_SHOTS_3.split("- Example")[1:]:
         _, code, text_after_code = block.split("```", 2)
         example_output = text_after_code.strip().splitlines()[0]
@@ -537,13 +562,12 @@ def few_shot_examples():
         label, value = verdict.strip().split(": ", 1)
         category = CATEGORY_BY_LEGACY_LABEL[label]
         if category in FACTORIAL_CATEGORIES:
-            yield category, (
-                f"```solidity\n{code.strip()}\n```\n"
-                f"Reason: {reason.strip()}\nOutput: {category}: {value}"
+            yield category, format_few_shot_example(
+                category, code, reason_overrides.get(category, reason), value,
             )
 
 
-def build_factorial_prompt(*, persona=False, cot=False, few_shot=False):
+def build_factorial_prompt(*, persona=False, cot=False, few_shot=False, include_negative_examples=False):
     descriptions = [f"ID: {category}\n{description}" for category, description in vulnerability_descriptions()]
     task = (
         f"Here are {len(descriptions)} common vulnerabilities:\n"
@@ -557,7 +581,14 @@ def build_factorial_prompt(*, persona=False, cot=False, few_shot=False):
         sections.append(COT.strip())
     if few_shot:
         examples = ["Examples (each explains and gives the verdict for its focal category only):"]
-        examples.extend(example for _, example in few_shot_examples())
+        reason_overrides = RQ2_POSITIVE_REASONS if include_negative_examples else None
+        for category, positive in few_shot_examples(reason_overrides=reason_overrides):
+            examples.append(positive)
+            if include_negative_examples:
+                negative = NEGATIVE_EXAMPLES[category]
+                examples.append(format_few_shot_example(
+                    category, negative_example_excerpt(negative), negative["reason"], negative["verdict"],
+                ))
         sections.append("\n\n".join(examples))
     sections.append("Target Solidity source:\n{input}")
     return None, "\n\n".join(sections)
@@ -587,4 +618,4 @@ def detection_prompt(prompt_id):
     if prompt_id in SINGLE_TARGET_DETECTION_PROMPTS:
         base_prompt, category = SINGLE_TARGET_DETECTION_PROMPTS[prompt_id]
         return build_single_target_prompt(category, **FACTORIAL_DETECTION_PROMPTS[base_prompt])
-    return build_factorial_prompt(**FACTORIAL_DETECTION_PROMPTS[prompt_id])
+    return build_factorial_prompt(**MULTI_TARGET_DETECTION_PROMPTS[prompt_id])

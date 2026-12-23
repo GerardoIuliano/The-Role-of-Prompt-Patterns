@@ -13,7 +13,7 @@ from math import sqrt
 from pathlib import Path, PurePosixPath
 from typing import Dict, Any
 
-from prompts import FACTORIAL_DETECTION_PROMPTS
+from prompts import MULTI_TARGET_DETECTION_PROMPTS
 from vulnerabilities import FACTORIAL_CATEGORIES, LEGACY_LABELS as VUL_MAP
 
 DEFAULT_ANNOTATIONS = Path(__file__).resolve().parents[1] / "smartbugs-curated" / "vulnerabilities.json"
@@ -176,10 +176,10 @@ def evaluate_results(results, annotations):
     statuses = Counter(
         entry.get("status", "unvalidated")
         for entry in results
-        if entry.get("prompt") in FACTORIAL_DETECTION_PROMPTS
+        if entry.get("prompt") in MULTI_TARGET_DETECTION_PROMPTS
     )
     for entry_r, entry_v in pairs:
-        if entry_r.get("prompt") in FACTORIAL_DETECTION_PROMPTS:
+        if entry_r.get("prompt") in MULTI_TARGET_DETECTION_PROMPTS:
             if entry_r.get("status") != "valid":
                 continue
             findings = entry_r["prediction"]
@@ -189,7 +189,7 @@ def evaluate_results(results, annotations):
         evaluate_file(findings, entry_v["vulnerabilities"])
 
     historical_factorial = any(
-        entry.get("prompt") in FACTORIAL_DETECTION_PROMPTS
+        entry.get("prompt") in MULTI_TARGET_DETECTION_PROMPTS
         and (entry.get("prediction") or {}).keys() == VUL_MAP.keys()
         for entry in results
     )

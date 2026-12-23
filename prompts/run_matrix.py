@@ -9,7 +9,9 @@ from urllib.parse import urlsplit
 
 import main_vd
 from inference import DEFAULT_BASE_URL, save_results
-from prompts import FACTORIAL_DETECTION_PROMPTS, detection_prompt, single_target_prompt_id
+from prompts import (
+    FACTORIAL_DETECTION_PROMPTS, MULTI_TARGET_DETECTION_PROMPTS, detection_prompt, single_target_prompt_id,
+)
 from vulnerabilities import DETECTION_RESPONSE_FORMAT, FACTORIAL_CATEGORIES, detection_response_format
 
 
@@ -122,9 +124,9 @@ def build_matrix(config_path, *, one_shot=False, rq1a_report=None, single_target
         conditions = list(response_format)
     else:
         conditions = unique_strings(config.get("prompts", list(FACTORIAL_DETECTION_PROMPTS)), "prompts")
-        unknown_prompts = set(conditions) - FACTORIAL_DETECTION_PROMPTS.keys()
+        unknown_prompts = set(conditions) - MULTI_TARGET_DETECTION_PROMPTS.keys()
         if unknown_prompts:
-            raise ValueError(f"Unknown factorial prompt conditions: {sorted(unknown_prompts)}")
+            raise ValueError(f"Unknown multi-target prompt conditions: {sorted(unknown_prompts)}")
         conditions_by_model = dict.fromkeys(models, conditions)
         response_format = DETECTION_RESPONSE_FORMAT
     replicas = positive_integer(config.get("replicas", 1), "replicas")

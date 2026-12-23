@@ -7,7 +7,9 @@ from inference import (
     DEFAULT_BASE_URL, DEFAULT_MODEL, completed_requests, is_legacy_error, open_client, positive_int,
     request_completion, save_results,
 )
-from prompts import FACTORIAL_DETECTION_PROMPTS, LEGACY_DETECTION_PROMPTS, SINGLE_TARGET_DETECTION_PROMPTS, detection_prompt
+from prompts import (
+    LEGACY_DETECTION_PROMPTS, MULTI_TARGET_DETECTION_PROMPTS, SINGLE_TARGET_DETECTION_PROMPTS, detection_prompt,
+)
 from vulnerabilities import (
     DETECTION_RESPONSE_FORMAT, FACTORIAL_CATEGORIES, LEGACY_LABELS, assess_prediction, detection_response_format,
 )
@@ -46,7 +48,7 @@ def main(iteration, prompt, dataset, output, model, temperature=None, concurrenc
          output_dir="../results", base_url=DEFAULT_BASE_URL, *, contract_sources=None):
     system_message, template = detection_prompt(prompt)
     _, target_category = SINGLE_TARGET_DETECTION_PROMPTS.get(prompt, (None, None))
-    structured = prompt in FACTORIAL_DETECTION_PROMPTS or target_category is not None
+    structured = prompt in MULTI_TARGET_DETECTION_PROMPTS or target_category is not None
     prediction_categories = FACTORIAL_CATEGORIES
     response_format = DETECTION_RESPONSE_FORMAT if structured else None
     if target_category is not None:
@@ -167,8 +169,8 @@ if __name__ == "__main__":
                         help=f"OpenAI-compatible API URL (default: {DEFAULT_BASE_URL})")
     parser.add_argument('--iteration', type=int, help='Number of the iteration of the experiment, e.g., 1, 2, ..., 5')
     parser.add_argument("--prompt", required=True,
-                        choices=(*FACTORIAL_DETECTION_PROMPTS, *LEGACY_DETECTION_PROMPTS),
-                        help="Prompt condition. TASK_* selects a controlled factorial variant.")
+                        choices=(*MULTI_TARGET_DETECTION_PROMPTS, *LEGACY_DETECTION_PROMPTS),
+                        help="Prompt condition. TASK_* selects a structured detection prompt.")
     parser.add_argument("--temperature", type=parse_temperature,
                         help="Sampling temperature (by default, use the server's settings)")
 
